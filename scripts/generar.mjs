@@ -245,9 +245,37 @@ paginas.push(pagina({
 
 /* ---------- una página por producto ---------- */
 function paginaProducto(p) {
-  const cap = p.capturas.map(([f, etiqueta, alt]) => ({ src: `/assets/shots/${f}.webp`, etiqueta, alt }));
+  const cap = p.capturas.map(([f, etiqueta, alt, w, h]) => ({ src: `/assets/shots/${f}.webp`, etiqueta, alt, w: w || 1300, h: h || 860 }));
   const primera = cap[0];
   const demo = `/contacto/?demo=${p.slug}#formulario`;
+  const ext = Boolean(p.modulos);
+  const secNegocios = p.negocios ? `<section class="sec" aria-labelledby="t-neg">
+  <div class="wrap">
+    ${cabSeccion('Tipos de negocio', `¿Para quién es ${p.nombre}?`, p.negocios.intro, 't-neg')}
+    <div class="tres">${p.negocios.items.map(([t, d]) => `<div class="tarj"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+` : '';
+  const secFunciones = ext ? `<section class="sec alt" aria-labelledby="t-fun">
+  <div class="wrap">
+    ${cabSeccion('Funcionalidades', 'Lo que incluye', '', 't-fun')}
+    <div class="tres modulos">${p.modulos.map(([t, l]) => `<div class="tarj"><h3>${esc(t)}</h3><ul class="lista-mod">${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+  </div>
+</section>` : `<section class="sec" aria-labelledby="t-fun">
+  <div class="wrap">
+    ${cabSeccion('Funcionalidades', 'Lo que incluye', '', 't-fun')}
+    <ul class="lista-fun">${p.funciones.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+  </div>
+</section>`;
+  const secPasos = p.pasos ? `<section class="sec alt" aria-labelledby="t-pas">
+  <div class="wrap">
+    ${cabSeccion('Puesta en marcha', p.pasos.titulo, p.pasos.intro, 't-pas')}
+    <ol class="pasos-lista">${p.pasos.items.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
+  </div>
+</section>
+
+` : '';
   return pagina({
     ruta: `/productos/${p.slug}/`, activo: 'productos',
     titulo: `${p.nombre} by ISKONEX · ${p.categoria}`, descripcion: `${p.nombre} by ISKONEX. ${p.breve}`,
@@ -262,7 +290,7 @@ function paginaProducto(p) {
         <p class="lead">${esc(p.propuesta)}</p>
         <div class="acciones"><a class="btn primary" href="${demo}">Solicitar demostración</a><a class="btn ghost" href="${esc(p.entrar.url)}" rel="noopener">${esc(p.entrar.texto)}</a></div>
       </div>
-      <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">${esc(primera.etiqueta)}</span></div><img src="${primera.src}" alt="${esc(primera.alt)}" width="1300" height="860"></figure>
+      <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">${esc(primera.etiqueta)}</span></div><img src="${primera.src}" alt="${esc(primera.alt)}" width="${primera.w}" height="${primera.h}"></figure>
     </div>
   </div>
 </section>
@@ -274,26 +302,21 @@ function paginaProducto(p) {
   </div>
 </section>
 
-<section class="sec" aria-labelledby="t-fun">
-  <div class="wrap">
-    ${cabSeccion('Funcionalidades', 'Lo que incluye', '', 't-fun')}
-    <ul class="lista-fun">${p.funciones.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
-  </div>
-</section>
+${secNegocios}${secFunciones}
 
-<section class="sec alt" aria-labelledby="t-ben">
+<section class="sec${ext ? '' : ' alt'}" aria-labelledby="t-ben">
   <div class="wrap">
     ${cabSeccion('Beneficios', 'Lo que ganas', '', 't-ben')}
     <div class="cuatro">${p.beneficios.map(([t, d]) => `<div class="tarj"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="t-cap">
+${secPasos}<section class="sec" aria-labelledby="t-cap">
   <div class="wrap">
     ${cabSeccion('Producto real', 'Así se ve por dentro', 'Capturas reales de la plataforma con datos de demostración.', 't-cap')}
     <div class="visor" data-visor>
-      <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">${esc(primera.etiqueta)}</span></div><img src="${primera.src}" alt="${esc(primera.alt)}" width="1300" height="860" loading="lazy"></figure>
-      <div class="thumbs">${cap.map((c, i) => `<button type="button"${i === 0 ? ' class="on"' : ''} data-src="${c.src}" data-label="${esc(c.etiqueta)}" data-alt="${esc(c.alt)}"><img src="${c.src}" alt="" width="1300" height="860" loading="lazy"><span class="mono">${esc(c.etiqueta.split('· ')[1] || c.etiqueta)}</span></button>`).join('')}</div>
+      <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">${esc(primera.etiqueta)}</span></div><img src="${primera.src}" alt="${esc(primera.alt)}" width="${primera.w}" height="${primera.h}" loading="lazy"></figure>
+      <div class="thumbs${cap.length > 4 ? ' varias' : ''}">${cap.map((c, i) => `<button type="button"${i === 0 ? ' class="on"' : ''} data-src="${c.src}" data-label="${esc(c.etiqueta)}" data-alt="${esc(c.alt)}"><img src="${c.src}" alt="" width="${c.w}" height="${c.h}" loading="lazy"><span class="mono">${esc(c.etiqueta.split('· ')[1] || c.etiqueta)}</span></button>`).join('')}</div>
     </div>
   </div>
 </section>
