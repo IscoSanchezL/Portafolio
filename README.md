@@ -18,7 +18,7 @@ Probar en local: `cd public && python3 -m http.server 8765` (no aplica `_headers
 ## Productos y direcciones
 Scrum `scrum.iskonex.com` · Soporte `soporte.iskonex.com` · Vértice `vertice.iskonex.com` (demo `demovertice.iskonex.com`) ·
 Hotelex (antes Booking) `booking.iskonex.com` (pasará a `hotelex.iskonex.com`) · TechOps `techops.iskonex.com` · MotorTrack `motortrack.iskonex.com` ·
-RedNexo `rednexo.iskonex.com` · Nexora (por solicitud) · CodeKid `codekid.iscosanchez.com`. Proyectos (`proyectos.iskonex.com`) es interno y no se muestra.
+RedNexo `rednexo.iskonex.com` · Nexora (por solicitud) · CodeKid `codekid.iscosanchez.com` · Teclex (antes Teclea) `teclea.iscosanchez.com` (cambiará a `teclex.iskonex.com`). Proyectos (`proyectos.iskonex.com`) es interno y no se muestra.
 
 ## Marca
 Colores `#08BDFF` `#0A7CFB` `#0B3FD0`, tinta `#050B14`, noche `#071226`. Tipografía Archivo + JetBrains Mono. Formato de logo de producto: «Nombre by ISKONEX» (Vértice y Hotelex ya lo usan).
