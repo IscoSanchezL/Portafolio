@@ -152,7 +152,17 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   section{padding:68px 0}
   .hero{padding:64px 0 80px}
 }
+/* Tarjeta principal (Vértice): ocupa las dos columnas; las otras seis quedan en 3 filas de 2 */
+.card.ancha{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;row-gap:14px;align-content:start;padding:34px 36px}
+.card.ancha .pl{grid-column:1;height:62px}
+.card.ancha h4{grid-column:1;font-size:1.6rem}
+.card.ancha p{grid-column:1;font-size:1.04rem}
+.card.ancha ul{grid-column:2;grid-row:1/4;align-self:center;font-size:.98rem;gap:10px}
+.card.ancha .pie{grid-column:1/-1}
+.card.ancha .etq{top:26px;right:30px}
+@media (max-width:900px){.card.ancha{grid-template-columns:1fr;padding:28px}.card.ancha ul{grid-column:1;grid-row:auto}.card.ancha .pl{height:54px}.card.ancha h4{font-size:1.28rem}}
 @media (max-width:760px){.cards{grid-template-columns:1fr}}
+@media (max-width:640px){.card .etq,.card.ancha .etq{position:static;align-self:flex-start;grid-column:1}}
 @media (max-width:520px){.fgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
