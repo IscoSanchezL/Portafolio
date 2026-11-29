@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITIO, PRODUCTOS, MENU, PILARES, BENEFICIOS, COMPROMISOS, EMPRESA, FAQ_GENERAL } from '../data/site.mjs';
+import { SITIO, PRODUCTOS, MENU, PILARES, BENEFICIOS, COMPROMISOS, EMPRESA, FAQ_GENERAL, PENDIENTES } from '../data/site.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(RAIZ, 'public');
@@ -16,6 +16,10 @@ function dimensiones(rutaWeb) {
   const f = path.join(PUB, rutaWeb);
   if (!fs.existsSync(f)) throw new Error(`Falta el logo ${rutaWeb}`);
   if (f.endsWith('.png')) { const b = fs.readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }
+  if (f.endsWith('.webp')) { const b = fs.readFileSync(f); const t = b.toString('ascii', 12, 16);
+    if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (t === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+    return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; }
   const m = fs.readFileSync(f, 'utf8').match(/viewBox="([\d.\s-]+)"/);
   if (!m) throw new Error(`El SVG ${rutaWeb} no tiene viewBox`);
   const v = m[1].trim().split(/\s+/).map(Number); return [v[2], v[3]];
@@ -24,10 +28,15 @@ function img(rutaWeb, alto, clase, alt = '', extra = '') {
   const [w, h] = dimensiones(rutaWeb);
   return `<img class="${clase}" src="${rutaWeb}" alt="${esc(alt)}" width="${Math.round((w / h) * alto)}" height="${alto}" ${extra}>`;
 }
-const logoProducto = (p, alto, extra = '') =>
-  img(p.logo.color, alto, 'on-light', `${p.nombre} by ISKONEX`, extra) + img(p.logo.blanco, alto, 'on-dark', `${p.nombre} by ISKONEX`, extra);
+/* Se dibujan las dos versiones (claro y oscuro). La oculta lleva loading="lazy": el navegador no la descarga mientras no se vea. */
+const logoProducto = (p, alto, { lazy = true } = {}) =>
+  img(p.logo.color, alto, 'on-light', `${p.nombre} by ISKONEX`, lazy ? 'loading="lazy" decoding="async"' : 'decoding="async"') + img(p.logo.blanco, alto, 'on-dark', '', 'loading="lazy" decoding="async"');
+/* Peso visual parejo: los logos más "cuadrados" (CodeKid, RedNexo) se muestran un poco más altos para no verse menores que los alargados. */
+const proporcionLogo = (p) => { const [w, h] = dimensiones(p.logo.color); return w / h; };
+const altoTarjeta = (p) => (proporcionLogo(p) < 4.5 ? 68 : 54);
+const altoHero = (p) => (proporcionLogo(p) < 4.5 ? 88 : 72);
 const LOGO_CLARO = '/brand/ISKONEX_horizontal_color.svg', LOGO_OSCURO = '/brand/ISKONEX_horizontal_blanco-fondo-oscuro.svg';
-const logoMarca = (alto) => img(LOGO_CLARO, alto, 'on-light', 'ISKONEX') + img(LOGO_OSCURO, alto, 'on-dark', 'ISKONEX');
+const logoMarca = (alto) => img(LOGO_CLARO, alto, 'on-light', 'ISKONEX') + img(LOGO_OSCURO, alto, 'on-dark', '');
 
 /* ---------- iconos minimalistas (trazo, 24×24) ---------- */
 const ICONOS = {
@@ -68,12 +77,12 @@ function cabecera(activo) {
 const COLUMNAS_PIE = [
   ['Inicio', [['Presentación principal', '/#inicio'], ['Ecosistema de productos', '/#productos'], ['Beneficios ISKONEX', '/#beneficios'], ['Nuestra filosofía', '/#filosofia'], ['Contacto rápido', '/#contacto-rapido']]],
   ['Nuestros productos', PRODUCTOS.map((p) => [p.nombre, `/productos/${p.slug}/`])],
-  ['Nuestra empresa', [['Quiénes somos', '/empresa/#quienes-somos'], ['Misión y visión', '/empresa/#mision-vision'], ['Política de calidad', '/empresa/#politica-de-calidad'], ['Nuestro compromiso', '/empresa/#compromisos'], ['Nuestro equipo', '/empresa/#equipo']]],
-  ['Soporte', [['Centro de ayuda', '/soporte/#centro-de-ayuda'], ['Documentación', '/soporte/#documentacion'], ['Preguntas frecuentes', '/soporte/#preguntas-frecuentes'], ['Soporte técnico', '/soporte/#soporte-tecnico']]],
-  ['Contacto', [['Formulario de contacto', '/contacto/#formulario'], ['Información comercial', '/contacto/#informacion-comercial'], ['Solicitar demostración', '/contacto/?demo#formulario'], ['Redes sociales', '/contacto/#redes-sociales']]],
+  ['Nuestra empresa', [['Quiénes somos', '/empresa/#quienes-somos'], ['Misión y visión', '/empresa/#mision-vision'], ['Política de calidad', '/empresa/#politica-de-calidad'], ['Nuestro compromiso', '/empresa/#compromisos'], ['Nuestro equipo', '/empresa/#equipo', 'equipo']]],
+  ['Soporte', [['Centro de ayuda', '/soporte/#centro-de-ayuda', 'centroAyuda'], ['Documentación', '/soporte/#documentacion', 'documentacion'], ['Preguntas frecuentes', '/soporte/#preguntas-frecuentes'], ['Soporte técnico', '/soporte/#soporte-tecnico']]],
+  ['Contacto', [['Formulario de contacto', '/contacto/#formulario'], ['Información comercial', '/contacto/#informacion-comercial'], ['Solicitar demostración', '/contacto/?demo#formulario'], ['Redes sociales', '/contacto/#redes-sociales', 'redes']]],
 ];
 function pie() {
-  const cols = COLUMNAS_PIE.map(([t, ls]) => `<div class="pie-col"><h2 class="mono">${esc(t)}</h2><ul>${ls.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('');
+  const cols = COLUMNAS_PIE.map(([t, ls]) => `<div class="pie-col"><h2 class="mono">${esc(t)}</h2><ul>${ls.filter(([, , clave]) => !clave || PENDIENTES[clave]).map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('');
   return `<footer class="pie">
   <div class="wrap">
     <div class="pie-marca">${logoMarca(30)}<p>${esc(SITIO.lema)}</p></div>
@@ -83,7 +92,7 @@ function pie() {
 </footer>`;
 }
 
-function pagina({ ruta, titulo, descripcion, activo, cuerpo, og = '/brand/og-iskonex.png', extraHead = '', robots = 'index,follow' }) {
+function pagina({ ruta, titulo, descripcion, activo, cuerpo, og = '/brand/og-iskonex.jpg', extraHead = '', robots = 'index,follow' }) {
   const url = SITIO.url + ruta;
   return `<!doctype html>
 <html lang="es">
@@ -129,7 +138,7 @@ ${pie()}
 }
 
 const migas = (items) => `<nav class="migas" aria-label="Ruta de navegación"><ol>${items.map(([t, u], i) => `<li>${u ? `<a href="${u}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>`;
-const cabSeccion = (kicker, titulo, texto = '', id = '') => `<div class="sec-head"><p class="mono">${esc(kicker)}</p><h2${id ? ` id="${id}"` : ''}>${esc(titulo)}</h2>${texto ? `<p>${esc(texto)}</p>` : ''}</div>`;
+const cabSeccion = (kicker, titulo, texto = '', id = '', nivel = 2) => `<div class="sec-head"><p class="mono">${esc(kicker)}</p><h${nivel}${id ? ` id="${id}"` : ''}>${esc(titulo)}</h${nivel}>${texto ? `<p>${esc(texto)}</p>` : ''}</div>`;
 
 /* ---------- formulario (mismo servicio que ya usaba el portal: FormSubmit → admin@iskonex.com) ---------- */
 function formulario({ rapido = false } = {}) {
@@ -154,7 +163,7 @@ function formulario({ rapido = false } = {}) {
 /* ---------- tarjeta de producto ---------- */
 function tarjeta(p) {
   return `<article class="card-prod">
-  <a class="logo-prod" href="/productos/${p.slug}/" aria-label="${esc(p.nombre)} by ISKONEX: conocer más">${logoProducto(p, 54)}</a>
+  <a class="logo-prod" href="/productos/${p.slug}/" aria-label="${esc(p.nombre)} by ISKONEX: conocer más">${logoProducto(p, altoTarjeta(p))}</a>
   <h3 class="cat">${esc(p.categoria)}</h3>
   <p class="desc">${esc(p.breve)}</p>
   <a class="mas" href="/productos/${p.slug}/">Conocer más <span aria-hidden="true">&rarr;</span></a>
@@ -168,7 +177,7 @@ const paginas = [];
 /* ---------- inicio ---------- */
 paginas.push(pagina({
   ruta: '/', activo: 'inicio',
-  titulo: 'ISKONEX · Agile Work Platform — Software propio para empresas y educación',
+  titulo: 'ISKONEX · Software propio para empresas y educación',
   descripcion: 'ISKONEX desarrolla y comercializa un ecosistema de software propio: Vértice, Hotelex, Teclex, CodeKid, Projex y RedNexo.',
   extraHead: `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'ISKONEX', url: SITIO.url, logo: SITIO.url + '/brand/iskonex-horizontal-color.png', slogan: SITIO.lema, email: SITIO.correo })}</script>`,
   cuerpo: `<section class="hero" id="inicio" aria-labelledby="t-hero">
@@ -237,7 +246,7 @@ paginas.push(pagina({
   cuerpo: `<section class="sec primera" aria-labelledby="t-pr">
   <div class="wrap">
     ${migas([['Inicio', '/'], ['Nuestros productos']])}
-    ${cabSeccion('Nuestros productos', 'El ecosistema ISKONEX', 'Cada producto tiene su propia identidad, su propio público y su propia propuesta de valor. Elige el que responde a tu necesidad.', 't-pr')}
+    ${cabSeccion('Nuestros productos', 'El ecosistema ISKONEX', 'Cada producto tiene su propia identidad, su propio público y su propia propuesta de valor. Elige el que responde a tu necesidad.', 't-pr', 1)}
     ${gridProductos()}
   </div>
 </section>`,
@@ -284,7 +293,7 @@ function paginaProducto(p) {
     ${migas([['Inicio', '/'], ['Nuestros productos', '/productos/'], [p.nombre]])}
     <div class="p-hero-grid">
       <div>
-        <div class="p-logo">${logoProducto(p, 72)}</div>
+        <div class="p-logo">${logoProducto(p, altoHero(p), { lazy: false })}</div>
         <p class="mono cat-linea">${esc(p.categoria)}</p>
         <h1 id="t-p">${esc(p.titular)}</h1>
         <p class="lead">${esc(p.propuesta)}</p>
@@ -346,7 +355,7 @@ paginas.push(pagina({
   cuerpo: `<section class="sec primera" id="quienes-somos" aria-labelledby="t-q">
   <div class="wrap estrecho">
     ${migas([['Inicio', '/'], ['Nuestra empresa']])}
-    ${cabSeccion('Quiénes somos', 'Una empresa tecnológica con productos propios', '', 't-q')}
+    ${cabSeccion('Quiénes somos', 'Una empresa tecnológica con productos propios', '', 't-q', 1)}
     ${EMPRESA.quienes.map((t) => `<p class="lead">${esc(t)}</p>`).join('')}
   </div>
 </section>
@@ -368,9 +377,11 @@ paginas.push(pagina({
 <section class="sec alt" id="compromisos" aria-labelledby="t-co">
   <div class="wrap">
     ${cabSeccion('Nuestro compromiso', 'Nuestros seis compromisos', '', 't-co')}
-    <ol class="compromisos">${COMPROMISOS.map(([t, ic], i) => `<li>${icono(ic)}<span class="num mono">0${i + 1}</span><h3>${esc(t)}</h3></li>`).join('')}</ol>
+    <ol class="compromisos">${COMPROMISOS.map(([t, ic, d], i) => `<li>${icono(ic)}<span class="num mono">0${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
   </div>
 </section>
+
+${PENDIENTES.equipo ? `
 
 <section class="sec" id="equipo" aria-labelledby="t-eq">
   <div class="wrap estrecho">
@@ -378,35 +389,35 @@ paginas.push(pagina({
     <p>Estamos preparando la presentación de nuestro equipo. Mientras tanto, puedes escribirnos y te atenderá una persona del equipo.</p>
     <p class="acciones"><a class="btn primary" href="/contacto/">Hablar con nosotros</a></p>
   </div>
-</section>`,
+</section>` : ''}`,
 }));
 
 /* ---------- soporte (sin inventar sistemas que aún no existen) ---------- */
 paginas.push(pagina({
   ruta: '/soporte/', activo: 'soporte',
-  titulo: 'Soporte · ISKONEX', descripcion: 'Preguntas frecuentes y cómo recibir soporte técnico de los productos ISKONEX.',
+  titulo: 'Soporte · ISKONEX', descripcion: 'Preguntas frecuentes y cómo pedir soporte técnico para los productos ISKONEX: Vértice, Hotelex, Teclex, CodeKid, Projex y RedNexo.',
   cuerpo: `<section class="sec primera" aria-labelledby="t-so">
   <div class="wrap estrecho">
     ${migas([['Inicio', '/'], ['Soporte']])}
-    ${cabSeccion('Soporte', 'Estamos para acompañarte', 'Aquí encuentras cómo resolver dudas y cómo pedir ayuda con cualquiera de los seis productos.', 't-so')}
+    ${cabSeccion('Soporte', 'Estamos para acompañarte', 'Aquí encuentras cómo resolver dudas y cómo pedir ayuda con cualquiera de los seis productos.', 't-so', 1)}
   </div>
 </section>
 
-<section class="sec alt" id="centro-de-ayuda" aria-labelledby="t-ca">
+${PENDIENTES.centroAyuda ? `<section class="sec alt" id="centro-de-ayuda" aria-labelledby="t-ca">
   <div class="wrap estrecho">
     ${cabSeccion('Centro de ayuda', 'En preparación', '', 't-ca')}
     <p>Estamos organizando guías paso a paso para cada producto. Cuando estén publicadas, las encontrarás aquí.</p>
   </div>
 </section>
 
-<section class="sec" id="documentacion" aria-labelledby="t-do">
+` : ''}${PENDIENTES.documentacion ? `<section class="sec" id="documentacion" aria-labelledby="t-do">
   <div class="wrap estrecho">
     ${cabSeccion('Documentación', 'En preparación', '', 't-do')}
     <p>Los manuales de cada producto aún no están publicados en este sitio. Si necesitas uno ahora, <a href="/contacto/">escríbenos</a> y te lo hacemos llegar.</p>
   </div>
 </section>
 
-<section class="sec alt" id="preguntas-frecuentes" aria-labelledby="t-pf">
+` : ''}<section class="sec alt" id="preguntas-frecuentes" aria-labelledby="t-pf">
   <div class="wrap estrecho">
     ${cabSeccion('Preguntas frecuentes', 'Lo que más nos preguntan', '', 't-pf')}
     <div class="faq">${FAQ_GENERAL.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
@@ -419,7 +430,6 @@ paginas.push(pagina({
     ${cabSeccion('Soporte técnico', 'Cuéntanos qué pasó', '', 't-st')}
     <p>Escríbenos a <a href="mailto:${SITIO.correo}">${SITIO.correo}</a> o usa el <a href="/contacto/">formulario de contacto</a>. Para ayudarte más rápido, incluye:</p>
     <ul class="ticks"><li>El producto y la organización donde ocurre.</li><li>Qué intentabas hacer y qué pasó.</li><li>Una captura de pantalla, si puedes.</li></ul>
-    <p>Estamos integrando un botón de soporte dentro de cada producto para que reportar una incidencia sea aún más directo.</p>
   </div>
 </section>`,
 }));
@@ -433,14 +443,14 @@ paginas.push(pagina({
     ${migas([['Inicio', '/'], ['Contacto']])}
     <div class="dos tope">
       <div>
-        ${cabSeccion('Contacto', 'Hablemos de tu organización', 'Escribe el problema que quieres resolver; no hace falta que tengas definida la solución. Te respondemos con una propuesta inicial.', 't-ct')}
+        ${cabSeccion('Contacto', 'Hablemos de tu organización', 'Escribe el problema que quieres resolver; no hace falta que tengas definida la solución. Te respondemos con una propuesta inicial.', 't-ct', 1)}
         <div class="bloque-info" id="informacion-comercial">
           <h3>Información comercial</h3>
           <p class="correo-linea">${icono('mail')}<a href="mailto:${SITIO.correo}">${SITIO.correo}</a></p>
           <p>Cuéntanos tu caso y el producto que te interesa; te mostramos la plataforma funcionando en una demostración.</p>
         </div>
         <div class="bloque-info" id="demostracion"><h3>Solicitar demostración</h3><p>Elige el producto en el formulario. Te contactamos para coordinar la demostración.</p></div>
-        <div class="bloque-info" id="redes-sociales"><h3>Redes sociales</h3><p>Pronto publicaremos nuestros perfiles oficiales.</p></div>
+        ${PENDIENTES.redes ? `<div class="bloque-info" id="redes-sociales"><h3>Redes sociales</h3><p>Pronto publicaremos nuestros perfiles oficiales.</p></div>` : ''}
       </div>
       <div class="caja-form" id="formulario"><h2 class="h-form" id="t-form">Escríbenos</h2>${formulario()}</div>
     </div>
@@ -452,7 +462,7 @@ paginas.push(pagina({
 {
   const orig = fs.existsSync(path.join(RAIZ, 'data', 'privacidad.html')) ? fs.readFileSync(path.join(RAIZ, 'data', 'privacidad.html'), 'utf8') : '';
   paginas.push(pagina({
-    ruta: '/privacidad.html', activo: '', titulo: 'Política de privacidad · ISKONEX', descripcion: 'Cómo ISKONEX trata los datos personales que recibe en este sitio.',
+    ruta: '/privacidad.html', activo: '', titulo: 'Política de privacidad · ISKONEX', descripcion: 'Política de privacidad de ISKONEX: qué datos personales recibe este sitio, para qué se usan, tus derechos y cómo ejercerlos.',
     cuerpo: `<section class="sec primera"><div class="wrap estrecho legal-txt">${migas([['Inicio', '/'], ['Política de privacidad']])}${orig}</div></section>`,
   }));
 }

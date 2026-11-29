@@ -15,7 +15,7 @@ La política de privacidad vive en `data/privacidad.html`. `calidad.html` rediri
 - Los logos se muestran con su proporción real (con `width`/`height`); no deformarlos.
 - No inventar funciones, capturas, centro de ayuda ni redes sociales: lo que no existe se marca «En preparación».
 - Modo claro por defecto; el botón alterna claro/oscuro y recuerda la elección (`public/js/tema.js`).
-- Formulario de contacto: FormSubmit → `admin@iskonex.com` (ya activado); si falla ofrece el correo directo.
+- Formulario de contacto: FormSubmit → `admin@iskonex.com`. **Estado: sin verificar.** FormSubmit exige confirmar una vez un correo de activación y desde el entorno de desarrollo no se pudo probar un envío real. Solo se muestra «Mensaje enviado» si el servicio confirma de forma explícita; en cualquier otro caso se ofrece el correo directo. Ver el informe de formularios para la solución definitiva.
 
 ## Productos (6) y direcciones
 Vértice · Hotelex (antes Booking) · Teclex (antes Teclea) · CodeKid · Projex (antes Scrum) · RedNexo. Las direcciones actuales están en `data/site.mjs`; cambiarán a `hotelex.`, `teclex.` y `codekid.iskonex.com` cuando existan (se cambian en un solo lugar y se regenera).
