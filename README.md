@@ -16,10 +16,10 @@ Comando de compilación: ninguno. Comando de implementación: `npx wrangler depl
 Probar en local: `cd public && python3 -m http.server 8765` (no aplica `_headers`; para probar la política de seguridad hace falta un servidor que la envíe).
 
 ## Productos y direcciones
-Scrum `scrum.iskonex.com` · Vértice `vertice.iskonex.com` (demo `demovertice.iskonex.com`) ·
+Projex (antes Scrum) `scrum.iskonex.com` · Vértice `vertice.iskonex.com` (demo `demovertice.iskonex.com`) ·
 Hotelex (antes Booking) `booking.iskonex.com` (pasará a `hotelex.iskonex.com`) · TechOps `techops.iskonex.com` ·
 RedNexo `rednexo.iskonex.com` · CodeKid `codekid.iscosanchez.com` · Teclex (antes Teclea) `teclea.iscosanchez.com` (cambiará a `teclex.iskonex.com`). **No se muestran en la web** (decisión 29/11/2026): Soporte y Proyectos (internos, no se venden), MotorTrack (retirado por ahora) y Nexora (sin terminar). Sus logos siguen en `public/brand/productos/` para cuando se publiquen.
 
 ## Marca
 Colores `#08BDFF` `#0A7CFB` `#0B3FD0`, tinta `#050B14`, noche `#071226`. Tipografía Archivo + JetBrains Mono. Formato de logo de producto: «Nombre by ISKONEX» (Vértice y Hotelex ya lo usan).
-Con logo nuevo «by ISKONEX» (arriba en el portal): Vértice, Hotelex, Teclex, CodeKid y RedNexo. Cada logo tiene versión clara y blanca (`-logo-color` / `-logo-blanco`); en modo oscuro las tarjetas son oscuras y usan la blanca. Pendientes de logo nuevo: Scrum (generado) y TechOps (formato anterior).
+Con logo nuevo «by ISKONEX» (los 7 de la web): Vértice, Hotelex, Teclex, CodeKid, Projex (antes Scrum), TechOps y RedNexo. Cada logo tiene versión clara y blanca (`-logo-color` / `-logo-blanco`); en modo oscuro las tarjetas son oscuras y usan la blanca. Los logos de formato anterior (`ISKONEX_*_horizontal_*.svg`) ya no se usan en la web.
