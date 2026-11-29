@@ -23,3 +23,6 @@ RedNexo `rednexo.iskonex.com` · CodeKid `codekid.iscosanchez.com` · Teclex (an
 ## Marca
 Colores `#08BDFF` `#0A7CFB` `#0B3FD0`, tinta `#050B14`, noche `#071226`. Tipografía Archivo + JetBrains Mono. Formato de logo de producto: «Nombre by ISKONEX» (Vértice y Hotelex ya lo usan).
 Con logo nuevo «by ISKONEX» (los 7 de la web): Vértice, Hotelex, Teclex, CodeKid, Projex (antes Scrum), TechOps y RedNexo. Cada logo tiene versión clara y blanca (`-logo-color` / `-logo-blanco`); en modo oscuro las tarjetas son oscuras y usan la blanca. Los logos de formato anterior (`ISKONEX_*_horizontal_*.svg`) ya no se usan en la web.
+
+## Capturas (public/assets/shots)
+Son capturas reales de cada plataforma en demostración. **Se les reemplazó el logo y el nombre viejos por los nuevos** (edición de imagen) mientras cada aplicación completa su actualización; cuando una app ya muestre su logo nuevo, conviene volver a capturarla. Teclex y CodeKid se capturaron en modo demostración local. TechOps no tiene capturas todavía (exige inicio de sesión): pendiente.
