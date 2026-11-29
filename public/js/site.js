@@ -37,7 +37,14 @@
     var data = {}; new FormData(form).forEach(function (v, k) { data[k] = v; });
     fetch('https://formsubmit.co/ajax/admin@iskonex.com', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
-    }).then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success === 'false') throw new Error(); }); })
+    }).then(function (r) {
+      // Solo se da por enviado si el servicio confirma de forma explícita. Una respuesta vacía, ambigua,
+      // con error o que pide activar el formulario NO cuenta como envío.
+      return r.json().then(function (j) {
+        var confirmado = r.ok && (j.success === true || j.success === 'true') && !/activ/i.test(String(j.message || ''));
+        if (!confirmado) throw new Error('sin confirmación');
+      });
+    })
       .then(function () { form.reset(); status.textContent = 'Mensaje enviado. Te responderemos pronto.'; status.classList.add('ok'); })
       .catch(function () {
         var body = encodeURIComponent(data.mensaje + '\n\n— ' + data.nombre + (data.empresa ? ' · ' + data.empresa : '') + '\n' + data.email + ' ' + (data.telefono || ''));
