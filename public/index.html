@@ -2,286 +2,254 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ISKONEX · Software a la medida</title>
-<meta name="description" content="ISKONEX diseña y desarrolla plataformas web: gestión ágil, ventas e inventario, reservas hoteleras, control vehicular e inteligencia sociométrica escolar.">
-<meta property="og:title" content="ISKONEX · Software a la medida">
-<meta property="og:description" content="Cinco plataformas web en producción para gestionar equipos, tiendas, hoteles, flotas y colegios.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISKONEX · Agile Work Platform — Software para equipos y negocios</title>
+<meta name="description" content="ISKONEX: plataformas web para gestionar equipos, tiendas, hoteles, soporte técnico, vehículos y educación. Conecta equipos. Impulsa resultados.">
+<meta name="theme-color" content="#071226">
+<script src="/js/tema.js"></script>
 <link rel="canonical" href="https://iskonex.com/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="ISKONEX · Agile Work Platform">
+<meta property="og:description" content="Conecta equipos. Impulsa resultados. Una plataforma, varios productos para tu negocio.">
 <meta property="og:url" content="https://iskonex.com/">
-<meta property="og:image" content="https://iskonex.com/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://iskonex.com/brand/og-iskonex.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://iskonex.com/brand/og-iskonex.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://iskonex.com/assets/og.jpg">
-<meta name="theme-color" content="#06080c">
-<link rel="icon" href="assets/logos/iskonex-mark.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
+<a class="skip" href="#productos">Saltar al contenido</a>
 
-<header class="top" id="top">
-  <div class="wrap top-in">
-    <a class="brand" href="#top" aria-label="ISKONEX, inicio">
-      <img src="assets/logos/iskonex-mark.webp" alt="" width="34" height="34">
-      <span>ISKONEX</span>
-    </a>
-    <nav aria-label="Principal">
-      <a href="#panorama">Panorama</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#metodo">Método</a>
-      <a href="#modelo">Servicio</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="ISKONEX, inicio"><img class="on-light" src="/brand/ISKONEX_horizontal_color.svg" alt="ISKONEX" width="182" height="34"><img class="on-dark" src="/brand/ISKONEX_horizontal_blanco-fondo-oscuro.svg" alt="" width="182" height="34"></a>
+    <div class="der">
+    <nav class="main" id="nav" aria-label="Principal">
+      <a href="#productos">Productos</a>
+      <a href="#plataforma">Plataforma</a>
+      <a href="#metodo">Cómo trabajamos</a>
+      <a href="#calidad">Calidad</a>
+      <a href="https://soporte.iskonex.com" rel="noopener">Soporte</a>
+      <a class="btn primary sm" href="#contacto">Solicitar demo</a>
     </nav>
-    <a class="btn btn-solid" href="#contacto">Hablemos</a>
+    <button class="theme" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" id="mb">Menú</button>
+    </div>
   </div>
 </header>
 
 <main>
-
-<!-- HERO -->
-<section class="hero">
+<section class="hero" aria-labelledby="h1">
   <div class="wrap">
-    <div class="hero-grid">
-    <div class="hero-copy">
-    <p class="eyebrow"><span class="dot"></span>Estudio de desarrollo de software</p>
-    <h1>Software que sostiene la operación de su negocio.</h1>
-    <p class="lead">Diseñamos, construimos y mantenemos plataformas web a la medida: desde el tablero de un equipo ágil hasta la caja de una tienda o la recepción de un hotel. Cada una funciona hoy, con usuarios, roles y datos reales.</p>
-    <div class="hero-cta">
-      <a class="btn btn-solid" href="#proyectos">Ver los proyectos</a>
-      <a class="btn btn-line" href="#contacto">Solicitar una propuesta</a>
+    <img class="logo-big on-dark" src="/brand/iskonex-vertical-blanco.png" alt="" width="1000" height="509"><img class="logo-big on-light" src="/brand/iskonex-vertical-color.png" alt="" width="1000" height="509">
+    <p class="mono">Agile Work Platform</p>
+    <h1 id="h1">Conecta equipos. <em>Impulsa resultados.</em></h1>
+    <p class="lead">Una plataforma. Equipos alineados. Resultados extraordinarios. Software hecho en Colombia para gestionar equipos, tiendas, hoteles, servicio técnico, vehículos y educación.</p>
+    <div class="acciones">
+      <a class="btn primary" href="#productos">Ver productos</a>
+      <a class="btn ghost" href="#contacto">Hablar con nosotros</a>
     </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <figure class="frame back"><div class="bar"><i></i><i></i><i></i><span class="mono">booking · panel</span></div><img src="assets/shots/booking-panel.webp" alt=""></figure>
-      <figure class="frame front"><div class="bar"><i></i><i></i><i></i><span class="mono">scrum · tablero</span></div><img src="assets/shots/scrum-tablero.webp" alt=""></figure>
-    </div>
-    </div>
-    <dl class="facts">
-      <div><dt>05</dt><dd>plataformas en operación</dd></div>
-      <div><dt>690+</dt><dd>pruebas automatizadas en reglas y negocio</dd></div>
-      <div><dt>100%</dt><dd>en la nube, sin instalar nada</dd></div>
-      <div><dt>5</dt><dd>sectores: equipos, comercio, hotelería, movilidad y educación</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- PANORAMA -->
-<section class="sec" id="panorama">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow mono">01 — Panorama</p>
-      <h2>Un mismo estándar de ingeniería, cinco problemas distintos.</h2>
-      <p>Todas las plataformas comparten la misma base: acceso por roles, datos aislados por organización, reglas de seguridad verificadas con pruebas y publicación continua. Lo que cambia es el dominio del negocio.</p>
-    </header>
-
-    <ol class="index">
-      <li><a href="#scrum"><span class="n mono">01</span><span class="t">Scrum</span><span class="d">Gestión ágil de proyectos y equipos</span><span class="s mono">Equipos</span><span class="ar" aria-hidden="true">→</span></a></li>
-      <li><a href="#store"><span class="n mono">02</span><span class="t">Store</span><span class="d">Ventas, inventario y cajas para tiendas</span><span class="s mono">Comercio</span><span class="ar" aria-hidden="true">→</span></a></li>
-      <li><a href="#booking"><span class="n mono">03</span><span class="t">Booking</span><span class="d">Reservas y operación hotelera completa</span><span class="s mono">Hotelería</span><span class="ar" aria-hidden="true">→</span></a></li>
-      <li><a href="#motortrack"><span class="n mono">04</span><span class="t">MotorTrack</span><span class="d">Control de documentos y mantenimiento vehicular</span><span class="s mono">Movilidad</span><span class="ar" aria-hidden="true">→</span></a></li>
-      <li><a href="#rednexo"><span class="n mono">05</span><span class="t">RedNexo</span><span class="d">Inteligencia sociométrica para colegios</span><span class="s mono">Educación</span><span class="ar" aria-hidden="true">→</span></a></li>
-    </ol>
-  </div>
-</section>
-
-<!-- PROYECTOS -->
-<section class="sec sec-alt" id="proyectos">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow mono">02 — Proyectos</p>
-      <h2>Producto real, vistas reales.</h2>
-      <p>Las capturas son del interior de cada plataforma, con datos de demostración. Seleccione una miniatura para ampliar la vista.</p>
-    </header>
-
-    <!-- SCRUM -->
-    <article class="proj" id="scrum" data-gallery>
-      <div class="proj-text">
-        <div class="proj-top">
-          <span class="num mono">01 / 05</span>
-          <span class="tag mono">Gestión de equipos</span>
-        </div>
-        <div class="logo-tile"><img src="assets/logos/scrum.webp" alt="Logotipo de Iskonex Scrum" loading="lazy"></div>
-        <h3>Iskonex Scrum</h3>
-        <p class="tagline">Conecta equipos. Impulsa resultados.</p>
-        <p>Plataforma de trabajo ágil para equipos que construyen producto. Reúne en un solo lugar el tablero, el backlog, los sprints y las ceremonias de Scrum, de modo que el equipo sepa qué hace, por qué y cuánto falta.</p>
-        <h4 class="mono">Para qué sirve</h4>
-        <ul class="ticks">
-          <li>Tablero por carriles y épicas con estados, bloqueos y responsables.</li>
-          <li>Product Backlog con prioridad, puntos y estimación; Sprint Backlog por iteración.</li>
-          <li>Burndown, velocidad del equipo, agenda de eventos y retrospectiva.</li>
-          <li>Roles (administrador, Scrum Master, equipo), invitaciones y respaldos del proyecto.</li>
-        </ul>
-        <ul class="chips mono"><li>Firebase Auth</li><li>Firestore</li><li>Cloudflare</li><li>42 pruebas de reglas</li></ul>
-      </div>
-      <div class="proj-shots">
-        <figure class="frame main"><div class="bar"><i></i><i></i><i></i><span class="mono">scrum · tablero</span></div><img src="assets/shots/scrum-tablero.webp" alt="Tablero Scrum con carriles por épica y columnas de estado" loading="lazy"></figure>
-        <div class="thumbs">
-          <button type="button" class="on" data-src="assets/shots/scrum-tablero.webp" data-label="scrum · tablero" data-alt="Tablero Scrum con carriles por épica y columnas de estado"><img src="assets/shots/scrum-tablero.webp" alt="" loading="lazy"><span class="mono">Tablero</span></button>
-          <button type="button" data-src="assets/shots/scrum-backlog.webp" data-label="scrum · product backlog" data-alt="Product Backlog con prioridad, puntos y estado"><img src="assets/shots/scrum-backlog.webp" alt="" loading="lazy"><span class="mono">Backlog</span></button>
-          <button type="button" data-src="assets/shots/scrum-sprints.webp" data-label="scrum · sprints" data-alt="Lista de sprints con velocidad del equipo"><img src="assets/shots/scrum-sprints.webp" alt="" loading="lazy"><span class="mono">Sprints</span></button>
-        </div>
-      </div>
-    </article>
-
-    <!-- STORE -->
-    <article class="proj flip" id="store" data-gallery>
-      <div class="proj-text">
-        <div class="proj-top">
-          <span class="num mono">02 / 05</span>
-          <span class="tag mono">Comercio</span>
-        </div>
-        <div class="logo-tile"><img src="assets/logos/store.webp" alt="Logotipo de Store by Iskonex" loading="lazy"></div>
-        <h3>Store by Iskonex</h3>
-        <p class="tagline">Tu negocio, siempre un paso adelante.</p>
-        <p>Sistema de ventas, inventario y cajas para tiendas. Un solo producto atiende a muchos negocios: cada tienda es una organización aislada, con sus sucursales, su equipo y su catálogo.</p>
-        <h4 class="mono">Para qué sirve</h4>
-        <ul class="ticks">
-          <li>Catálogo con variantes por talla y color, y código único por producto.</li>
-          <li>Entradas de mercancía por sucursal; la existencia nunca queda en negativo.</li>
-          <li>Cajas por sucursal: apertura con efectivo, venta, medios de pago y cierre con arqueo.</li>
-          <li>Roles de propietario, gerente, bodeguero y cajero, cada uno con su vista.</li>
-        </ul>
-        <ul class="chips mono"><li>Multi-negocio</li><li>Firebase</li><li>Cloudflare</li><li>378 pruebas</li></ul>
-      </div>
-      <div class="proj-shots">
-        <figure class="frame main"><div class="bar"><i></i><i></i><i></i><span class="mono">store · variantes</span></div><img src="assets/shots/store-variantes.webp" alt="Gestión de variantes de producto por talla y color" loading="lazy"></figure>
-        <div class="thumbs">
-          <button type="button" class="on" data-src="assets/shots/store-variantes.webp" data-label="store · variantes" data-alt="Gestión de variantes de producto por talla y color"><img src="assets/shots/store-variantes.webp" alt="" loading="lazy"><span class="mono">Variantes</span></button>
-          <button type="button" data-src="assets/shots/store-entradas.webp" data-label="store · entradas de mercancía" data-alt="Entradas de mercancía por sucursal"><img src="assets/shots/store-entradas.webp" alt="" loading="lazy"><span class="mono">Entradas</span></button>
-          <button type="button" data-src="assets/shots/store-cierres.webp" data-label="store · cierres de caja" data-alt="Cierres de caja con arqueo y diferencias"><img src="assets/shots/store-cierres.webp" alt="" loading="lazy"><span class="mono">Cierres</span></button>
-        </div>
-      </div>
-    </article>
-
-    <!-- BOOKING -->
-    <article class="proj" id="booking" data-gallery>
-      <div class="proj-text">
-        <div class="proj-top">
-          <span class="num mono">03 / 05</span>
-          <span class="tag mono">Hotelería</span>
-        </div>
-        <div class="logo-tile"><img src="assets/logos/booking.webp" alt="Logotipo de Iskonex Booking" loading="lazy"></div>
-        <h3>Iskonex Booking</h3>
-        <p class="tagline">Reservas y gestión hotelera en una sola plataforma.</p>
-        <p>Dos caras de un mismo sistema: una web pública donde el huésped consulta disponibilidad en tiempo real y solicita su reserva, y un panel interno con todo lo que un hotel necesita para operar cada día.</p>
-        <h4 class="mono">Para qué sirve</h4>
-        <ul class="ticks">
-          <li>Reservas, calendario por habitación, recepción, huéspedes, folios y pagos.</li>
-          <li>Housekeeping, mantenimiento y objetos perdidos con seguimiento por tarea.</li>
-          <li>Inventarios, almacenes, compras y requisiciones.</li>
-          <li>Restaurante y bar: punto de venta, cocina, caja, menú con recetas y minibar.</li>
-          <li>Web pública personalizable, reportes, usuarios por rol y auditoría.</li>
-        </ul>
-        <ul class="chips mono"><li>8 roles de personal</li><li>Firebase</li><li>Cloudflare</li><li>270 pruebas</li></ul>
-      </div>
-      <div class="proj-shots">
-        <figure class="frame main"><div class="bar"><i></i><i></i><i></i><span class="mono">booking · panel</span></div><img src="assets/shots/booking-panel.webp" alt="Panel del hotel con ocupación, llegadas y estado de habitaciones" loading="lazy"></figure>
-        <div class="thumbs">
-          <button type="button" class="on" data-src="assets/shots/booking-panel.webp" data-label="booking · panel" data-alt="Panel del hotel con ocupación, llegadas y estado de habitaciones"><img src="assets/shots/booking-panel.webp" alt="" loading="lazy"><span class="mono">Panel</span></button>
-          <button type="button" data-src="assets/shots/booking-calendario.webp" data-label="booking · calendario" data-alt="Calendario de ocupación por habitación"><img src="assets/shots/booking-calendario.webp" alt="" loading="lazy"><span class="mono">Calendario</span></button>
-          <button type="button" data-src="assets/shots/booking-habitaciones.webp" data-label="booking · habitaciones" data-alt="Mapa de habitaciones con su estado"><img src="assets/shots/booking-habitaciones.webp" alt="" loading="lazy"><span class="mono">Habitaciones</span></button>
-        </div>
-      </div>
-    </article>
-
-    <!-- MOTORTRACK -->
-    <article class="proj flip" id="motortrack" data-gallery>
-      <div class="proj-text">
-        <div class="proj-top">
-          <span class="num mono">04 / 05</span>
-          <span class="tag mono">Movilidad</span>
-        </div>
-        <div class="logo-tile"><img src="assets/logos/motortrack.webp" alt="Logotipo de Iskonex MotorTrack" loading="lazy"></div>
-        <h3>Iskonex MotorTrack</h3>
-        <p class="tagline">Tu vehículo, siempre bajo control.</p>
-        <p>Control de carros y motos, personales o de una flota pequeña. Evita multas y sorpresas: avisa antes de que venza cada documento y cuándo toca el próximo mantenimiento.</p>
-        <h4 class="mono">Para qué sirve</h4>
-        <ul class="ticks">
-          <li>Seguimiento de SOAT, impuesto, técnico-mecánica y seguro, con histórico.</li>
-          <li>Cambio de aceite según kilometraje, con estimación de días restantes.</li>
-          <li>Registro de mantenimientos, costos y talleres por vehículo.</li>
-          <li>Recordatorios automáticos diarios por correo y Telegram.</li>
-          <li>Ingreso con Google y aprobación de usuarios por el administrador.</li>
-        </ul>
-        <ul class="chips mono"><li>Firebase</li><li>Cloudflare Pages</li><li>GitHub Actions</li><li>Correo + Telegram</li></ul>
-      </div>
-      <div class="proj-shots">
-        <figure class="frame main"><div class="bar"><i></i><i></i><i></i><span class="mono">motortrack · flota</span></div><img src="assets/shots/motortrack-flota.webp" alt="Vista de vehículos con alertas de vencimiento" loading="lazy"></figure>
-        <div class="thumbs">
-          <button type="button" class="on" data-src="assets/shots/motortrack-flota.webp" data-label="motortrack · flota" data-alt="Vista de vehículos con alertas de vencimiento"><img src="assets/shots/motortrack-flota.webp" alt="" loading="lazy"><span class="mono">Flota</span></button>
-          <button type="button" data-src="assets/shots/motortrack-vehiculo.webp" data-label="motortrack · vehículo" data-alt="Ficha de un vehículo con documentos y aceite"><img src="assets/shots/motortrack-vehiculo.webp" alt="" loading="lazy"><span class="mono">Vehículo</span></button>
-          <button type="button" data-src="assets/shots/motortrack-mantenimiento.webp" data-label="motortrack · mantenimiento" data-alt="Histórico de mantenimientos de un vehículo"><img src="assets/shots/motortrack-mantenimiento.webp" alt="" loading="lazy"><span class="mono">Histórico</span></button>
-        </div>
-      </div>
-    </article>
-
-    <!-- REDNEXO -->
-    <article class="proj" id="rednexo" data-gallery>
-      <div class="proj-text">
-        <div class="proj-top">
-          <span class="num mono">05 / 05</span>
-          <span class="tag mono">Educación</span>
-        </div>
-        <div class="logo-tile"><img src="assets/logos/rednexo.webp" alt="Logotipo de RedNexo" loading="lazy"></div>
-        <h3>RedNexo</h3>
-        <p class="tagline">Inteligencia sociométrica para psicólogos escolares.</p>
-        <p>Convierte encuestas de relaciones entre estudiantes en un mapa visual de cada grupo. Ayuda al equipo psicosocial del colegio a ver quién lidera, quién queda aislado y dónde conviene intervenir.</p>
-        <h4 class="mono">Para qué sirve</h4>
-        <ul class="ticks">
-          <li>Sociograma interactivo con conexiones positivas, neutras y negativas.</li>
-          <li>Matriz sociométrica y ranking de conexiones por estudiante.</li>
-          <li>Constructor de encuestas con enlace público para que el estudiante responda.</li>
-          <li>Gestión de grupos, reportes por grupo y exportación a PDF o HTML.</li>
-          <li>Roles (superadministrador, psicólogo, solo lectura) y registro de actividad.</li>
-        </ul>
-        <ul class="chips mono"><li>React</li><li>Firebase</li><li>Firebase Hosting</li><li>GitHub Actions</li></ul>
-      </div>
-      <div class="proj-shots">
-        <figure class="frame main"><div class="bar"><i></i><i></i><i></i><span class="mono">rednexo · sociograma</span></div><img src="assets/shots/rednexo-sociograma.webp" alt="Sociograma interactivo con conexiones entre estudiantes" loading="lazy"></figure>
-        <div class="thumbs">
-          <button type="button" class="on" data-src="assets/shots/rednexo-sociograma.webp" data-label="rednexo · sociograma" data-alt="Sociograma interactivo con conexiones entre estudiantes"><img src="assets/shots/rednexo-sociograma.webp" alt="" loading="lazy"><span class="mono">Sociograma</span></button>
-          <button type="button" data-src="assets/shots/rednexo-matriz.webp" data-label="rednexo · matriz" data-alt="Matriz sociométrica con conexiones por estudiante"><img src="assets/shots/rednexo-matriz.webp" alt="" loading="lazy"><span class="mono">Matriz</span></button>
-          <button type="button" data-src="assets/shots/rednexo-reportes.webp" data-label="rednexo · reportes" data-alt="Panel de reportes y exportación"><img src="assets/shots/rednexo-reportes.webp" alt="" loading="lazy"><span class="mono">Reportes</span></button>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- MÉTODO -->
-<section class="sec" id="metodo">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow mono">03 — Método</p>
-      <h2>Cómo construimos.</h2>
-      <p>Trabajamos con Scrum sobre nuestra propia plataforma: backlog priorizado, sprints cortos y entregas que usted puede probar al final de cada ciclo.</p>
-    </header>
-    <ol class="steps">
-      <li><span class="mono">01</span><h3>Descubrimiento</h3><p>Entendemos su operación y definimos el backlog con criterios de aceptación claros.</p></li>
-      <li><span class="mono">02</span><h3>Construcción por sprints</h3><p>Entregas incrementales que se revisan con usted en celular y computador.</p></li>
-      <li><span class="mono">03</span><h3>Seguridad y pruebas</h3><p>Reglas de acceso verificadas con emuladores y pruebas automatizadas antes de publicar.</p></li>
-      <li><span class="mono">04</span><h3>Publicación continua</h3><p>Cada cambio sube de GitHub a Cloudflare de forma automática, sin intervenciones manuales.</p></li>
-    </ol>
-    <div class="pipeline mono" aria-label="Flujo de publicación">
-      <span>GitHub</span><i aria-hidden="true">→</i><span>Cloudflare</span><i aria-hidden="true">→</i><span>Firebase</span><i aria-hidden="true">→</i><span>Su equipo</span>
+    <div class="cifras" aria-label="Datos de la plataforma">
+      <div><b>9</b><span>productos en una sola familia</span></div>
+      <div><b>690+</b><span>pruebas automatizadas de reglas y negocio</span></div>
+      <div><b>100%</b><span>en la nube, sin instalar nada</span></div>
     </div>
   </div>
 </section>
 
-<!-- MODELO -->
-<section class="sec sec-alt" id="modelo">
-  <div class="wrap grid2">
-    <header class="sec-head">
-      <p class="eyebrow mono">04 — Servicio</p>
-      <h2>Software como servicio: usted usa, nosotros mantenemos.</h2>
-    </header>
-    <div class="prose">
-      <p>Las plataformas se ofrecen en la nube y se licencian por uso. No hay instalación ni copias sueltas del programa: usted accede con su cuenta, su organización queda aislada de las demás y siempre trabaja con la versión más reciente.</p>
+<section id="productos" aria-labelledby="t-prod">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">Productos</p>
+      <h2 id="t-prod">Una familia de herramientas, cada una para un trabajo</h2>
+      <p>Cada producto funciona solo y tiene su propia dirección. Todos comparten la misma forma de entrar, la misma seguridad y el mismo soporte.</p>
+    </div>
+
+    <div class="grupo">
+      <h3>Equipos y trabajo ágil</h3>
+      <div class="cards">
+        <article class="card">
+          <span class="etq">Disponible</span>
+          <img class="pl" src="/brand/productos/ISKONEX_Scrum_horizontal_color.svg" alt="ISKONEX Scrum" width="290" height="54">
+          <h4>Plataforma de trabajo ágil</h4>
+          <p>Gestiona proyectos con Scrum: del backlog al sprint, con tu equipo alineado.</p>
+          <ul><li>Tablero, Product Backlog y Sprint Backlog</li><li>Agenda de eventos y retrospectiva</li><li>Varias empresas, roles y respaldos</li></ul>
+          <div class="pie"><a class="btn primary" href="https://scrum.iskonex.com" rel="noopener">Abrir Scrum</a><a class="btn line" href="#contacto">Pedir demo</a></div>
+        </article>
+        <article class="card">
+          <span class="etq">Disponible</span>
+          <img class="pl" src="/brand/productos/ISKONEX_Soporte_horizontal_color.svg" alt="ISKONEX Soporte" width="290" height="54">
+          <h4>Tickets y atención a clientes</h4>
+          <p>Un solo lugar para recibir, seguir y resolver las solicitudes de tus usuarios.</p>
+          <ul><li>Botón de soporte dentro de cada producto</li><li>Aviso inmediato al celular</li><li>Panel privado de gestión</li></ul>
+          <div class="pie"><a class="btn primary" href="https://soporte.iskonex.com" rel="noopener">Pedir ayuda</a></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <h3>Comercio y hotelería</h3>
+      <div class="cards">
+        <article class="card destacada">
+          <span class="etq">Disponible</span>
+          <img class="pl" src="/brand/productos/vertice-logo-color.svg" alt="Vértice by ISKONEX" width="273" height="54">
+          <h4>Ventas, inventario y cajas</h4>
+          <p>Para almacenes y tiendas de toda índole: controla qué tienes, qué vendes y cuadra la caja.</p>
+          <ul><li>Productos con tallas, colores y sucursales</li><li>Caja con arqueo, cierres y medios de pago</li><li>Roles: propietario, gerente, bodeguero, cajero</li><li>Licencias y planes por negocio</li></ul>
+          <div class="pie"><a class="btn primary" href="https://demovertice.iskonex.com" rel="noopener">Probar el demo</a><a class="btn line" href="https://vertice.iskonex.com" rel="noopener">Entrar</a></div>
+        </article>
+        <article class="card destacada">
+          <span class="etq">Disponible</span>
+          <img class="pl" src="/brand/productos/hotelex-logo-color.png" alt="Hotelex by ISKONEX" width="230" height="54">
+          <h4>Reservas y gestión hotelera</h4>
+          <p>Recibe reservas directas en tu propia web y maneja todo el hotel desde un solo panel.</p>
+          <ul><li>Disponibilidad en tiempo real y reserva directa</li><li>Recepción, folios, pagos y housekeeping</li><li>Inventarios, restaurante y bar</li><li>Cada hotel con su propia instalación</li></ul>
+          <div class="pie"><a class="btn primary" href="https://booking.iskonex.com" rel="noopener">Ver hotel demo</a><a class="btn line" href="#contacto">Cotizar</a></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <h3>Operación y mantenimiento</h3>
+      <div class="cards">
+        <article class="card">
+          <span class="etq">Disponible</span>
+          <img class="pl" src="/brand/productos/ISKONEX_TechOps_horizontal_color.svg" alt="ISKONEX TechOps" width="290" height="54">
+          <h4>Servicio técnico organizado</h4>
+          <p>Clientes, equipos con serial e historial, y agenda de visitas en un solo lugar.</p>
+          <ul><li>Ficha de cada equipo y sus servicios</li><li>Diagnóstico, solución, costo y garantía</li><li>Agenda de visitas con avisos</li></ul>
+          <div class="pie"><a class="btn primary" href="https://techops.iskonex.com" rel="noopener">Abrir TechOps</a></div>
+        </article>
+        <article class="card">
+          <span class="etq">Disponible</span>
+          <img class="pl" src="/brand/productos/ISKONEX_MotorTrack_horizontal_color.svg" alt="ISKONEX MotorTrack" width="290" height="54">
+          <h4>Vehículos al día</h4>
+          <p>Nunca más un SOAT vencido: recordatorios de documentos y mantenimiento de carros y motos.</p>
+          <ul><li>SOAT, tecnomecánica, seguro e impuestos</li><li>Aceite y mantenimientos con histórico</li><li>Avisos por correo y Telegram</li></ul>
+          <div class="pie"><a class="btn primary" href="https://motortrack.iskonex.com" rel="noopener">Abrir MotorTrack</a><a class="btn line" href="#contacto">Para flotas</a></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <h3>Educación</h3>
+      <div class="cards">
+        <article class="card">
+          <span class="etq">Disponible</span>
+          <img class="pl" src="/brand/productos/ISKONEX_RedNexo_horizontal_color.svg" alt="ISKONEX RedNexo" width="290" height="54">
+          <h4>Inteligencia sociométrica escolar</h4>
+          <p>Herramienta para psicólogos escolares: entiende las relaciones dentro del grupo.</p>
+          <ul><li>Encuestas con enlace público por colegio</li><li>Datos aislados por institución</li><li>Roles de administrador, psicólogo y lectura</li></ul>
+          <div class="pie"><a class="btn primary" href="https://rednexo.iskonex.com" rel="noopener">Abrir RedNexo</a><a class="btn line" href="#contacto">Para colegios</a></div>
+        </article>
+        <article class="card">
+          <span class="etq pronto">Acceso por solicitud</span>
+          <img class="pl" src="/brand/productos/ISKONEX_Nexora_horizontal_color.svg" alt="ISKONEX Nexora" width="290" height="54">
+          <h4>El universo del pensamiento lógico</h4>
+          <p>Plataforma educativa 3D de lógica y pensamiento computacional, con panel docente.</p>
+          <ul><li>7 mundos jugables y 100 retos</li><li>Grupos, tareas y resultados para docentes</li><li>Informes en CSV y PDF</li></ul>
+          <div class="pie"><a class="btn primary" href="#contacto">Solicitar acceso</a></div>
+        </article>
+        <article class="card">
+          <span class="etq pronto">Nuevo</span>
+          <img class="pl pl-sq" src="/brand/productos/codekid-robot.png" alt="CodeKid" width="100" height="100" loading="lazy">
+          <h4>Programación para niñas y niños</h4>
+          <p>Aprender a programar jugando, de 7 a 16 años: del movimiento con bloques al código real.</p>
+          <ul><li>Mapa de aventura con 10 niveles</li><li>Bloques visuales y luego JavaScript y Python</li><li>Aulas y panel de progreso para docentes</li></ul>
+          <div class="pie"><a class="btn primary" href="https://codekid.iscosanchez.com" rel="noopener">Probar CodeKid</a><a class="btn line" href="#contacto">Para colegios</a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vistas" aria-labelledby="t-vis">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">Producto real</p>
+      <h2 id="t-vis">Vistas reales de las plataformas</h2>
+      <p>Capturas del interior de cada plataforma, con datos de demostración. Elige un producto y una miniatura para ampliar la vista. Algunas capturas se hicieron antes de los nuevos nombres: Vértice se llamaba Store y Hotelex se llamaba Booking.</p>
+    </div>
+    <div class="visor" data-visor>
+      <div class="tabs" role="tablist" aria-label="Productos">
+        <button type="button" role="tab" aria-selected="true" aria-controls="p-scrum" data-tab="p-scrum">Scrum</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="p-vertice" data-tab="p-vertice">Vértice</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="p-hotelex" data-tab="p-hotelex">Hotelex</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="p-motortrack" data-tab="p-motortrack">MotorTrack</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="p-rednexo" data-tab="p-rednexo">RedNexo</button>
+      </div>
+      <div class="panel" role="tabpanel" id="p-scrum">
+        <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">scrum · tablero</span></div><img src="/assets/shots/scrum-tablero.webp" alt="Tablero Scrum con carriles por épica y columnas de estado" width="1280" height="800" loading="lazy"></figure>
+        <div class="thumbs"><button type="button" class="on" data-src="/assets/shots/scrum-tablero.webp" data-label="scrum · tablero" data-alt="Tablero Scrum con carriles por épica y columnas de estado"><img src="/assets/shots/scrum-tablero.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Tablero</span></button><button type="button" data-src="/assets/shots/scrum-backlog.webp" data-label="scrum · product backlog" data-alt="Product Backlog con prioridad, puntos y estado"><img src="/assets/shots/scrum-backlog.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Backlog</span></button><button type="button" data-src="/assets/shots/scrum-sprints.webp" data-label="scrum · sprints" data-alt="Lista de sprints con velocidad del equipo"><img src="/assets/shots/scrum-sprints.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Sprints</span></button></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-vertice" hidden>
+        <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">vértice · variantes</span></div><img src="/assets/shots/store-variantes.webp" alt="Gestión de variantes de producto por talla y color" width="1280" height="800" loading="lazy"></figure>
+        <div class="thumbs"><button type="button" class="on" data-src="/assets/shots/store-variantes.webp" data-label="vértice · variantes" data-alt="Gestión de variantes de producto por talla y color"><img src="/assets/shots/store-variantes.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Variantes</span></button><button type="button" data-src="/assets/shots/store-entradas.webp" data-label="vértice · entradas de mercancía" data-alt="Entradas de mercancía por sucursal"><img src="/assets/shots/store-entradas.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Entradas</span></button><button type="button" data-src="/assets/shots/store-cierres.webp" data-label="vértice · cierres de caja" data-alt="Cierres de caja con arqueo y diferencias"><img src="/assets/shots/store-cierres.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Cierres</span></button></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-hotelex" hidden>
+        <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">hotelex · panel</span></div><img src="/assets/shots/booking-panel.webp" alt="Panel del hotel con ocupación, llegadas y estado de habitaciones" width="1280" height="800" loading="lazy"></figure>
+        <div class="thumbs"><button type="button" class="on" data-src="/assets/shots/booking-panel.webp" data-label="hotelex · panel" data-alt="Panel del hotel con ocupación, llegadas y estado de habitaciones"><img src="/assets/shots/booking-panel.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Panel</span></button><button type="button" data-src="/assets/shots/booking-calendario.webp" data-label="hotelex · calendario" data-alt="Calendario de ocupación por habitación"><img src="/assets/shots/booking-calendario.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Calendario</span></button><button type="button" data-src="/assets/shots/booking-habitaciones.webp" data-label="hotelex · habitaciones" data-alt="Mapa de habitaciones con su estado"><img src="/assets/shots/booking-habitaciones.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Habitaciones</span></button></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-motortrack" hidden>
+        <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">motortrack · flota</span></div><img src="/assets/shots/motortrack-flota.webp" alt="Vista de vehículos con alertas de vencimiento" width="1280" height="800" loading="lazy"></figure>
+        <div class="thumbs"><button type="button" class="on" data-src="/assets/shots/motortrack-flota.webp" data-label="motortrack · flota" data-alt="Vista de vehículos con alertas de vencimiento"><img src="/assets/shots/motortrack-flota.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Flota</span></button><button type="button" data-src="/assets/shots/motortrack-vehiculo.webp" data-label="motortrack · vehículo" data-alt="Ficha de un vehículo con documentos y aceite"><img src="/assets/shots/motortrack-vehiculo.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Vehículo</span></button><button type="button" data-src="/assets/shots/motortrack-mantenimiento.webp" data-label="motortrack · mantenimiento" data-alt="Histórico de mantenimientos de un vehículo"><img src="/assets/shots/motortrack-mantenimiento.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Histórico</span></button></div>
+      </div>
+      <div class="panel" role="tabpanel" id="p-rednexo" hidden>
+        <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">rednexo · sociograma</span></div><img src="/assets/shots/rednexo-sociograma.webp" alt="Sociograma de un grupo escolar" width="1280" height="800" loading="lazy"></figure>
+        <div class="thumbs"><button type="button" class="on" data-src="/assets/shots/rednexo-sociograma.webp" data-label="rednexo · sociograma" data-alt="Sociograma de un grupo escolar"><img src="/assets/shots/rednexo-sociograma.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Sociograma</span></button><button type="button" data-src="/assets/shots/rednexo-matriz.webp" data-label="rednexo · matriz" data-alt="Matriz sociométrica del grupo"><img src="/assets/shots/rednexo-matriz.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Matriz</span></button><button type="button" data-src="/assets/shots/rednexo-reportes.webp" data-label="rednexo · reportes" data-alt="Reportes para el psicólogo escolar"><img src="/assets/shots/rednexo-reportes.webp" alt="" loading="lazy" width="320" height="200"><span class="mono">Reportes</span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plataforma" aria-labelledby="t-plat">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">Una plataforma</p>
+      <h2 id="t-plat">Lo que todos los productos tienen en común</h2>
+      <p>Construimos una sola base para que tú no tengas que aprender cada herramienta desde cero.</p>
+    </div>
+    <div class="cols">
+      <div class="col"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>Entras con tu cuenta de Google</h3><p>Sin contraseñas nuevas que recordar. Cada persona ve solo lo que su rol le permite.</p></div>
+      <div class="col"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Tus datos, aislados</h3><p>La información de cada empresa o negocio está separada por reglas de seguridad y copias de respaldo.</p></div>
+      <div class="col"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>En el computador y el celular</h3><p>Se instalan como aplicación desde el navegador y se adaptan a cualquier pantalla.</p></div>
+      <div class="col"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0116 0v4a2 2 0 01-2 2h-1v-6h3M4 12v4a2 2 0 002 2h1v-6H4"/><path d="M18 18v1a2 2 0 01-2 2h-3"/></svg></div><h3>Soporte integrado</h3><p>Un botón dentro de cada producto crea tu ticket y avisa a nuestro equipo al instante.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="metodo" aria-labelledby="t-met">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">Método</p>
+      <h2 id="t-met">Cómo construimos</h2>
+      <p>Trabajamos con Scrum sobre nuestra propia plataforma: backlog priorizado, sprints cortos y entregas que puedes probar al final de cada ciclo.</p>
+    </div>
+    <div class="pasos cuatro">
+      <div class="paso"><h3>Descubrimiento</h3><p>Entendemos tu operación y definimos el backlog con criterios de aceptación claros.</p></div>
+      <div class="paso"><h3>Construcción por sprints</h3><p>Entregas incrementales que se revisan contigo en celular y computador.</p></div>
+      <div class="paso"><h3>Seguridad y pruebas</h3><p>Reglas de acceso verificadas con emuladores y pruebas automatizadas antes de publicar.</p></div>
+      <div class="paso"><h3>Publicación continua</h3><p>Cada cambio sube de GitHub a Cloudflare de forma automática, sin intervenciones manuales.</p></div>
+    </div>
+    <div class="pipeline mono" aria-label="Flujo de publicación"><span>GitHub</span><i aria-hidden="true">→</i><span>Cloudflare</span><i aria-hidden="true">→</i><span>Firebase</span><i aria-hidden="true">→</i><span>Tu equipo</span></div>
+  </div>
+</section>
+
+<section id="modelo" aria-labelledby="t-mod">
+  <div class="wrap modelo">
+    <div class="sec-head">
+      <p class="mono">Servicio</p>
+      <h2 id="t-mod">Software como servicio: tú lo usas, nosotros lo mantenemos</h2>
+    </div>
+    <div>
+      <p>Las plataformas se ofrecen en la nube y se licencian por uso. No hay instalación ni copias sueltas del programa: accedes con tu cuenta, tu organización queda aislada de las demás y siempre trabajas con la versión más reciente.</p>
       <ul class="ticks">
         <li>Acceso por cuenta y rol; el código no se entrega ni se distribuye.</li>
         <li>Actualizaciones y correcciones incluidas, sin paradas.</li>
@@ -292,62 +260,92 @@
   </div>
 </section>
 
-<!-- CONTACTO -->
-<section class="sec" id="contacto">
-  <div class="wrap grid2 contact">
-    <header class="sec-head">
-      <p class="eyebrow mono">05 — Contacto</p>
-      <h2>Cuéntenos qué necesita su negocio.</h2>
-      <p>Le respondemos con una propuesta inicial. Escriba el problema que quiere resolver; no hace falta que tenga definida la solución.</p>
-      <dl class="direct">
-        <div><dt class="mono">Correo</dt><dd><a href="mailto:admin@iskonex.com">admin@iskonex.com</a></dd></div>
-        <div><dt class="mono">Respuesta</dt><dd>En un día hábil</dd></div>
-      </dl>
-    </header>
-
-    <form id="form" class="form" action="https://formsubmit.co/admin@iskonex.com" method="POST" novalidate>
-      <input type="hidden" name="_subject" value="Nuevo contacto desde el portafolio de ISKONEX">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-      <div class="row2">
-        <label>Nombre<input name="nombre" required autocomplete="name"></label>
-        <label>Empresa<input name="empresa" autocomplete="organization"></label>
-      </div>
-      <div class="row2">
-        <label>Correo<input type="email" name="email" required autocomplete="email"></label>
-        <label>Teléfono o WhatsApp<input name="telefono" autocomplete="tel"></label>
-      </div>
-      <label>Me interesa
-        <select name="interes">
-          <option>Una plataforma a la medida</option>
-          <option>Iskonex Scrum</option>
-          <option>Store by Iskonex</option>
-          <option>Iskonex Booking</option>
-          <option>Iskonex MotorTrack</option>
-          <option>RedNexo</option>
-          <option>Otro</option>
-        </select>
-      </label>
-      <label>Mensaje<textarea name="mensaje" rows="5" required></textarea></label>
-      <label class="consent"><input type="checkbox" name="acepta_privacidad" value="si" required><span>Autorizo el tratamiento de mis datos para responder a esta solicitud, según la <a href="privacidad.html">Política de privacidad</a>.</span></label>
-      <button class="btn btn-solid" type="submit">Enviar mensaje</button>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-    </form>
+<section id="calidad" aria-labelledby="t-cal">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">Quiénes somos</p>
+      <h2 id="t-cal">Nuestra visión, misión y política de calidad</h2>
+    </div>
+    <div class="vm">
+      <div class="col"><h3>Nuestra visión</h3><p>Ser una empresa tecnológica referente en Latinoamérica, reconocida por desarrollar soluciones de software innovadoras, accesibles y confiables que transforman la manera en que las empresas trabajan, se organizan y crecen.</p></div>
+      <div class="col"><h3>Nuestra misión</h3><p>Desarrollar soluciones de software intuitivas, seguras y accesibles que faciliten la gestión de empresas y organizaciones, optimicen sus procesos y les permitan trabajar con mayor eficiencia. Acompañamos a nuestros clientes en cada etapa, brindando tecnología confiable y soporte cercano.</p></div>
+    </div>
+    <div class="col politica">
+      <h3>Nuestra política de calidad</h3>
+      <p>En ISKONEX estamos comprometidos con el desarrollo y la mejora continua de soluciones de software que respondan a las necesidades reales de nuestros clientes. Trabajamos bajo principios de calidad, seguridad, transparencia e innovación, procurando ofrecer productos confiables, fáciles de utilizar y eficientes.</p>
+      <p>Nos comprometemos a comprender las necesidades de nuestros clientes, cumplir los requisitos aplicables, proteger la información, evaluar continuamente nuestros productos y fortalecer nuestros procesos para garantizar experiencias satisfactorias y relaciones de confianza a largo plazo.</p>
+      <p class="mt20"><a class="btn ghost" href="/calidad.html">Ver la página completa</a></p>
+    </div>
   </div>
 </section>
 
+<section id="como" aria-labelledby="t-como">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">Cómo empezar</p>
+      <h2 id="t-como">De la primera conversación a trabajar, en tres pasos</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso"><h3>Cuéntanos tu negocio</h3><p>Escríbenos qué necesitas resolver: tienda, hotel, equipo, taller o colegio.</p></div>
+      <div class="paso"><h3>Pruébalo con un demo</h3><p>Te damos acceso a un entorno de demostración para que lo recorras con tu equipo.</p></div>
+      <div class="paso"><h3>Lo activamos para ti</h3><p>Creamos tu empresa, cargamos tu logo y color, invitamos a tu gente y te acompañamos al inicio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" aria-labelledby="t-con">
+  <div class="wrap contacto">
+    <div>
+      <div class="sec-head mb28">
+        <p class="mono">Contacto</p>
+        <h2 id="t-con">Hablemos de tu negocio</h2>
+        <p>Escribe el problema que quieres resolver; no hace falta que tengas definida la solución. Te respondemos con una propuesta inicial en un día hábil.</p>
+      </div>
+      <form class="f" id="form" action="https://formsubmit.co/admin@iskonex.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Nuevo contacto desde iskonex.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Empresa<input name="empresa" autocomplete="organization"></label></div>
+        <div class="fila"><label>Correo<input type="email" name="email" required autocomplete="email"></label>
+        <label>Teléfono o WhatsApp<input name="telefono" autocomplete="tel"></label></div>
+        <label>Me interesa
+          <select name="interes">
+            <option>Una plataforma a la medida</option><option>Scrum · equipos</option><option>Vértice · ventas e inventario</option>
+            <option>Hotelex · hoteles</option><option>TechOps · servicio técnico</option><option>MotorTrack · vehículos</option>
+            <option>RedNexo · colegios</option><option>Nexora · educación</option><option>CodeKid · programación infantil</option><option>Otro</option>
+          </select></label>
+        <label>Mensaje<textarea name="mensaje" rows="5" required placeholder="Cuéntanos qué problema quieres resolver"></textarea></label>
+        <label class="consent"><input type="checkbox" name="acepta_privacidad" value="si" required><span>Autorizo el tratamiento de mis datos para responder a esta solicitud, según la <a href="/privacidad.html">política de privacidad</a>.</span></label>
+        <button class="btn primary" type="submit">Enviar mensaje</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="datos">
+      <div><small>Correo</small><a href="mailto:admin@iskonex.com">admin@iskonex.com</a></div>
+      <div><small>Soporte a clientes</small><a href="https://soporte.iskonex.com" rel="noopener">soporte.iskonex.com</a></div>
+      <div><small>Ubicación</small>Colombia</div>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div class="brand"><img src="assets/logos/iskonex-mark.webp" alt="" width="28" height="28"><span>ISKONEX</span></div>
-    <p class="mono">Conecta equipos. Impulsa resultados.</p>
-    <a class="mono" href="privacidad.html">Política de privacidad</a>
-    <a class="mono" href="mailto:admin@iskonex.com">admin@iskonex.com</a>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img class="fl" src="/brand/ISKONEX_horizontal_blanco-fondo-oscuro.svg" alt="ISKONEX" width="182" height="34"><p>Conecta equipos. Impulsa resultados.<br>Software de ISKONEX S.A.S.</p></div>
+      <div><h5>Productos</h5><ul>
+        <li><a href="https://scrum.iskonex.com">Scrum</a></li><li><a href="https://vertice.iskonex.com">Vértice</a></li><li><a href="https://booking.iskonex.com">Hotelex</a></li><li><a href="https://soporte.iskonex.com">Soporte</a></li></ul></div>
+      <div><h5>Más productos</h5><ul>
+        <li><a href="https://techops.iskonex.com">TechOps</a></li><li><a href="https://motortrack.iskonex.com">MotorTrack</a></li><li><a href="https://rednexo.iskonex.com">RedNexo</a></li><li><a href="#contacto">Nexora</a></li><li><a href="https://codekid.iscosanchez.com">CodeKid</a></li></ul></div>
+      <div><h5>Empresa</h5><ul>
+        <li><a href="#plataforma">Plataforma</a></li><li><a href="/calidad.html">Calidad</a></li><li><a href="#metodo">Cómo trabajamos</a></li><li><a href="#contacto">Contacto</a></li><li><a href="/privacidad.html">Política de privacidad</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 ISKONEX S.A.S. Todos los derechos reservados.</span><span>Hecho en Colombia</span></div>
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script src="/js/site.js"></script>
 </body>
 </html>

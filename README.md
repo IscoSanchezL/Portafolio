@@ -1,8 +1,25 @@
-# Portafolio ISKONEX
+# ISKONEX · portal de la empresa (iskonex.com)
 
-Sitio estático (sin compilación). Mismo flujo que el resto: GitHub → Cloudflare Workers Builds.
+Sitio estático (sin compilación) con la presentación de la empresa y de todos sus productos. GitHub → Cloudflare Workers Builds.
+Comando de compilación: ninguno. Comando de implementación: `npx wrangler deploy`.
 
-- `public/` el sitio. `wrangler.jsonc` publicación en Cloudflare.
-- Comando de compilación: ninguno. Comando de implementación: `npx wrangler deploy`.
-- Formulario de contacto: envía a **admin@iskonex.com** mediante FormSubmit. La primera vez que alguien lo use, FormSubmit manda a ese correo un mensaje de activación; hay que confirmarlo una sola vez.
-- Las capturas son de entornos de demostración (emuladores), sin datos reales.
+- `public/index.html` portal: productos, vistas reales, plataforma, cómo trabajamos, servicio, visión/misión/calidad, cómo empezar y contacto.
+- `public/calidad.html` visión, misión y política de calidad. `public/privacidad.html` política de privacidad. `public/404.html`.
+- `public/css/site.css` y `legal.css`, `public/js/site.js` y `tema.js`: **todo externo**, porque `_headers` aplica una política de seguridad sin estilos ni scripts incrustados (`script-src 'self'`). No añadir `<style>`, `<script>` ni `style=""` dentro de las páginas.
+- Modo claro/oscuro: sigue el sistema y se recuerda con el botón (`tema.js`).
+- `public/brand/` logos (`ISKONEX_*.svg`, `iskonex-*.png`, `og-iskonex.png`) y `brand/productos/` un logo por producto.
+- `public/assets/shots/` capturas reales de los productos (datos de demostración).
+- `public/icons/`, `favicon.ico`, `manifest.webmanifest`: iconos.
+- Formulario de contacto: FormSubmit → **admin@iskonex.com** (ya activado). Si falla, ofrece el correo directo.
+- `wrangler.jsonc`: el `name` debe seguir siendo `iskonex-portafolio` (es el Worker que tiene el dominio `iskonex.com`). No cambiarlo.
+
+Probar en local: `cd public && python3 -m http.server 8765` (no aplica `_headers`; para probar la política de seguridad hace falta un servidor que la envíe).
+
+## Productos y direcciones
+Scrum `scrum.iskonex.com` · Soporte `soporte.iskonex.com` · Vértice `vertice.iskonex.com` (demo `demovertice.iskonex.com`) ·
+Hotelex (antes Booking) `booking.iskonex.com` (pasará a `hotelex.iskonex.com`) · TechOps `techops.iskonex.com` · MotorTrack `motortrack.iskonex.com` ·
+RedNexo `rednexo.iskonex.com` · Nexora (por solicitud) · CodeKid `codekid.iscosanchez.com`. Proyectos (`proyectos.iskonex.com`) es interno y no se muestra.
+
+## Marca
+Colores `#08BDFF` `#0A7CFB` `#0B3FD0`, tinta `#050B14`, noche `#071226`. Tipografía Archivo + JetBrains Mono. Formato de logo de producto: «Nombre by ISKONEX» (Vértice y Hotelex ya lo usan).
+Logos pendientes de cambiar: Scrum y Soporte (generados), TechOps, MotorTrack, RedNexo y Nexora (formato anterior).
