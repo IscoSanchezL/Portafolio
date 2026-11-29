@@ -16,10 +16,10 @@ Comando de compilación: ninguno. Comando de implementación: `npx wrangler depl
 Probar en local: `cd public && python3 -m http.server 8765` (no aplica `_headers`; para probar la política de seguridad hace falta un servidor que la envíe).
 
 ## Productos y direcciones
-Scrum `scrum.iskonex.com` · Soporte `soporte.iskonex.com` · Vértice `vertice.iskonex.com` (demo `demovertice.iskonex.com`) ·
-Hotelex (antes Booking) `booking.iskonex.com` (pasará a `hotelex.iskonex.com`) · TechOps `techops.iskonex.com` · MotorTrack `motortrack.iskonex.com` ·
-RedNexo `rednexo.iskonex.com` · Nexora (por solicitud) · CodeKid `codekid.iscosanchez.com` · Teclex (antes Teclea) `teclea.iscosanchez.com` (cambiará a `teclex.iskonex.com`). Proyectos (`proyectos.iskonex.com`) es interno y no se muestra.
+Scrum `scrum.iskonex.com` · Vértice `vertice.iskonex.com` (demo `demovertice.iskonex.com`) ·
+Hotelex (antes Booking) `booking.iskonex.com` (pasará a `hotelex.iskonex.com`) · TechOps `techops.iskonex.com` ·
+RedNexo `rednexo.iskonex.com` · CodeKid `codekid.iscosanchez.com` · Teclex (antes Teclea) `teclea.iscosanchez.com` (cambiará a `teclex.iskonex.com`). **No se muestran en la web** (decisión 29/11/2026): Soporte y Proyectos (internos, no se venden), MotorTrack (retirado por ahora) y Nexora (sin terminar). Sus logos siguen en `public/brand/productos/` para cuando se publiquen.
 
 ## Marca
 Colores `#08BDFF` `#0A7CFB` `#0B3FD0`, tinta `#050B14`, noche `#071226`. Tipografía Archivo + JetBrains Mono. Formato de logo de producto: «Nombre by ISKONEX» (Vértice y Hotelex ya lo usan).
-Con logo nuevo «by ISKONEX» (arriba en el portal): Vértice, Hotelex, Teclex, CodeKid y RedNexo. Cada logo tiene versión clara y blanca (`-logo-color` / `-logo-blanco`); en modo oscuro las tarjetas son oscuras y usan la blanca. Pendientes de logo nuevo: Scrum y Soporte (generados), TechOps, MotorTrack y Nexora (formato anterior).
+Con logo nuevo «by ISKONEX» (arriba en el portal): Vértice, Hotelex, Teclex, CodeKid y RedNexo. Cada logo tiene versión clara y blanca (`-logo-color` / `-logo-blanco`); en modo oscuro las tarjetas son oscuras y usan la blanca. Pendientes de logo nuevo: Scrum (generado) y TechOps (formato anterior).
