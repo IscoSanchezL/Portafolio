@@ -22,4 +22,4 @@ RedNexo `rednexo.iskonex.com` · Nexora (por solicitud) · CodeKid `codekid.isco
 
 ## Marca
 Colores `#08BDFF` `#0A7CFB` `#0B3FD0`, tinta `#050B14`, noche `#071226`. Tipografía Archivo + JetBrains Mono. Formato de logo de producto: «Nombre by ISKONEX» (Vértice y Hotelex ya lo usan).
-Logos pendientes de cambiar: Scrum y Soporte (generados), TechOps, MotorTrack, RedNexo y Nexora (formato anterior).
+Con logo nuevo «by ISKONEX» (arriba en el portal): Vértice, Hotelex, Teclex, CodeKid y RedNexo. Cada logo tiene versión clara y blanca (`-logo-color` / `-logo-blanco`); en modo oscuro las tarjetas son oscuras y usan la blanca. Pendientes de logo nuevo: Scrum y Soporte (generados), TechOps, MotorTrack y Nexora (formato anterior).
