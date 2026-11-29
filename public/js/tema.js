@@ -1,7 +1,7 @@
 (function(){
   var r=document.documentElement,t;
   try{t=localStorage.getItem('iskonex-tema')}catch(e){}
-  if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  if(t!=='light'&&t!=='dark'){t='light'}
   r.setAttribute('data-theme',t);
   document.addEventListener('DOMContentLoaded',function(){
     var b=document.getElementById('tema'); if(!b) return;

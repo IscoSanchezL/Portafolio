@@ -1,34 +1,29 @@
 (function () {
   // Menú móvil
-  var b = document.getElementById('mb'), n = document.getElementById('nav');
+  var b = document.getElementById('mb'), n = document.getElementById('menu');
   if (b && n) {
     b.addEventListener('click', function () { var o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
     n.addEventListener('click', function (e) { if (e.target.tagName === 'A') { n.classList.remove('open'); b.setAttribute('aria-expanded', false); } });
   }
 
-  // Vistas reales: pestañas por producto y miniaturas por captura
+  // Capturas del producto: miniaturas
   document.querySelectorAll('[data-visor]').forEach(function (v) {
-    var tabs = v.querySelectorAll('[data-tab]');
-    tabs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
-        v.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.id !== t.dataset.tab; });
-      });
-    });
-    v.querySelectorAll('.panel').forEach(function (p) {
-      var main = p.querySelector('.frame > img'), label = p.querySelector('.frame .bar span');
-      p.querySelectorAll('.thumbs button').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          p.querySelectorAll('.thumbs button').forEach(function (x) { x.classList.remove('on'); });
-          btn.classList.add('on');
-          main.classList.add('fade');
-          var next = new Image();
-          next.onload = function () { main.src = btn.dataset.src; main.alt = btn.dataset.alt; label.textContent = btn.dataset.label; main.classList.remove('fade'); };
-          next.src = btn.dataset.src;
-        });
+    var main = v.querySelector('.frame > img'), label = v.querySelector('.frame .bar span');
+    v.querySelectorAll('.thumbs button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        v.querySelectorAll('.thumbs button').forEach(function (x) { x.classList.remove('on'); });
+        btn.classList.add('on');
+        main.classList.add('fade');
+        var next = new Image();
+        next.onload = function () { main.src = btn.dataset.src; main.alt = btn.dataset.alt; label.textContent = btn.dataset.label; main.classList.remove('fade'); };
+        next.src = btn.dataset.src;
       });
     });
   });
+
+  // Solicitar demo: preselecciona el producto (?demo=slug)
+  var sel = document.getElementById('interes'), q = new URLSearchParams(location.search).get('demo');
+  if (sel && q) Array.prototype.forEach.call(sel.options, function (o) { if (o.text.toLowerCase().indexOf('· ' + q) > -1) sel.value = o.text; });
 
   // Formulario de contacto: envía a admin@iskonex.com (FormSubmit); si falla, ofrece el correo directo
   var form = document.getElementById('form'), status = document.getElementById('status');
