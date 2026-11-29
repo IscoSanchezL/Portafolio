@@ -45,7 +45,7 @@ header.top{background:var(--hdr);border-bottom:1px solid var(--borde);position:r
 .menu a:not(.btn):hover{border-color:var(--electrico);color:var(--electrico)}
 .menu a[aria-current="page"]{background:var(--grad);color:#fff;border-color:transparent}
 .acciones-top{position:absolute;right:0;top:0;display:flex;gap:10px;align-items:center}
-.solo-movil{display:none}
+.menu .solo-movil{display:none}
 .menu-btn{display:none}
 .theme{width:40px;height:40px;border-radius:12px;border:1px solid var(--borde);background:transparent;color:var(--texto);display:grid;place-items:center;cursor:pointer}
 .theme:hover{border-color:var(--electrico);color:var(--electrico)}
@@ -103,7 +103,7 @@ header.top{background:var(--hdr);border-bottom:1px solid var(--borde);position:r
 .ic svg{width:24px;height:24px}
 .ic-flecha{display:none}
 .pilares,.beneficios{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.beneficios{grid-template-columns:repeat(3,1fr)}
+.beneficios{grid-template-columns:repeat(4,1fr)}
 .pilar,.beneficio,.tarj{background:var(--fondo);border:1px solid var(--borde);border-radius:14px;padding:24px}
 .pilar p,.beneficio p,.tarj p{color:var(--suave);margin:8px 0 0;font-size:.96rem}
 .tarj.grande{padding:32px}
@@ -159,6 +159,8 @@ header.top{background:var(--hdr);border-bottom:1px solid var(--borde);position:r
 .f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--cielo);border-color:var(--electrico)}
 .f .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.85rem;color:var(--suave)}
 .f .consent input{margin-top:4px;width:auto}
+.f .consent span{display:block}
+.banda .caja-form .consent a{color:var(--electrico)}
 .status{margin:0;font-size:.9rem;min-height:1.2em;color:var(--suave)}
 .status.ok{color:#0a7a3f}.status.err{color:#c0392b}
 .banda .caja-form{background:var(--fondo)}
@@ -198,7 +200,7 @@ header.top{background:var(--hdr);border-bottom:1px solid var(--borde);position:r
   .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--hdr);border:1px solid var(--borde);border-radius:14px;padding:14px;flex-direction:column;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);z-index:60}
   .menu.open{display:flex}
   .menu a:not(.btn){text-align:center}
-  .solo-movil{display:inline-flex}
+  .menu .solo-movil{display:inline-flex}
   .barra{position:relative}
   .grid-prod,.tres,.cuatro,.compromisos,.beneficios,.pilares,.dos-col,.lista-fun,.f .fila{grid-template-columns:1fr}
   .mapa{grid-template-columns:1fr}
