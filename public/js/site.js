@@ -23,7 +23,8 @@
 
   // Solicitar demo: preselecciona el producto (?demo=slug)
   var sel = document.getElementById('interes'), q = new URLSearchParams(location.search).get('demo');
-  if (sel && q) Array.prototype.forEach.call(sel.options, function (o) { if (o.text.toLowerCase().indexOf('· ' + q) > -1) sel.value = o.text; });
+  var sinTilde = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+  if (sel && q) Array.prototype.forEach.call(sel.options, function (o) { if (sinTilde(o.text).indexOf('· ' + sinTilde(q)) > -1) sel.value = o.text; });
 
   // Formulario de contacto: envía a admin@iskonex.com (FormSubmit); si falla, ofrece el correo directo
   var form = document.getElementById('form'), status = document.getElementById('status');
