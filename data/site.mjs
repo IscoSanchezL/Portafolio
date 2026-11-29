@@ -119,7 +119,7 @@ export const PRODUCTOS = [
   },
   {
     slug: 'hotelex', nombre: 'Hotelex', categoria: 'Gestión hotelera',
-    logo: { color: '/brand/productos/hotelex-logo-color.png', blanco: '/brand/productos/hotelex-logo-blanco.png' },
+    logo: { color: '/brand/productos/hotelex-logo-color.webp', blanco: '/brand/productos/hotelex-logo-blanco.webp' },
     breve: 'Reservas, habitaciones, huéspedes, recepción y operación de alojamiento, con web pública de reservas.',
     titular: 'Reserva directa y operación del hotel en un solo sistema.',
     propuesta: 'Hotelex by ISKONEX reúne dos caras de un mismo sistema: una web pública donde el huésped consulta la disponibilidad en tiempo real y solicita su reserva, y un panel interno con todo lo que el hotel necesita para operar cada día.',
@@ -162,7 +162,7 @@ export const PRODUCTOS = [
   },
   {
     slug: 'teclex', nombre: 'Teclex', categoria: 'Educación y mecanografía',
-    logo: { color: '/brand/productos/teclex-logo-color.png', blanco: '/brand/productos/teclex-logo-blanco.png' },
+    logo: { color: '/brand/productos/teclex-logo-color.webp', blanco: '/brand/productos/teclex-logo-blanco.webp' },
     breve: 'Plataforma educativa para desarrollar velocidad, precisión y habilidades de escritura con ejercicios interactivos de teclado.',
     titular: 'Aprender a teclear, jugando.',
     propuesta: 'Teclex by ISKONEX es una plataforma de mecanografía en español, pensada para primaria: lecciones por mundos, juegos y medallas para el estudiante, y clases y paneles de seguimiento para el docente.',
@@ -206,7 +206,7 @@ export const PRODUCTOS = [
   },
   {
     slug: 'codekid', nombre: 'CodeKid', categoria: 'Educación tecnológica',
-    logo: { color: '/brand/productos/codekid-logo-color.png', blanco: '/brand/productos/codekid-logo-blanco.png' },
+    logo: { color: '/brand/productos/codekid-logo-color.webp', blanco: '/brand/productos/codekid-logo-blanco.webp' },
     breve: 'Aprendizaje por juegos, mundos y desafíos para desarrollar el pensamiento lógico y las habilidades de programación.',
     titular: 'Programar se aprende jugando.',
     propuesta: 'CodeKid by ISKONEX es una plataforma web para estudiantes de 7 a 16 años. El alumno empieza moviendo un personaje con bloques visuales y llega a escribir código real en JavaScript y Python, avanzando por un mapa de aventura de 10 niveles.',
@@ -246,7 +246,7 @@ export const PRODUCTOS = [
   },
   {
     slug: 'projex', nombre: 'Projex', categoria: 'Gestión ágil de proyectos',
-    logo: { color: '/brand/productos/projex-logo-color.png', blanco: '/brand/productos/projex-logo-blanco.png' },
+    logo: { color: '/brand/productos/projex-logo-color.webp', blanco: '/brand/productos/projex-logo-blanco.webp' },
     breve: 'Gestión de proyectos empresariales con Scrum: equipos organizados, sprints planificados y progreso bajo control.',
     titular: 'Equipos alineados. Sprints bajo control.',
     propuesta: 'Projex by ISKONEX es el software para gestionar proyectos con la metodología Scrum: del Product Backlog al sprint, con el equipo alineado, las actividades a la vista y el progreso siempre medible.',
@@ -288,7 +288,7 @@ export const PRODUCTOS = [
   },
   {
     slug: 'rednexo', nombre: 'RedNexo', categoria: 'Redes de relaciones escolares',
-    logo: { color: '/brand/productos/rednexo-logo-color.png', blanco: '/brand/productos/rednexo-logo-blanco.png' },
+    logo: { color: '/brand/productos/rednexo-logo-color.webp', blanco: '/brand/productos/rednexo-logo-blanco.webp' },
     breve: 'Inteligencia sociométrica para psicólogos escolares: entiende las relaciones y las redes dentro de cada grupo.',
     titular: 'Entiende las conexiones dentro de cada grupo.',
     propuesta: 'RedNexo by ISKONEX convierte encuestas de relaciones entre estudiantes en un mapa visual de cada grupo. Ayuda al equipo psicosocial del colegio a ver quién lidera, quién queda aislado y dónde conviene intervenir.',

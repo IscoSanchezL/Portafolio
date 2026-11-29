@@ -16,6 +16,10 @@ function dimensiones(rutaWeb) {
   const f = path.join(PUB, rutaWeb);
   if (!fs.existsSync(f)) throw new Error(`Falta el logo ${rutaWeb}`);
   if (f.endsWith('.png')) { const b = fs.readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }
+  if (f.endsWith('.webp')) { const b = fs.readFileSync(f); const t = b.toString('ascii', 12, 16);
+    if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (t === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+    return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; }
   const m = fs.readFileSync(f, 'utf8').match(/viewBox="([\d.\s-]+)"/);
   if (!m) throw new Error(`El SVG ${rutaWeb} no tiene viewBox`);
   const v = m[1].trim().split(/\s+/).map(Number); return [v[2], v[3]];
@@ -26,13 +30,13 @@ function img(rutaWeb, alto, clase, alt = '', extra = '') {
 }
 /* Se dibujan las dos versiones (claro y oscuro). La oculta lleva loading="lazy": el navegador no la descarga mientras no se vea. */
 const logoProducto = (p, alto, { lazy = true } = {}) =>
-  img(p.logo.color, alto, 'on-light', `${p.nombre} by ISKONEX`, lazy ? 'loading="lazy" decoding="async"' : 'decoding="async"') + img(p.logo.blanco, alto, 'on-dark', `${p.nombre} by ISKONEX`, 'loading="lazy" decoding="async"');
+  img(p.logo.color, alto, 'on-light', `${p.nombre} by ISKONEX`, lazy ? 'loading="lazy" decoding="async"' : 'decoding="async"') + img(p.logo.blanco, alto, 'on-dark', '', 'loading="lazy" decoding="async"');
 /* Peso visual parejo: los logos más "cuadrados" (CodeKid, RedNexo) se muestran un poco más altos para no verse menores que los alargados. */
 const proporcionLogo = (p) => { const [w, h] = dimensiones(p.logo.color); return w / h; };
 const altoTarjeta = (p) => (proporcionLogo(p) < 4.5 ? 68 : 54);
 const altoHero = (p) => (proporcionLogo(p) < 4.5 ? 88 : 72);
 const LOGO_CLARO = '/brand/ISKONEX_horizontal_color.svg', LOGO_OSCURO = '/brand/ISKONEX_horizontal_blanco-fondo-oscuro.svg';
-const logoMarca = (alto) => img(LOGO_CLARO, alto, 'on-light', 'ISKONEX') + img(LOGO_OSCURO, alto, 'on-dark', 'ISKONEX');
+const logoMarca = (alto) => img(LOGO_CLARO, alto, 'on-light', 'ISKONEX') + img(LOGO_OSCURO, alto, 'on-dark', '');
 
 /* ---------- iconos minimalistas (trazo, 24×24) ---------- */
 const ICONOS = {
@@ -88,7 +92,7 @@ function pie() {
 </footer>`;
 }
 
-function pagina({ ruta, titulo, descripcion, activo, cuerpo, og = '/brand/og-iskonex.png', extraHead = '', robots = 'index,follow' }) {
+function pagina({ ruta, titulo, descripcion, activo, cuerpo, og = '/brand/og-iskonex.jpg', extraHead = '', robots = 'index,follow' }) {
   const url = SITIO.url + ruta;
   return `<!doctype html>
 <html lang="es">
