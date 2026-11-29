@@ -11,7 +11,7 @@ Comando de compilación: ninguno. Comando de implementación: `npx wrangler depl
 - `public/assets/shots/` capturas reales de los productos (datos de demostración).
 - `public/icons/`, `favicon.ico`, `manifest.webmanifest`: iconos.
 - Formulario de contacto: FormSubmit → **admin@iskonex.com** (ya activado). Si falla, ofrece el correo directo.
-- `wrangler.jsonc`: el `name` debe seguir siendo `iskonex-portafolio` (es el Worker que tiene el dominio `iskonex.com`). No cambiarlo.
+- `wrangler.jsonc`: no cambiar el `name`. En Cloudflare el Worker que publica este sitio y tiene el dominio `iskonex.com` se llama `portafolio` (Workers Builds: `portafolio`).
 
 Probar en local: `cd public && python3 -m http.server 8765` (no aplica `_headers`; para probar la política de seguridad hace falta un servidor que la envíe).
 
