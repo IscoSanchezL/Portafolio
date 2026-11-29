@@ -123,7 +123,7 @@ export const PRODUCTOS = [
     breve: 'Reservas, habitaciones, huéspedes, recepción y operación de alojamiento, con web pública de reservas.',
     titular: 'Reserva directa y operación del hotel en un solo sistema.',
     propuesta: 'Hotelex by ISKONEX reúne dos caras de un mismo sistema: una web pública donde el huésped consulta la disponibilidad en tiempo real y solicita su reserva, y un panel interno con todo lo que el hotel necesita para operar cada día.',
-    entrar: { texto: 'Entrar a Hotelex', url: 'https://booking.iskonex.com/admin/' },
+    entrar: { texto: 'Acceso del personal', url: 'https://booking.iskonex.com/admin/' },
     demo: { texto: 'Ver el hotel demo', url: 'https://booking.iskonex.com' },
     problemas: [
       ['Reservas repartidas en mensajes y cuadernos', 'Solicitudes web, reservas y calendario por habitación en un solo lugar.'],
@@ -170,14 +170,15 @@ export const PRODUCTOS = [
     demo: null,
     problemas: [
       ['Aprender a teclear sin método', 'Un recorrido ordenado de lecciones que construye la memoria muscular paso a paso.'],
-      ['Estudiantes que se aburren', 'Mundos, minijuegos, medallas, retos diarios y una tienda con monedas ganadas.'],
+      ['Estudiantes que se aburren', 'Mundos, minijuegos, duelos en vivo con compañeros, medallas, retos diarios y una tienda con monedas ganadas.'],
       ['Docentes sin visibilidad del progreso', 'Clases con código, tareas con entrega automática y reportes por estudiante.'],
     ],
     funciones: [
       '144 lecciones en 10 mundos',
       'Teclado virtual y guía de manos mientras se escribe',
       'Refuerzo adaptativo y práctica libre',
-      '5 minijuegos',
+      '8 minijuegos de práctica',
+      'Duelos en vivo: retar a compañeros de la clase que están en línea',
       'Puntos de experiencia, monedas, racha, medallas, retos diarios y avatar',
       'Clases con código y QR, y alumnos con usuario y PIN (tarjetas imprimibles)',
       'Tareas con entrega automática y mapa de calor del grupo',
@@ -186,7 +187,7 @@ export const PRODUCTOS = [
     ],
     beneficios: [
       ['Aprendizaje progresivo', 'Cada mundo prepara el siguiente.'],
-      ['Motivación sostenida', 'Juegos, medallas y retos mantienen el interés.'],
+      ['Motivación sostenida', 'Juegos, medallas, retos y duelos con compañeros mantienen el interés.'],
       ['Seguimiento para docentes', 'Se ve quién avanza y quién necesita refuerzo.'],
       ['Sin anuncios ni rastreadores', 'La plataforma no usa analítica ni publicidad.'],
     ],
@@ -217,7 +218,7 @@ export const PRODUCTOS = [
       ['El docente no ve el avance', 'Aulas con código propio y un panel de progreso por estudiante.'],
     ],
     funciones: [
-      'Mapa de aventura de 10 niveles y 51 retos',
+      'Mapa de aventura de 10 niveles con retos progresivos',
       'Ruta: secuencias, bucles, condicionales, funciones, variables, listas, lógica avanzada, de bloques a texto, JavaScript y Python, y proyectos finales',
       'Editor de bloques y editor de código',
       'Monedas que se ganan al superar retos y tienda de trajes',
@@ -352,13 +353,19 @@ export const BENEFICIOS = [
 ];
 
 export const COMPROMISOS = [
-  ['Entender antes de construir', 'tuerca'],
-  ['Probar antes de publicar', 'check'],
-  ['Proteger los datos', 'escudo'],
-  ['Ser honestos', 'balanza'],
-  ['Acompañar de cerca', 'manos'],
-  ['Mejorar siempre', 'espiral'],
+  ['Entender antes de construir', 'tuerca', 'Partimos de lo que cada organización necesita de verdad y lo validamos con quienes van a usar el producto antes de decidir qué construir primero.'],
+  ['Probar antes de publicar', 'check', 'Verificamos cada cambio con pruebas automáticas antes de que llegue a los clientes y, cuando el producto lo requiere, con un entorno de pruebas separado.'],
+  ['Proteger los datos', 'escudo', 'La información de cada organización queda aislada de las demás y cada persona ve solo lo que su rol permite. Tratamos los datos personales conforme a la Ley 1581 de 2012.'],
+  ['Ser honestos', 'balanza', 'Decimos con claridad lo que cada producto hace y lo que todavía no hace. No prometemos funciones que no existen.'],
+  ['Acompañar de cerca', 'manos', 'Atendemos a cada cliente por nuestros canales de contacto y damos seguimiento a cada solicitud de ayuda hasta resolverla.'],
+  ['Mejorar siempre', 'espiral', 'Trabajamos en ciclos cortos, revisamos lo que no funcionó y corregimos la causa, no solo el síntoma.'],
 ];
+
+/**
+ * Secciones sin contenido definitivo. Están ocultas en el sitio público (ni en las páginas ni en el pie).
+ * Para recuperarlas cuando haya contenido: cambiar la clave a true, completar el texto en scripts/generar.mjs y regenerar.
+ */
+export const PENDIENTES = { centroAyuda: false, documentacion: false, equipo: false, redes: false };
 
 export const EMPRESA = {
   quienes: [
