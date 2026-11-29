@@ -1,0 +1,453 @@
+// Genera las páginas de public/ a partir de data/site.mjs. Uso: node scripts/generar.mjs
+// Sin dependencias. Las páginas generadas se suben al repositorio (el despliegue no compila nada).
+// Regla de seguridad: sin <style>, <script> ni style="" incrustados (la política de contenido de _headers lo bloquea).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SITIO, PRODUCTOS, MENU, PILARES, BENEFICIOS, COMPROMISOS, EMPRESA, FAQ_GENERAL } from '../data/site.mjs';
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PUB = path.join(RAIZ, 'public');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const escribir = (rel, txt) => { const f = path.join(PUB, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, txt); };
+
+/* ---------- tamaño real de los logos (para width/height correctos: sin deformaciones) ---------- */
+function dimensiones(rutaWeb) {
+  const f = path.join(PUB, rutaWeb);
+  if (!fs.existsSync(f)) throw new Error(`Falta el logo ${rutaWeb}`);
+  if (f.endsWith('.png')) { const b = fs.readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }
+  const m = fs.readFileSync(f, 'utf8').match(/viewBox="([\d.\s-]+)"/);
+  if (!m) throw new Error(`El SVG ${rutaWeb} no tiene viewBox`);
+  const v = m[1].trim().split(/\s+/).map(Number); return [v[2], v[3]];
+}
+function img(rutaWeb, alto, clase, alt = '', extra = '') {
+  const [w, h] = dimensiones(rutaWeb);
+  return `<img class="${clase}" src="${rutaWeb}" alt="${esc(alt)}" width="${Math.round((w / h) * alto)}" height="${alto}" ${extra}>`;
+}
+const logoProducto = (p, alto, extra = '') =>
+  img(p.logo.color, alto, 'on-light', `${p.nombre} by ISKONEX`, extra) + img(p.logo.blanco, alto, 'on-dark', `${p.nombre} by ISKONEX`, extra);
+const LOGO_CLARO = '/brand/ISKONEX_horizontal_color.svg', LOGO_OSCURO = '/brand/ISKONEX_horizontal_blanco-fondo-oscuro.svg';
+const logoMarca = (alto) => img(LOGO_CLARO, alto, 'on-light', 'ISKONEX') + img(LOGO_OSCURO, alto, 'on-dark', 'ISKONEX');
+
+/* ---------- iconos minimalistas (trazo, 24×24) ---------- */
+const ICONOS = {
+  bombilla: '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z"/>',
+  cursor: '<path d="M5 3l14 7-6 2-2 6z"/>',
+  escudo: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  espiral: '<path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/>',
+  llave: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+  pantalla: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  nube: '<path d="M7 18a4 4 0 010-8 5.5 5.5 0 0110.6 1.2A3.4 3.4 0 0117 18z"/>',
+  tuerca: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  balanza: '<path d="M12 4v16M6 20h12M5 7h14"/><path d="M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>',
+  manos: '<path d="M7 11V8a2 2 0 014 0v3M11 11V6a2 2 0 014 0v5M15 11V8a2 2 0 014 0v6a7 7 0 01-7 7h-1a6 6 0 01-5-3l-3-5a2 2 0 013-2l2 2z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  flecha: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+const icono = (n, clase = 'ic') => `<span class="${clase}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONOS[n]}</svg></span>`;
+
+/* ---------- piezas comunes ---------- */
+function cabecera(activo) {
+  const enlaces = MENU.map((m) => `<a href="${m.url}"${m.id === activo ? ' aria-current="page"' : ''}>${esc(m.texto)}</a>`).join('');
+  return `<header class="top">
+  <div class="wrap">
+    <a class="marca" href="/" aria-label="ISKONEX, inicio">${logoMarca(64)}<span class="eslogan mono">${esc(SITIO.eslogan)}</span></a>
+    <div class="barra">
+      <nav class="menu" id="menu" aria-label="Principal">${enlaces}<a class="btn primary sm solo-movil" href="/contacto/?demo#formulario">Solicitar demo</a></nav>
+      <div class="acciones-top">
+        <a class="btn primary sm" href="/contacto/?demo#formulario">Solicitar demo</a>
+        <button class="theme" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button class="menu-btn" id="mb" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      </div>
+    </div>
+  </div>
+</header>`;
+}
+
+const COLUMNAS_PIE = [
+  ['Inicio', [['Presentación principal', '/#inicio'], ['Ecosistema de productos', '/#productos'], ['Beneficios ISKONEX', '/#beneficios'], ['Nuestra filosofía', '/#filosofia'], ['Contacto rápido', '/#contacto-rapido']]],
+  ['Nuestros productos', PRODUCTOS.map((p) => [p.nombre, `/productos/${p.slug}/`])],
+  ['Nuestra empresa', [['Quiénes somos', '/empresa/#quienes-somos'], ['Misión y visión', '/empresa/#mision-vision'], ['Política de calidad', '/empresa/#politica-de-calidad'], ['Nuestro compromiso', '/empresa/#compromisos'], ['Nuestro equipo', '/empresa/#equipo']]],
+  ['Soporte', [['Centro de ayuda', '/soporte/#centro-de-ayuda'], ['Documentación', '/soporte/#documentacion'], ['Preguntas frecuentes', '/soporte/#preguntas-frecuentes'], ['Soporte técnico', '/soporte/#soporte-tecnico']]],
+  ['Contacto', [['Formulario de contacto', '/contacto/#formulario'], ['Información comercial', '/contacto/#informacion-comercial'], ['Solicitar demostración', '/contacto/?demo#formulario'], ['Redes sociales', '/contacto/#redes-sociales']]],
+];
+function pie() {
+  const cols = COLUMNAS_PIE.map(([t, ls]) => `<div class="pie-col"><h2 class="mono">${esc(t)}</h2><ul>${ls.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('');
+  return `<footer class="pie">
+  <div class="wrap">
+    <div class="pie-marca">${logoMarca(30)}<p>${esc(SITIO.lema)}</p></div>
+    <nav class="mapa" aria-label="Mapa del sitio">${cols}</nav>
+    <div class="legal"><span>© ${new Date().getFullYear()} ISKONEX. Todos los derechos reservados.</span><a href="/privacidad.html">Política de privacidad</a><a href="mailto:${SITIO.correo}">${SITIO.correo}</a></div>
+  </div>
+</footer>`;
+}
+
+function pagina({ ruta, titulo, descripcion, activo, cuerpo, og = '/brand/og-iskonex.png', extraHead = '', robots = 'index,follow' }) {
+  const url = SITIO.url + ruta;
+  return `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(titulo)}</title>
+<meta name="description" content="${esc(descripcion)}">
+<meta name="robots" content="${robots}">
+<meta name="theme-color" content="#071226">
+<script src="/js/tema.js"></script>
+<link rel="canonical" href="${url}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="ISKONEX">
+<meta property="og:title" content="${esc(titulo)}">
+<meta property="og:description" content="${esc(descripcion)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITIO.url}${og}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITIO.url}${og}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/portal.css">${extraHead}
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+${cabecera(activo)}
+<main id="contenido">
+${cuerpo}
+</main>
+${pie()}
+<script src="/js/site.js"></script>
+</body>
+</html>
+`;
+}
+
+const migas = (items) => `<nav class="migas" aria-label="Ruta de navegación"><ol>${items.map(([t, u], i) => `<li>${u ? `<a href="${u}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>`;
+const cabSeccion = (kicker, titulo, texto = '', id = '') => `<div class="sec-head"><p class="mono">${esc(kicker)}</p><h2${id ? ` id="${id}"` : ''}>${esc(titulo)}</h2>${texto ? `<p>${esc(texto)}</p>` : ''}</div>`;
+
+/* ---------- formulario (mismo servicio que ya usaba el portal: FormSubmit → admin@iskonex.com) ---------- */
+function formulario({ rapido = false } = {}) {
+  const opciones = ['Quiero conocer los productos', ...PRODUCTOS.map((p) => `Solicitar una demostración · ${p.nombre}`), 'Otra necesidad'];
+  return `<form class="f" id="form" action="https://formsubmit.co/${SITIO.correo}" method="POST" novalidate>
+  <input type="hidden" name="_subject" value="Nuevo contacto desde iskonex.com">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+  <div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
+  ${rapido ? '' : `<div class="fila"><label>Empresa u organización<input name="empresa" autocomplete="organization"></label>
+  <label>Teléfono o WhatsApp<input name="telefono" autocomplete="tel"></label></div>`}
+  <label>Me interesa<select name="interes" id="interes">${opciones.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
+  <label>Mensaje<textarea name="mensaje" rows="${rapido ? 4 : 5}" required placeholder="Cuéntanos qué necesitas"></textarea></label>
+  <label class="consent"><input type="checkbox" name="acepta_privacidad" value="si" required><span>Autorizo el tratamiento de mis datos para responder a esta solicitud, según la <a href="/privacidad.html">política de privacidad</a>.</span></label>
+  <button class="btn primary" type="submit">Enviar mensaje</button>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+</form>`;
+}
+
+/* ---------- tarjeta de producto ---------- */
+function tarjeta(p) {
+  return `<article class="card-prod">
+  <a class="logo-prod" href="/productos/${p.slug}/" aria-label="${esc(p.nombre)} by ISKONEX: conocer más">${logoProducto(p, 54)}</a>
+  <h3 class="cat">${esc(p.categoria)}</h3>
+  <p class="desc">${esc(p.breve)}</p>
+  <a class="mas" href="/productos/${p.slug}/">Conocer más <span aria-hidden="true">&rarr;</span></a>
+</article>`;
+}
+const gridProductos = () => `<div class="grid-prod">${PRODUCTOS.map(tarjeta).join('')}</div>`;
+
+/* ==================== PÁGINAS ==================== */
+const paginas = [];
+
+/* ---------- inicio ---------- */
+paginas.push(pagina({
+  ruta: '/', activo: 'inicio',
+  titulo: 'ISKONEX · Agile Work Platform — Software propio para empresas y educación',
+  descripcion: 'ISKONEX desarrolla y comercializa un ecosistema de software propio: Vértice, Hotelex, Teclex, CodeKid, Projex y RedNexo.',
+  extraHead: `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'ISKONEX', url: SITIO.url, logo: SITIO.url + '/brand/iskonex-horizontal-color.png', slogan: SITIO.lema, email: SITIO.correo })}</script>`,
+  cuerpo: `<section class="hero" id="inicio" aria-labelledby="t-hero">
+  <div class="wrap centro">
+    <p class="mono">Empresa de software · Productos propios</p>
+    <h1 id="t-hero">Un ecosistema de software para cada necesidad de tu organización.</h1>
+    <p class="lead">ISKONEX desarrolla, comercializa y evoluciona soluciones de software especializadas para empresas, organizaciones y procesos educativos.</p>
+  </div>
+</section>
+
+<section class="sec" id="productos" aria-labelledby="t-prod">
+  <div class="wrap">
+    ${cabSeccion('Nuestros productos', 'Seis productos, seis identidades', 'Cada producto funciona por sí solo y tiene su propio público. Todos comparten la misma forma de entrar, la misma seguridad y la misma visión.', 't-prod')}
+    ${gridProductos()}
+  </div>
+</section>
+
+<section class="sec alt" id="empresa" aria-labelledby="t-emp">
+  <div class="wrap dos">
+    <div>
+      <p class="mono">Nuestra empresa</p>
+      <h2 id="t-emp">Tecnología que conecta ideas, equipos y resultados.</h2>
+      <p class="lead">Desarrollamos soluciones de software que simplifican procesos, potencian organizaciones y ayudan a empresas y personas a alcanzar sus objetivos mediante tecnología accesible, confiable e innovadora.</p>
+      <p class="acciones"><a class="btn primary" href="/empresa/">Conoce ISKONEX</a></p>
+    </div>
+    <ul class="datos" aria-label="ISKONEX en cifras">
+      <li><b>6</b><span>productos propios, cada uno con su identidad</span></li>
+      <li><b>4</b><span>sectores: comercio, hotelería, educación y gestión de equipos</span></li>
+      <li><b>100&nbsp;%</b><span>en la nube: se usan desde el navegador</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="filosofia" aria-labelledby="t-fil">
+  <div class="wrap">
+    ${cabSeccion('Nuestra filosofía tecnológica', 'Cuatro pilares guían cada producto', '', 't-fil')}
+    <div class="pilares">${PILARES.map(([t, d, ic]) => `<div class="pilar">${icono(ic)}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec alt" id="beneficios" aria-labelledby="t-ben">
+  <div class="wrap">
+    ${cabSeccion('Beneficios ISKONEX', 'Lo que todos los productos tienen en común', 'Construimos sobre una base compartida para que no tengas que aprender cada herramienta desde cero.', 't-ben')}
+    <div class="beneficios">${BENEFICIOS.map(([t, d, ic]) => `<div class="beneficio">${icono(ic)}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec banda" id="contacto-rapido" aria-labelledby="t-con">
+  <div class="wrap dos">
+    <div>
+      <p class="mono">Contacto rápido</p>
+      <h2 id="t-con">Hablemos de tu organización.</h2>
+      <p class="lead">Cuéntanos qué necesitas resolver. Te respondemos con una propuesta inicial.</p>
+      <p class="correo-linea">${icono('mail')}<a href="mailto:${SITIO.correo}">${SITIO.correo}</a></p>
+      <p><a class="btn ghost claro" href="/contacto/">Ver todas las opciones de contacto</a></p>
+    </div>
+    <div class="caja-form">${formulario({ rapido: true })}</div>
+  </div>
+</section>`,
+}));
+
+/* ---------- índice de productos ---------- */
+paginas.push(pagina({
+  ruta: '/productos/', activo: 'productos',
+  titulo: 'Nuestros productos · ISKONEX', descripcion: 'Conoce los seis productos de software de ISKONEX: gestión comercial, hotelera, educación, proyectos ágiles y redes de relaciones escolares.',
+  cuerpo: `<section class="sec primera" aria-labelledby="t-pr">
+  <div class="wrap">
+    ${migas([['Inicio', '/'], ['Nuestros productos']])}
+    ${cabSeccion('Nuestros productos', 'El ecosistema ISKONEX', 'Cada producto tiene su propia identidad, su propio público y su propia propuesta de valor. Elige el que responde a tu necesidad.', 't-pr')}
+    ${gridProductos()}
+  </div>
+</section>`,
+}));
+
+/* ---------- una página por producto ---------- */
+function paginaProducto(p) {
+  const cap = p.capturas.map(([f, etiqueta, alt]) => ({ src: `/assets/shots/${f}.webp`, etiqueta, alt }));
+  const primera = cap[0];
+  const demo = `/contacto/?demo=${p.slug}#formulario`;
+  return pagina({
+    ruta: `/productos/${p.slug}/`, activo: 'productos',
+    titulo: `${p.nombre} by ISKONEX · ${p.categoria}`, descripcion: `${p.nombre} by ISKONEX. ${p.breve}`,
+    cuerpo: `<section class="sec primera p-hero" aria-labelledby="t-p">
+  <div class="wrap">
+    ${migas([['Inicio', '/'], ['Nuestros productos', '/productos/'], [p.nombre]])}
+    <div class="p-hero-grid">
+      <div>
+        <div class="p-logo">${logoProducto(p, 72)}</div>
+        <p class="mono cat-linea">${esc(p.categoria)}</p>
+        <h1 id="t-p">${esc(p.titular)}</h1>
+        <p class="lead">${esc(p.propuesta)}</p>
+        <div class="acciones"><a class="btn primary" href="${demo}">Solicitar demostración</a><a class="btn ghost" href="${esc(p.entrar.url)}" rel="noopener">${esc(p.entrar.texto)}</a></div>
+      </div>
+      <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">${esc(primera.etiqueta)}</span></div><img src="${primera.src}" alt="${esc(primera.alt)}" width="1300" height="860"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="t-prob">
+  <div class="wrap">
+    ${cabSeccion('Problemas que resuelve', `Para qué sirve ${p.nombre}`, '', 't-prob')}
+    <div class="tres">${p.problemas.map(([t, d]) => `<div class="tarj"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-fun">
+  <div class="wrap">
+    ${cabSeccion('Funcionalidades', 'Lo que incluye', '', 't-fun')}
+    <ul class="lista-fun">${p.funciones.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="t-ben">
+  <div class="wrap">
+    ${cabSeccion('Beneficios', 'Lo que ganas', '', 't-ben')}
+    <div class="cuatro">${p.beneficios.map(([t, d]) => `<div class="tarj"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-cap">
+  <div class="wrap">
+    ${cabSeccion('Producto real', 'Así se ve por dentro', 'Capturas reales de la plataforma con datos de demostración.', 't-cap')}
+    <div class="visor" data-visor>
+      <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">${esc(primera.etiqueta)}</span></div><img src="${primera.src}" alt="${esc(primera.alt)}" width="1300" height="860" loading="lazy"></figure>
+      <div class="thumbs">${cap.map((c, i) => `<button type="button"${i === 0 ? ' class="on"' : ''} data-src="${c.src}" data-label="${esc(c.etiqueta)}" data-alt="${esc(c.alt)}"><img src="${c.src}" alt="" width="1300" height="860" loading="lazy"><span class="mono">${esc(c.etiqueta.split('· ')[1] || c.etiqueta)}</span></button>`).join('')}</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="t-faq">
+  <div class="wrap estrecho">
+    ${cabSeccion('Preguntas frecuentes', `Sobre ${p.nombre}`, '', 't-faq')}
+    <div class="faq">${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec banda" aria-labelledby="t-cta">
+  <div class="wrap centro">
+    <h2 id="t-cta">${p.demo ? 'Pruébalo con tu equipo.' : 'Empieza con tu organización.'}</h2>
+    <p class="lead">Cuéntanos tu caso y te mostramos ${esc(p.nombre)} funcionando.</p>
+    <div class="acciones"><a class="btn primary" href="${demo}">Solicitar demostración</a>${p.demo ? `<a class="btn ghost claro" href="${esc(p.demo.url)}" rel="noopener">${esc(p.demo.texto)}</a>` : `<a class="btn ghost claro" href="${esc(p.entrar.url)}" rel="noopener">${esc(p.entrar.texto)}</a>`}</div>
+    <p class="firma mono">${esc(p.nombre)} · BY ISKONEX</p>
+  </div>
+</section>`,
+  });
+}
+
+/* ---------- empresa ---------- */
+paginas.push(pagina({
+  ruta: '/empresa/', activo: 'empresa',
+  titulo: 'Nuestra empresa · ISKONEX', descripcion: 'Quiénes somos, misión y visión, política de calidad y compromisos de ISKONEX, empresa de software con productos propios.',
+  cuerpo: `<section class="sec primera" id="quienes-somos" aria-labelledby="t-q">
+  <div class="wrap estrecho">
+    ${migas([['Inicio', '/'], ['Nuestra empresa']])}
+    ${cabSeccion('Quiénes somos', 'Una empresa tecnológica con productos propios', '', 't-q')}
+    ${EMPRESA.quienes.map((t) => `<p class="lead">${esc(t)}</p>`).join('')}
+  </div>
+</section>
+
+<section class="sec alt" id="mision-vision" aria-labelledby="t-mv">
+  <div class="wrap">
+    ${cabSeccion('Misión y visión', 'Hacia dónde vamos y cómo trabajamos', '', 't-mv')}
+    <div class="dos-col"><div class="tarj grande"><h3>Nuestra visión</h3><p>${esc(EMPRESA.vision)}</p></div><div class="tarj grande"><h3>Nuestra misión</h3><p>${esc(EMPRESA.mision)}</p></div></div>
+  </div>
+</section>
+
+<section class="sec" id="politica-de-calidad" aria-labelledby="t-pc">
+  <div class="wrap estrecho">
+    ${cabSeccion('Política de calidad', 'Calidad, seguridad, transparencia e innovación', '', 't-pc')}
+    ${EMPRESA.calidad.map((t) => `<p>${esc(t)}</p>`).join('')}
+  </div>
+</section>
+
+<section class="sec alt" id="compromisos" aria-labelledby="t-co">
+  <div class="wrap">
+    ${cabSeccion('Nuestro compromiso', 'Nuestros seis compromisos', '', 't-co')}
+    <ol class="compromisos">${COMPROMISOS.map(([t, ic], i) => `<li>${icono(ic)}<span class="num mono">0${i + 1}</span><h3>${esc(t)}</h3></li>`).join('')}</ol>
+  </div>
+</section>
+
+<section class="sec" id="equipo" aria-labelledby="t-eq">
+  <div class="wrap estrecho">
+    ${cabSeccion('Nuestro equipo', 'Las personas detrás de ISKONEX', '', 't-eq')}
+    <p>Estamos preparando la presentación de nuestro equipo. Mientras tanto, puedes escribirnos y te atenderá una persona del equipo.</p>
+    <p class="acciones"><a class="btn primary" href="/contacto/">Hablar con nosotros</a></p>
+  </div>
+</section>`,
+}));
+
+/* ---------- soporte (sin inventar sistemas que aún no existen) ---------- */
+paginas.push(pagina({
+  ruta: '/soporte/', activo: 'soporte',
+  titulo: 'Soporte · ISKONEX', descripcion: 'Preguntas frecuentes y cómo recibir soporte técnico de los productos ISKONEX.',
+  cuerpo: `<section class="sec primera" aria-labelledby="t-so">
+  <div class="wrap estrecho">
+    ${migas([['Inicio', '/'], ['Soporte']])}
+    ${cabSeccion('Soporte', 'Estamos para acompañarte', 'Aquí encuentras cómo resolver dudas y cómo pedir ayuda con cualquiera de los seis productos.', 't-so')}
+  </div>
+</section>
+
+<section class="sec alt" id="centro-de-ayuda" aria-labelledby="t-ca">
+  <div class="wrap estrecho">
+    ${cabSeccion('Centro de ayuda', 'En preparación', '', 't-ca')}
+    <p>Estamos organizando guías paso a paso para cada producto. Cuando estén publicadas, las encontrarás aquí.</p>
+  </div>
+</section>
+
+<section class="sec" id="documentacion" aria-labelledby="t-do">
+  <div class="wrap estrecho">
+    ${cabSeccion('Documentación', 'En preparación', '', 't-do')}
+    <p>Los manuales de cada producto aún no están publicados en este sitio. Si necesitas uno ahora, <a href="/contacto/">escríbenos</a> y te lo hacemos llegar.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="preguntas-frecuentes" aria-labelledby="t-pf">
+  <div class="wrap estrecho">
+    ${cabSeccion('Preguntas frecuentes', 'Lo que más nos preguntan', '', 't-pf')}
+    <div class="faq">${FAQ_GENERAL.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+    <p class="mt">¿Buscas algo de un producto en particular? Cada página de producto tiene sus propias preguntas frecuentes.</p>
+  </div>
+</section>
+
+<section class="sec" id="soporte-tecnico" aria-labelledby="t-st">
+  <div class="wrap estrecho">
+    ${cabSeccion('Soporte técnico', 'Cuéntanos qué pasó', '', 't-st')}
+    <p>Escríbenos a <a href="mailto:${SITIO.correo}">${SITIO.correo}</a> o usa el <a href="/contacto/">formulario de contacto</a>. Para ayudarte más rápido, incluye:</p>
+    <ul class="ticks"><li>El producto y la organización donde ocurre.</li><li>Qué intentabas hacer y qué pasó.</li><li>Una captura de pantalla, si puedes.</li></ul>
+    <p>Estamos integrando un botón de soporte dentro de cada producto para que reportar una incidencia sea aún más directo.</p>
+  </div>
+</section>`,
+}));
+
+/* ---------- contacto ---------- */
+paginas.push(pagina({
+  ruta: '/contacto/', activo: 'contacto',
+  titulo: 'Contacto y solicitud de demostración · ISKONEX', descripcion: 'Escríbenos o solicita una demostración de los productos ISKONEX. Te respondemos con una propuesta inicial.',
+  cuerpo: `<section class="sec primera" aria-labelledby="t-ct">
+  <div class="wrap">
+    ${migas([['Inicio', '/'], ['Contacto']])}
+    <div class="dos tope">
+      <div>
+        ${cabSeccion('Contacto', 'Hablemos de tu organización', 'Escribe el problema que quieres resolver; no hace falta que tengas definida la solución. Te respondemos con una propuesta inicial.', 't-ct')}
+        <div class="bloque-info" id="informacion-comercial">
+          <h3>Información comercial</h3>
+          <p class="correo-linea">${icono('mail')}<a href="mailto:${SITIO.correo}">${SITIO.correo}</a></p>
+          <p>Cuéntanos tu caso y el producto que te interesa; te mostramos la plataforma funcionando en una demostración.</p>
+        </div>
+        <div class="bloque-info" id="demostracion"><h3>Solicitar demostración</h3><p>Elige el producto en el formulario. Te contactamos para coordinar la demostración.</p></div>
+        <div class="bloque-info" id="redes-sociales"><h3>Redes sociales</h3><p>Pronto publicaremos nuestros perfiles oficiales.</p></div>
+      </div>
+      <div class="caja-form" id="formulario"><h2 class="h-form" id="t-form">Escríbenos</h2>${formulario()}</div>
+    </div>
+  </div>
+</section>`,
+}));
+
+/* ---------- privacidad: conserva el texto existente ---------- */
+{
+  const orig = fs.existsSync(path.join(RAIZ, 'data', 'privacidad.html')) ? fs.readFileSync(path.join(RAIZ, 'data', 'privacidad.html'), 'utf8') : '';
+  paginas.push(pagina({
+    ruta: '/privacidad.html', activo: '', titulo: 'Política de privacidad · ISKONEX', descripcion: 'Cómo ISKONEX trata los datos personales que recibe en este sitio.',
+    cuerpo: `<section class="sec primera"><div class="wrap estrecho legal-txt">${migas([['Inicio', '/'], ['Política de privacidad']])}${orig}</div></section>`,
+  }));
+}
+
+/* ---------- 404 ---------- */
+paginas.push(pagina({
+  ruta: '/404.html', activo: '', robots: 'noindex', titulo: 'Página no encontrada · ISKONEX', descripcion: 'La página que buscas no existe o cambió de dirección.',
+  cuerpo: `<section class="sec primera"><div class="wrap estrecho centro"><p class="mono">Error 404</p><h1>No encontramos esa página</h1><p class="lead">Puede que haya cambiado de dirección. Vuelve al inicio o revisa nuestros productos.</p><p class="acciones"><a class="btn primary" href="/">Ir al inicio</a><a class="btn ghost" href="/productos/">Ver productos</a></p></div></section>`,
+}));
+
+/* ---------- escribir todo ---------- */
+const salidas = new Map();
+for (const html of paginas) { const m = html.match(/rel="canonical" href="https:\/\/iskonex\.com([^"]*)"/); salidas.set(m[1], html); }
+for (const p of PRODUCTOS) salidas.set(`/productos/${p.slug}/`, paginaProducto(p));
+const archivo = (ruta) => ruta.endsWith('/') ? ruta.slice(1) + 'index.html' : ruta.slice(1);
+for (const [ruta, html] of salidas) escribir(archivo(ruta), html);
+
+const indexables = [...salidas.keys()].filter((r) => r !== '/404.html');
+escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexables.map((r) => `  <url><loc>${SITIO.url}${r}</loc></url>`).join('\n')}\n</urlset>\n`);
+escribir('_redirects', '/calidad.html /empresa/#politica-de-calidad 301\n');
+console.log(`Generadas ${salidas.size} páginas + sitemap.xml + _redirects`);

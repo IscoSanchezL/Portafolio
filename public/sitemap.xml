@@ -1,1 +1,15 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://iskonex.com/</loc></url><url><loc>https://iskonex.com/privacidad.html</loc></url><url><loc>https://iskonex.com/calidad.html</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://iskonex.com/</loc></url>
+  <url><loc>https://iskonex.com/productos/</loc></url>
+  <url><loc>https://iskonex.com/empresa/</loc></url>
+  <url><loc>https://iskonex.com/soporte/</loc></url>
+  <url><loc>https://iskonex.com/contacto/</loc></url>
+  <url><loc>https://iskonex.com/privacidad.html</loc></url>
+  <url><loc>https://iskonex.com/productos/vertice/</loc></url>
+  <url><loc>https://iskonex.com/productos/hotelex/</loc></url>
+  <url><loc>https://iskonex.com/productos/teclex/</loc></url>
+  <url><loc>https://iskonex.com/productos/codekid/</loc></url>
+  <url><loc>https://iskonex.com/productos/projex/</loc></url>
+  <url><loc>https://iskonex.com/productos/rednexo/</loc></url>
+</urlset>
