@@ -21,20 +21,48 @@
     });
   });
 
-  // Solicitar demo: preselecciona el producto (?demo=slug)
-  var sel = document.getElementById('interes'), q = new URLSearchParams(location.search).get('demo');
   var sinTilde = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
-  if (sel && q) Array.prototype.forEach.call(sel.options, function (o) { if (sinTilde(o.text).indexOf('· ' + sinTilde(q)) > -1) sel.value = o.text; });
+  var params = new URLSearchParams(location.search);
+
+  // Enlaces antiguos: /contacto/?demo[=producto] ahora vive en /demostracion/
+  if (location.pathname.indexOf('/contacto') === 0 && params.has('demo')) {
+    var antiguo = params.get('demo');
+    location.replace('/demostracion/' + (antiguo ? '?producto=' + encodeURIComponent(antiguo) : ''));
+    return;
+  }
+
+  // Demostración: el producto se elige con los logos o con la lista, y se conserva el de ?producto=slug
+  var sel = document.getElementById('interes'), elige = document.querySelectorAll('.elige a[data-producto]');
+  var marcar = function () {
+    var opt = sel && sel.selectedOptions[0], slug = opt ? opt.getAttribute('data-slug') : null;
+    elige.forEach(function (a) { if (a.getAttribute('data-producto') === slug) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  if (sel && elige.length) {
+    var q = params.get('producto');
+    if (q) Array.prototype.forEach.call(sel.options, function (o) { if (o.getAttribute('data-slug') && sinTilde(o.getAttribute('data-slug')) === sinTilde(q)) sel.value = o.value || o.text; });
+    marcar();
+    sel.addEventListener('change', marcar);
+    elige.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        Array.prototype.forEach.call(sel.options, function (o) { if (o.getAttribute('data-slug') === a.getAttribute('data-producto')) sel.value = o.value || o.text; });
+        marcar();
+        if (window.matchMedia('(max-width: 1000px)').matches) { var f = document.getElementById('formulario'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  }
 
   // Formulario de contacto: envía a admin@iskonex.com (FormSubmit); si falla, ofrece el correo directo
   var form = document.getElementById('form'), status = document.getElementById('status');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     status.className = 'status';
-    if (!form.checkValidity()) { status.textContent = 'Revisa nombre, correo, mensaje y la autorización de datos.'; status.classList.add('err'); form.reportValidity(); return; }
+    if (!form.checkValidity()) { status.textContent = 'Revisa los campos obligatorios y la autorización de datos.'; status.classList.add('err'); form.reportValidity(); return; }
     var btn = form.querySelector('button[type=submit]');
     btn.disabled = true; status.textContent = 'Enviando…';
     var data = {}; new FormData(form).forEach(function (v, k) { data[k] = v; });
+    // Asunto propio de cada formulario (contacto o demostración) para distinguirlos en la bandeja
+    if (form.dataset.campoAsunto && data[form.dataset.campoAsunto]) data._subject = form.dataset.asunto + ' · ' + data[form.dataset.campoAsunto];
     fetch('https://formsubmit.co/ajax/admin@iskonex.com', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
     }).then(function (r) {
@@ -45,10 +73,10 @@
         if (!confirmado) throw new Error('sin confirmación');
       });
     })
-      .then(function () { form.reset(); status.textContent = 'Mensaje enviado. Te responderemos pronto.'; status.classList.add('ok'); })
+      .then(function () { form.reset(); status.textContent = form.dataset.ok || 'Mensaje enviado. Te responderemos pronto.'; status.classList.add('ok'); marcar(); })
       .catch(function () {
         var body = encodeURIComponent(data.mensaje + '\n\n— ' + data.nombre + (data.empresa ? ' · ' + data.empresa : '') + '\n' + data.email + ' ' + (data.telefono || ''));
-        status.innerHTML = 'No se pudo enviar desde aquí. <a href="mailto:admin@iskonex.com?subject=Contacto%20desde%20iskonex.com&body=' + body + '">Escríbenos por correo</a>.';
+        status.innerHTML = 'No se pudo enviar desde aquí. <a href="mailto:admin@iskonex.com?subject=' + encodeURIComponent(data._subject || 'Contacto desde iskonex.com') + '&body=' + body + '">Escríbenos por correo</a>.';
         status.classList.add('err');
       })
       .then(function () { btn.disabled = false; });
