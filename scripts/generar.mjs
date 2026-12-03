@@ -63,9 +63,9 @@ function cabecera(activo) {
   <div class="wrap">
     <a class="marca" href="/" aria-label="ISKONEX, inicio">${logoMarca(64)}<span class="eslogan mono">${esc(SITIO.eslogan)}</span></a>
     <div class="barra">
-      <nav class="menu" id="menu" aria-label="Principal">${enlaces}<a class="btn primary sm solo-movil" href="/contacto/?demo#formulario">Solicitar demo</a></nav>
+      <nav class="menu" id="menu" aria-label="Principal">${enlaces}<a class="btn primary sm solo-movil" href="/demostracion/">Solicitar demo</a></nav>
       <div class="acciones-top">
-        <a class="btn primary sm" href="/contacto/?demo#formulario">Solicitar demo</a>
+        <a class="btn primary sm" href="/demostracion/">Solicitar demo</a>
         <button class="theme" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
         <button class="menu-btn" id="mb" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
       </div>
@@ -79,7 +79,7 @@ const COLUMNAS_PIE = [
   ['Nuestros productos', PRODUCTOS.map((p) => [p.nombre, `/productos/${p.slug}/`])],
   ['Nuestra empresa', [['Quiénes somos', '/empresa/#quienes-somos'], ['Misión y visión', '/empresa/#mision-vision'], ['Política de calidad', '/empresa/#politica-de-calidad'], ['Nuestro compromiso', '/empresa/#compromisos'], ['Nuestro equipo', '/empresa/#equipo', 'equipo']]],
   ['Soporte', [['Centro de ayuda', '/soporte/#centro-de-ayuda', 'centroAyuda'], ['Documentación', '/soporte/#documentacion', 'documentacion'], ['Preguntas frecuentes', '/soporte/#preguntas-frecuentes'], ['Soporte técnico', '/soporte/#soporte-tecnico']]],
-  ['Contacto', [['Formulario de contacto', '/contacto/#formulario'], ['Información comercial', '/contacto/#informacion-comercial'], ['Solicitar demostración', '/contacto/?demo#formulario'], ['Redes sociales', '/contacto/#redes-sociales', 'redes']]],
+  ['Contacto', [['Formulario de contacto', '/contacto/#formulario'], ['Solicitar demostración', '/demostracion/'], ['Redes sociales', '/contacto/#redes-sociales', 'redes']]],
 ];
 function pie() {
   const cols = COLUMNAS_PIE.map(([t, ls]) => `<div class="pie-col"><h2 class="mono">${esc(t)}</h2><ul>${ls.filter(([, , clave]) => !clave || PENDIENTES[clave]).map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('');
@@ -140,22 +140,39 @@ ${pie()}
 const migas = (items) => `<nav class="migas" aria-label="Ruta de navegación"><ol>${items.map(([t, u], i) => `<li>${u ? `<a href="${u}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>`;
 const cabSeccion = (kicker, titulo, texto = '', id = '', nivel = 2) => `<div class="sec-head"><p class="mono">${esc(kicker)}</p><h${nivel}${id ? ` id="${id}"` : ''}>${esc(titulo)}</h${nivel}>${texto ? `<p>${esc(texto)}</p>` : ''}</div>`;
 
-/* ---------- formulario (mismo servicio que ya usaba el portal: FormSubmit → admin@iskonex.com) ---------- */
-function formulario({ rapido = false } = {}) {
-  const opciones = ['Quiero conocer los productos', ...PRODUCTOS.map((p) => `Solicitar una demostración · ${p.nombre}`), 'Otra necesidad'];
-  return `<form class="f" id="form" action="https://formsubmit.co/${SITIO.correo}" method="POST" novalidate>
-  <input type="hidden" name="_subject" value="Nuevo contacto desde iskonex.com">
+/* ---------- formularios (FormSubmit → admin@iskonex.com). Tres variantes: rápido (portada), contacto y demostración ---------- */
+const TEMAS_CONTACTO = ['Pregunta sobre un producto', 'Ayuda con un producto que ya uso', 'Mis datos personales', 'Otro tema'];
+function formulario({ tipo = 'rapido' } = {}) {
+  const cfg = {
+    rapido: { asunto: 'Nuevo contacto desde iskonex.com', tipo: 'contacto-rapido', boton: 'Enviar mensaje', datos: '' },
+    contacto: { asunto: 'Contacto · ISKONEX', tipo: 'contacto', boton: 'Enviar mensaje', datos: ' data-asunto="Contacto" data-campo-asunto="tema" data-ok="Mensaje enviado. Te responderemos pronto."' },
+    demo: { asunto: 'Solicitud de demostración · ISKONEX', tipo: 'demostracion', boton: 'Solicitar demostración', datos: ' data-asunto="Solicitud de demostración" data-campo-asunto="interes" data-ok="Solicitud enviada. Te contactaremos para coordinar la demostración."' },
+  }[tipo];
+  const campos = {
+    rapido: `<div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
+  <label>Me interesa<select name="interes" id="interes">${['Quiero conocer los productos', ...PRODUCTOS.map((p) => `Solicitar una demostración · ${p.nombre}`), 'Otra necesidad'].map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
+  <label>Mensaje<textarea name="mensaje" rows="4" required placeholder="Cuéntanos qué necesitas"></textarea></label>`,
+    contacto: `<div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
+  <label>Tema<select name="tema" id="tema-consulta" required>${TEMAS_CONTACTO.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
+  <label>Mensaje<textarea name="mensaje" rows="5" required placeholder="Cuéntanos tu pregunta o inquietud"></textarea></label>`,
+    demo: `<div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
+  <div class="fila"><label>Empresa u organización<input name="empresa" autocomplete="organization"></label>
+  <label>Teléfono o WhatsApp (opcional)<input name="telefono" autocomplete="tel"></label></div>
+  <label>Producto<select name="interes" id="interes" required><option value="" disabled selected>Elige un producto</option>${PRODUCTOS.map((p) => `<option data-slug="${p.slug}">${esc(p.nombre)}</option>`).join('')}</select></label>
+  <label>¿Qué quieres resolver?<textarea name="mensaje" rows="5" required placeholder="Cuéntanos tu caso y qué te gustaría ver en la demostración"></textarea></label>`,
+  }[tipo];
+  return `<form class="f" id="form" action="https://formsubmit.co/${SITIO.correo}" method="POST" novalidate${cfg.datos}>
+  <input type="hidden" name="_subject" value="${esc(cfg.asunto)}">
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="tipo" value="${cfg.tipo}">
   <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-  <div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
-  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
-  ${rapido ? '' : `<div class="fila"><label>Empresa u organización<input name="empresa" autocomplete="organization"></label>
-  <label>Teléfono o WhatsApp<input name="telefono" autocomplete="tel"></label></div>`}
-  <label>Me interesa<select name="interes" id="interes">${opciones.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
-  <label>Mensaje<textarea name="mensaje" rows="${rapido ? 4 : 5}" required placeholder="Cuéntanos qué necesitas"></textarea></label>
+  ${campos}
   <label class="consent"><input type="checkbox" name="acepta_privacidad" value="si" required><span>Autorizo el tratamiento de mis datos para responder a esta solicitud, según la <a href="/privacidad.html">política de privacidad</a>.</span></label>
-  <button class="btn primary" type="submit">Enviar mensaje</button>
+  <button class="btn primary" type="submit">${cfg.boton}</button>
   <p class="status" id="status" role="status" aria-live="polite"></p>
 </form>`;
 }
@@ -234,7 +251,7 @@ paginas.push(pagina({
       <p class="correo-linea">${icono('mail')}<a href="mailto:${SITIO.correo}">${SITIO.correo}</a></p>
       <p><a class="btn ghost claro" href="/contacto/">Ver todas las opciones de contacto</a></p>
     </div>
-    <div class="caja-form">${formulario({ rapido: true })}</div>
+    <div class="caja-form">${formulario({ tipo: 'rapido' })}</div>
   </div>
 </section>`,
 }));
@@ -256,7 +273,7 @@ paginas.push(pagina({
 function paginaProducto(p) {
   const cap = p.capturas.map(([f, etiqueta, alt, w, h]) => ({ src: `/assets/shots/${f}.webp`, etiqueta, alt, w: w || 1300, h: h || 860 }));
   const primera = cap[0];
-  const demo = `/contacto/?demo=${p.slug}#formulario`;
+  const demo = `/demostracion/?producto=${p.slug}`;
   const ext = Boolean(p.modulos);
   const secNegocios = p.negocios ? `<section class="sec" aria-labelledby="t-neg">
   <div class="wrap">
@@ -434,25 +451,65 @@ ${PENDIENTES.centroAyuda ? `<section class="sec alt" id="centro-de-ayuda" aria-l
 </section>`,
 }));
 
-/* ---------- contacto ---------- */
+/* ---------- contacto: preguntas, dudas e inquietudes ---------- */
 paginas.push(pagina({
   ruta: '/contacto/', activo: 'contacto',
-  titulo: 'Contacto y solicitud de demostración · ISKONEX', descripcion: 'Escríbenos o solicita una demostración de los productos ISKONEX. Te respondemos con una propuesta inicial.',
+  titulo: 'Contacto · ISKONEX', descripcion: 'Escríbenos si tienes una pregunta o una duda sobre ISKONEX y sus productos: Vértice, Hotelex, Teclex, CodeKid, Projex y RedNexo.',
   cuerpo: `<section class="sec primera" aria-labelledby="t-ct">
   <div class="wrap">
     ${migas([['Inicio', '/'], ['Contacto']])}
     <div class="dos tope">
       <div>
-        ${cabSeccion('Contacto', 'Hablemos de tu organización', 'Escribe el problema que quieres resolver; no hace falta que tengas definida la solución. Te respondemos con una propuesta inicial.', 't-ct', 1)}
-        <div class="bloque-info" id="informacion-comercial">
-          <h3>Información comercial</h3>
+        ${cabSeccion('Contacto', '¿En qué podemos ayudarte?', 'Escríbenos si tienes una pregunta, una duda o algo que comentarnos sobre ISKONEX y sus productos.', 't-ct', 1)}
+        <div class="bloque-info" id="por-correo">
+          <h2>Por correo</h2>
           <p class="correo-linea">${icono('mail')}<a href="mailto:${SITIO.correo}">${SITIO.correo}</a></p>
-          <p>Cuéntanos tu caso y el producto que te interesa; te mostramos la plataforma funcionando en una demostración.</p>
+          <p>También puedes usar el formulario: te respondemos por correo.</p>
         </div>
-        <div class="bloque-info" id="demostracion"><h3>Solicitar demostración</h3><p>Elige el producto en el formulario. Te contactamos para coordinar la demostración.</p></div>
-        ${PENDIENTES.redes ? `<div class="bloque-info" id="redes-sociales"><h3>Redes sociales</h3><p>Pronto publicaremos nuestros perfiles oficiales.</p></div>` : ''}
+        <div class="bloque-info" id="ayuda-producto">
+          <h2>¿Ya usas un producto y necesitas ayuda?</h2>
+          <p>Mira <a href="/soporte/#soporte-tecnico">cómo pedir soporte técnico</a> y qué información incluir para que podamos ayudarte más rápido.</p>
+        </div>
+        <div class="bloque-info" id="datos-personales">
+          <h2>Tus datos personales</h2>
+          <p>Para conocer, actualizar o suprimir tus datos, escríbenos. El procedimiento está en la <a href="/privacidad.html">política de privacidad</a>.</p>
+        </div>
+        <div class="bloque-info" id="ver-producto">
+          <h2>¿Quieres ver un producto funcionando?</h2>
+          <p><a href="/demostracion/">Solicita una demostración</a> y te contactamos para coordinarla.</p>
+        </div>
+        ${PENDIENTES.redes ? `<div class="bloque-info" id="redes-sociales"><h2>Redes sociales</h2><p>Pronto publicaremos nuestros perfiles oficiales.</p></div>` : ''}
       </div>
-      <div class="caja-form" id="formulario"><h2 class="h-form" id="t-form">Escríbenos</h2>${formulario()}</div>
+      <div class="caja-form" id="formulario"><h2 class="h-form" id="t-form">Escríbenos</h2>${formulario({ tipo: 'contacto' })}</div>
+    </div>
+  </div>
+</section>`,
+}));
+
+/* ---------- demostración: quien ya quiere ver un producto ---------- */
+paginas.push(pagina({
+  ruta: '/demostracion/', activo: '',
+  titulo: 'Solicitar una demostración · ISKONEX', descripcion: 'Solicita una demostración de Vértice, Hotelex, Teclex, CodeKid, Projex o RedNexo. Cuéntanos qué quieres resolver y te contactamos para coordinarla.',
+  cuerpo: `<section class="sec primera" aria-labelledby="t-dm">
+  <div class="wrap">
+    ${migas([['Inicio', '/'], ['Solicitar demostración']])}
+    <div class="dos tope">
+      <div>
+        ${cabSeccion('Demostración', 'Mira ISKONEX funcionando', 'Cuéntanos qué producto te interesa y qué quieres resolver. Te contactamos para coordinar la demostración.', 't-dm', 1)}
+        <div class="bloque-info" id="elige-producto">
+          <h2>Elige el producto</h2>
+          <div class="elige" role="group" aria-label="Producto de interés">${PRODUCTOS.map((p) => `<a href="/demostracion/?producto=${p.slug}" data-producto="${p.slug}">${logoProducto(p, 34)}</a>`).join('')}</div>
+        </div>
+        <div class="bloque-info" id="como-funciona">
+          <h2>Cómo funciona</h2>
+          <ol class="pasos-demo">
+            <li><b>Cuéntanos tu caso.</b> Elige el producto y escribe qué quieres resolver.</li>
+            <li><b>Coordinamos contigo.</b> Te contactamos para acordar la demostración.</li>
+            <li><b>Te lo mostramos funcionando.</b> Ves el producto y resuelves tus dudas.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="caja-form" id="formulario"><h2 class="h-form" id="t-form">Solicita tu demostración</h2>${formulario({ tipo: 'demo' })}</div>
     </div>
   </div>
 </section>`,
