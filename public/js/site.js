@@ -60,7 +60,9 @@
     if (!form.checkValidity()) { status.textContent = 'Revisa los campos obligatorios y la autorización de datos.'; status.classList.add('err'); form.reportValidity(); return; }
     var btn = form.querySelector('button[type=submit]');
     btn.disabled = true; status.textContent = 'Enviando…';
-    var data = {}; new FormData(form).forEach(function (v, k) { data[k] = v; });
+    var data = {}; new FormData(form).forEach(function (v, k) { data[k] = String(v).slice(0, 4000); });
+    // Trampa para robots: si el campo oculto viene lleno, no se envía nada y se responde igual que un envío normal
+    if (data._honey) { form.reset(); status.textContent = form.dataset.ok || 'Mensaje enviado. Te responderemos pronto.'; status.classList.add('ok'); btn.disabled = false; return; }
     // Asunto propio de cada formulario (contacto o demostración) para distinguirlos en la bandeja
     if (form.dataset.campoAsunto && data[form.dataset.campoAsunto]) data._subject = form.dataset.asunto + ' · ' + data[form.dataset.campoAsunto];
     fetch('https://formsubmit.co/ajax/admin@iskonex.com', {
@@ -76,7 +78,12 @@
       .then(function () { form.reset(); status.textContent = form.dataset.ok || 'Mensaje enviado. Te responderemos pronto.'; status.classList.add('ok'); marcar(); })
       .catch(function () {
         var body = encodeURIComponent(data.mensaje + '\n\n— ' + data.nombre + (data.empresa ? ' · ' + data.empresa : '') + '\n' + data.email + ' ' + (data.telefono || ''));
-        status.innerHTML = 'No se pudo enviar desde aquí. <a href="mailto:admin@iskonex.com?subject=' + encodeURIComponent(data._subject || 'Contacto desde iskonex.com') + '&body=' + body + '">Escríbenos por correo</a>.';
+        // Se arma con nodos del DOM (sin innerHTML) para que nada de lo escrito por el usuario se interprete como código
+        var enlace = document.createElement('a');
+        enlace.href = 'mailto:admin@iskonex.com?subject=' + encodeURIComponent(data._subject || 'Contacto desde iskonex.com') + '&body=' + body;
+        enlace.textContent = 'Escríbenos por correo';
+        status.textContent = 'No se pudo enviar desde aquí. ';
+        status.appendChild(enlace); status.appendChild(document.createTextNode('.'));
         status.classList.add('err');
       })
       .then(function () { btn.disabled = false; });

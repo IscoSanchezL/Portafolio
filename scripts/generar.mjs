@@ -158,20 +158,20 @@ function formulario({ tipo = 'rapido' } = {}) {
     demo: { asunto: 'Solicitud de demostración · ISKONEX', tipo: 'demostracion', boton: 'Solicitar demostración', datos: ' data-asunto="Solicitud de demostración" data-campo-asunto="interes" data-ok="Solicitud enviada. Te contactaremos para coordinar la demostración."' },
   }[tipo];
   const campos = {
-    rapido: `<div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
-  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
+    rapido: `<div class="fila"><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required maxlength="160" autocomplete="email"></label></div>
   <label>Me interesa<select name="interes" id="interes">${['Quiero conocer los productos', ...PRODUCTOS.map((p) => `Solicitar una demostración · ${p.nombre}`), 'Otra necesidad'].map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
-  <label>Mensaje<textarea name="mensaje" rows="4" required placeholder="Cuéntanos qué necesitas"></textarea></label>`,
-    contacto: `<div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
-  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
+  <label>Mensaje<textarea name="mensaje" rows="4" required maxlength="4000" placeholder="Cuéntanos qué necesitas"></textarea></label>`,
+    contacto: `<div class="fila"><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required maxlength="160" autocomplete="email"></label></div>
   <label>Tema<select name="tema" id="tema-consulta" required>${TEMAS_CONTACTO.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
-  <label>Mensaje<textarea name="mensaje" rows="5" required placeholder="Cuéntanos tu pregunta o inquietud"></textarea></label>`,
-    demo: `<div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
-  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
-  <div class="fila"><label>Empresa u organización<input name="empresa" autocomplete="organization"></label>
-  <label>Teléfono o WhatsApp (opcional)<input name="telefono" autocomplete="tel"></label></div>
+  <label>Mensaje<textarea name="mensaje" rows="5" required maxlength="4000" placeholder="Cuéntanos tu pregunta o inquietud"></textarea></label>`,
+    demo: `<div class="fila"><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required maxlength="160" autocomplete="email"></label></div>
+  <div class="fila"><label>Empresa u organización<input name="empresa" maxlength="160" autocomplete="organization"></label>
+  <label>Teléfono o WhatsApp (opcional)<input type="tel" name="telefono" maxlength="40" autocomplete="tel"></label></div>
   <label>Producto<select name="interes" id="interes" required><option value="" disabled selected>Elige un producto</option>${PRODUCTOS.map((p) => `<option data-slug="${p.slug}">${esc(p.nombre)}</option>`).join('')}</select></label>
-  <label>¿Qué quieres resolver?<textarea name="mensaje" rows="5" required placeholder="Cuéntanos tu caso y qué te gustaría ver en la demostración"></textarea></label>`,
+  <label>¿Qué quieres resolver?<textarea name="mensaje" rows="5" required maxlength="4000" placeholder="Cuéntanos tu caso y qué te gustaría ver en la demostración"></textarea></label>`,
   }[tipo];
   return `<form class="f" id="form" action="https://formsubmit.co/${SITIO.correo}" method="POST" novalidate${cfg.datos}>
   <input type="hidden" name="_subject" value="${esc(cfg.asunto)}">
