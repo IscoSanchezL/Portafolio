@@ -18,6 +18,7 @@
       var rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
       r.classList.add('tema-vt');
       var vt=document.startViewTransition(aplicar);
+      if(vt.updateCallbackDone)vt.updateCallbackDone.catch(function(){});
       vt.ready.then(function(){
         r.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+rad+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'});
       }).catch(function(){});
