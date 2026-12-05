@@ -331,6 +331,7 @@ export const PRODUCTOS = [
 
 export const MENU = [
   { texto: 'Inicio', url: '/', id: 'inicio' },
+  { texto: 'Soluciones', url: '/soluciones/', id: 'soluciones' },
   { texto: 'Nuestros productos', url: '/productos/', id: 'productos' },
   { texto: 'Nuestra empresa', url: '/empresa/', id: 'empresa' },
   { texto: 'Soporte', url: '/soporte/', id: 'soporte' },
@@ -386,4 +387,29 @@ export const FAQ_GENERAL = [
   ['¿Mis datos se mezclan con los de otras organizaciones?', 'No. Los datos de cada empresa, negocio, hotel o colegio se guardan separados por reglas de seguridad.'],
   ['¿Cómo pido una demostración?', 'Con el botón «Solicitar demo» o por el formulario de contacto. Te respondemos con una propuesta inicial.'],
   ['¿Qué pasa con mi información si dejo de usar el servicio?', 'Escríbenos a admin@iskonex.com y lo resolvemos contigo.'],
+];
+
+/* Soluciones por sector: agrupan productos existentes. Solo se usan datos reales de cada producto. */
+export const SECTORES = [
+  { slug: 'comercio', nombre: 'Comercio y tiendas', icono: 'tienda', productos: ['vertice'],
+    titular: 'Tu tienda o almacén, bajo control.',
+    intro: 'Para almacenes y tiendas de toda índole, con una o varias sucursales: inventario por sucursal, ventas en caja y cuadre del efectivo al cierre, en un solo sistema.' },
+  { slug: 'hoteleria', nombre: 'Hotelería y alojamiento', icono: 'cama', productos: ['hotelex'],
+    titular: 'Reservas directas y un hotel coordinado.',
+    intro: 'Para hoteles y alojamientos: una web pública donde el huésped consulta disponibilidad y solicita su reserva, y un panel interno para operar recepción, limpieza y mantenimiento.' },
+  { slug: 'educacion', nombre: 'Educación', icono: 'birrete', productos: ['teclex', 'codekid', 'rednexo'],
+    titular: 'Herramientas para el aula y el bienestar del grupo.',
+    intro: 'Para colegios, docentes y equipos psicosociales: mecanografía y programación que se aprenden jugando, y un mapa de las relaciones dentro de cada grupo.' },
+  { slug: 'empresas', nombre: 'Empresas y equipos', icono: 'equipo', productos: ['projex'],
+    titular: 'Proyectos con el equipo alineado.',
+    intro: 'Para empresas y equipos que gestionan proyectos con Scrum: del backlog al sprint, con las actividades a la vista y el progreso medible.' },
+];
+
+/* Franja de confianza: solo afirmaciones verdaderas para todos los productos. */
+export const CONFIANZA = [
+  ['Datos aislados', 'Cada organización ve solo su información, separada por reglas de seguridad.', 'escudo'],
+  ['Acceso con Google', 'Sin contraseñas nuevas que recordar.', 'llave'],
+  ['Permisos por rol', 'Cada persona ve lo que su rol le permite.', 'manos'],
+  ['Conexión cifrada', 'Todo viaja por HTTPS entre tu navegador y el servicio.', 'candado'],
+  ['Actualizaciones incluidas', 'Nosotros mantenemos y mejoramos el servicio.', 'espiral'],
 ];

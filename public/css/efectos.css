@@ -283,3 +283,30 @@ html.js .reveal.visto{transform:none}
   html.js .sec-head.reveal.visto .mono::before{width:34px}
 }
 @media (max-width:960px){.p-escena .escaparate{padding-bottom:6%}}
+
+/* ====================== FRANJA DE CONFIANZA Y SOLUCIONES POR SECTOR ====================== */
+.confianza{padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--borde);background:var(--fondo)}
+.confianza h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--azul-texto);margin:0 0 18px;text-align:center}
+.confianza ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.confianza li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1px solid var(--borde);background:var(--fondo-2)}
+.confianza .ic{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--grad);color:#fff}
+.confianza .ic svg{width:20px;height:20px}
+.confianza b{display:block;font-size:.92rem;color:var(--texto)}
+.confianza span{display:block;font-size:.82rem;color:var(--suave);line-height:1.4;margin-top:2px}
+@media (max-width:1100px){.confianza ul{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.confianza ul{grid-template-columns:1fr}}
+
+.sectores{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.sector{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:10px;padding:clamp(24px,3vw,36px);border-radius:20px;border:1px solid var(--borde);background:linear-gradient(135deg,var(--fondo),var(--fondo-2));text-decoration:none;color:var(--texto);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.sector .ic{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--grad);color:#fff}
+.sector .ic svg{width:26px;height:26px}
+.sector h2{margin:6px 0 0;font-size:clamp(1.3rem,2.2vw,1.7rem)}
+.sector p{margin:0;color:var(--suave)}
+.sector .prods{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--azul-texto)}
+.sector .mas{align-self:flex-start;margin-top:auto;font-weight:700;color:var(--azul-texto)}
+@media (hover:hover) and (pointer:fine){.sector:hover{transform:translateY(-6px);border-color:var(--electrico);box-shadow:0 30px 60px -30px rgba(10,124,251,.5)}}
+.sector:focus-visible{outline:3px solid var(--electrico);outline-offset:3px}
+@media (max-width:760px){.sectores{grid-template-columns:1fr}}
+.cab-pag .acciones{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.etiqueta-prod{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--azul-texto);margin:0 0 6px}
+.grid-prod.uno{grid-template-columns:minmax(0,420px);justify-content:center}
