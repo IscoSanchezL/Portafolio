@@ -36,3 +36,9 @@ Capturas reales de cada plataforma en demostración. **Se les reemplazó el logo
 ## Soluciones por sector y franja de confianza
 - Sectores en `data/site.mjs` (`SECTORES`): cada uno agrupa productos existentes y genera `/soluciones/{sector}/`. Para agregar un sector, añadir una entrada.
 - Franja «Seguridad y confianza» (`CONFIANZA`): solo afirmaciones verdaderas para todos los productos. No agregar sellos o certificaciones que no se tengan.
+
+## Seguridad
+- Encabezados en `public/_headers`: política de contenido estricta (solo archivos propios y FormSubmit), HSTS, aislamiento de ventana, sin marcos, permisos del navegador desactivados.
+- Sin `innerHTML` con datos del usuario; los campos del formulario tienen longitud máxima y trampa para robots (`_honey`).
+- `public/.well-known/security.txt` indica a quién reportar fallas. Renovar la fecha `Expires` antes de que venza.
+- Nunca publicar números personales ni claves: WhatsApp usa un enlace corto de WhatsApp Business.

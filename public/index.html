@@ -194,10 +194,10 @@
   <input type="hidden" name="_captcha" value="false">
   <input type="hidden" name="tipo" value="contacto-rapido">
   <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-  <div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
-  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
+  <div class="fila"><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required maxlength="160" autocomplete="email"></label></div>
   <label>Me interesa<select name="interes" id="interes"><option>Quiero conocer los productos</option><option>Solicitar una demostración · Vértice</option><option>Solicitar una demostración · Hotelex</option><option>Solicitar una demostración · Teclex</option><option>Solicitar una demostración · CodeKid</option><option>Solicitar una demostración · Projex</option><option>Solicitar una demostración · RedNexo</option><option>Otra necesidad</option></select></label>
-  <label>Mensaje<textarea name="mensaje" rows="4" required placeholder="Cuéntanos qué necesitas"></textarea></label>
+  <label>Mensaje<textarea name="mensaje" rows="4" required maxlength="4000" placeholder="Cuéntanos qué necesitas"></textarea></label>
   <label class="consent"><input type="checkbox" name="acepta_privacidad" value="si" required><span>Autorizo el tratamiento de mis datos para responder a esta solicitud, según la <a href="/privacidad.html">política de privacidad</a>.</span></label>
   <button class="btn primary" type="submit">Enviar mensaje</button>
   <p class="status" id="status" role="status" aria-live="polite"></p>

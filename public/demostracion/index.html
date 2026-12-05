@@ -75,12 +75,12 @@
   <input type="hidden" name="_captcha" value="false">
   <input type="hidden" name="tipo" value="demostracion">
   <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-  <div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
-  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
-  <div class="fila"><label>Empresa u organización<input name="empresa" autocomplete="organization"></label>
-  <label>Teléfono o WhatsApp (opcional)<input name="telefono" autocomplete="tel"></label></div>
+  <div class="fila"><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required maxlength="160" autocomplete="email"></label></div>
+  <div class="fila"><label>Empresa u organización<input name="empresa" maxlength="160" autocomplete="organization"></label>
+  <label>Teléfono o WhatsApp (opcional)<input type="tel" name="telefono" maxlength="40" autocomplete="tel"></label></div>
   <label>Producto<select name="interes" id="interes" required><option value="" disabled selected>Elige un producto</option><option data-slug="vertice">Vértice</option><option data-slug="hotelex">Hotelex</option><option data-slug="teclex">Teclex</option><option data-slug="codekid">CodeKid</option><option data-slug="projex">Projex</option><option data-slug="rednexo">RedNexo</option></select></label>
-  <label>¿Qué quieres resolver?<textarea name="mensaje" rows="5" required placeholder="Cuéntanos tu caso y qué te gustaría ver en la demostración"></textarea></label>
+  <label>¿Qué quieres resolver?<textarea name="mensaje" rows="5" required maxlength="4000" placeholder="Cuéntanos tu caso y qué te gustaría ver en la demostración"></textarea></label>
   <label class="consent"><input type="checkbox" name="acepta_privacidad" value="si" required><span>Autorizo el tratamiento de mis datos para responder a esta solicitud, según la <a href="/privacidad.html">política de privacidad</a>.</span></label>
   <button class="btn primary" type="submit">Solicitar demostración</button>
   <p class="status" id="status" role="status" aria-live="polite"></p>
