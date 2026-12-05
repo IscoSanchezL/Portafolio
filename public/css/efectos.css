@@ -57,7 +57,7 @@ html.tema-vt header.top{view-transition-name:none}
 @media (hover:hover) and (pointer:fine){
   .card-prod:hover::before,.pilar:hover::before,.beneficio:hover::before,.tarj:hover::before,.compromisos li:hover::before,.datos li:hover::before{opacity:1}
 }
-.card-prod{transform:perspective(1000px) translateY(var(--ty,0)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card-prod{transform:perspective(1000px) translateY(var(--ty,0)) rotate(var(--rot,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 @media (hover:hover) and (pointer:fine){ .card-prod:hover{--ty:-5px} }
 .card-prod .logo-prod img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .card-prod:hover .logo-prod img{transform:scale(1.05)}
@@ -217,3 +217,26 @@ html.js .reveal.visto{transform:none}
   .eco-movil{display:block}
 }
 @media (prefers-reduced-motion:reduce){.eco-pila img,.eco-lista li{transition:none}}
+
+/* ====================== BARAJA DE PRODUCTOS: tarjetas como naipes que se apilan ====================== */
+.grid-prod.baraja{display:block;counter-reset:naipe;padding-bottom:12px}
+.baraja .card-prod{counter-increment:naipe;position:sticky;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"logo cat" "logo desc" "logo mas";
+  align-items:center;column-gap:clamp(24px,5vw,64px);text-align:left;min-height:230px;margin:0 0 30px;padding:clamp(26px,4vw,44px) clamp(24px,4vw,52px);border-radius:22px;
+  background:linear-gradient(135deg,var(--fondo) 0%,var(--fondo-2) 100%);
+  box-shadow:0 -14px 30px -22px rgba(7,26,74,.45),0 28px 60px -34px rgba(7,26,74,.6)}
+.baraja .card-prod{--rot:0deg}
+.baraja .card-prod:nth-child(1){top:88px}.baraja .card-prod:nth-child(2){top:106px}.baraja .card-prod:nth-child(3){top:124px}
+.baraja .card-prod:nth-child(4){top:142px}.baraja .card-prod:nth-child(5){top:160px}.baraja .card-prod:nth-child(6){top:178px;margin-bottom:0}
+.baraja .card-prod .logo-prod{grid-area:logo;justify-content:center;margin:0}
+.baraja .card-prod .cat{grid-area:cat;align-self:end;font:600 .78rem/1.2 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--azul-texto);margin:0 0 10px}
+.baraja .card-prod .desc{grid-area:desc;flex:none;font-size:clamp(1rem,1.5vw,1.2rem);margin:0 0 16px;color:var(--texto)}
+.baraja .card-prod .mas{grid-area:mas;align-self:start;justify-self:start}
+.baraja .card-prod::after{content:counter(naipe,decimal-leading-zero);position:absolute;top:16px;right:22px;font:700 .8rem/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--suave);opacity:.7}
+@media (max-width:760px){
+  .baraja .card-prod{grid-template-columns:1fr;grid-template-areas:"logo" "cat" "desc" "mas";text-align:center;justify-items:center;min-height:0;padding:30px 22px 26px}
+  .baraja .card-prod .mas{justify-self:center}
+  .baraja .card-prod:nth-child(1){top:74px}.baraja .card-prod:nth-child(2){top:86px}.baraja .card-prod:nth-child(3){top:98px}
+  .baraja .card-prod:nth-child(4){top:110px}.baraja .card-prod:nth-child(5){top:122px}.baraja .card-prod:nth-child(6){top:134px}
+  .baraja .card-prod .cat{align-self:auto;margin-top:14px}
+}
+@media print{.baraja .card-prod{position:static}}
