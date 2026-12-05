@@ -156,4 +156,19 @@
     var cuandoLibre = function () { if (window.requestIdleCallback) window.requestIdleCallback(iniciar, { timeout: 1200 }); else window.setTimeout(iniciar, 300); };
     if (d.readyState === 'complete') cuandoLibre(); else window.addEventListener('load', cuandoLibre);
   }
+
+  /* ---------- 6. escenario de productos: la pantalla cambia al recorrer la lista ---------- */
+  (function () {
+    var items = $$('.eco-lista li'), imgs = $$('.eco-pila img'), rot = d.querySelector('.eco-visor .barra span');
+    if (!items.length || !hayIO || !imgs.length) return;
+    var poner = function (i) {
+      items.forEach(function (li, k) { li.classList.toggle('activo', k === i); });
+      imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+      if (rot) rot.textContent = items[i].querySelector('h3').textContent;
+    };
+    var o = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) poner(items.indexOf(e.target)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach(function (li) { o.observe(li); });
+  })();
 })();

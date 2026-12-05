@@ -194,3 +194,26 @@ html.js .reveal.visto{transform:none}
 .sec-head .mono::before{content:"";width:34px;height:2px;border-radius:2px;background:var(--grad)}
 .card-prod{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -30px rgba(7,26,74,.5);transition:box-shadow .3s,border-color .3s}
 @media (hover:hover) and (pointer:fine){.card-prod:hover{border-color:var(--electrico);box-shadow:0 30px 60px -28px rgba(10,124,251,.55)}}
+
+/* ====================== ESCENARIO DE PRODUCTOS (se mueve con el scroll) ====================== */
+.eco-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.eco-lista{list-style:none;margin:0;padding:0}
+.eco-lista li{min-height:58vh;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 0 24px 26px;border-left:2px solid var(--borde);opacity:.45;transition:opacity .4s,border-color .4s}
+.eco-lista li.activo{opacity:1;border-left-color:var(--electrico)}
+.eco-lista h3{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.02em;margin:0}
+.eco-lista p{margin:0;color:var(--suave)}
+.eco-lista .mono{color:var(--azul-texto)}
+.eco-lista .mas{margin-top:6px}
+.eco-movil{display:none;width:100%;height:auto;border-radius:12px;border:1px solid var(--borde);margin-bottom:6px}
+.eco-visor{position:sticky;top:96px}
+.eco-pila{position:relative;aspect-ratio:1300/860;background:#0a1736}
+.eco-pila img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transform:scale(1.03);transition:opacity .55s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.eco-pila img.on{opacity:1;transform:none}
+.eco .ventana{box-shadow:0 40px 80px -36px rgba(7,26,74,.75),0 0 80px -30px rgba(10,124,251,.6)}
+@media (max-width:960px){
+  .eco-grid{grid-template-columns:1fr}
+  .eco-visor{display:none}
+  .eco-lista li{min-height:0;opacity:1;border-left:0;padding:0 0 34px}
+  .eco-movil{display:block}
+}
+@media (prefers-reduced-motion:reduce){.eco-pila img,.eco-lista li{transition:none}}

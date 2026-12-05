@@ -192,6 +192,16 @@ const gridProductos = (nivel = 3) => `<div class="grid-prod">${PRODUCTOS.map((p)
 /* ==================== PÁGINAS ==================== */
 const paginas = [];
 
+/* pantalla real que representa a cada producto en la portada */
+const PANTALLA = {
+  vertice: ['vertice-reportes', 'Reportes de ventas de Vértice', 1280, 800],
+  hotelex: ['booking-panel', 'Panel de Hotelex', 1300, 860],
+  teclex: ['teclex-cursos', 'Cursos de Teclex', 1280, 800],
+  codekid: ['codekid-mapa', 'Mapa de mundos de CodeKid', 1300, 820],
+  projex: ['scrum-tablero', 'Tablero de Projex', 1300, 860],
+  rednexo: ['rednexo-matriz', 'Matriz sociométrica de RedNexo', 1300, 817],
+};
+
 /* ---------- inicio ---------- */
 paginas.push(pagina({
   ruta: '/', activo: 'inicio',
@@ -223,6 +233,20 @@ paginas.push(pagina({
   <div class="wrap">
     ${cabSeccion('Nuestros productos', 'Seis productos, seis identidades', 'Cada producto funciona por sí solo y tiene su propio público. Todos comparten la misma forma de entrar, la misma seguridad y la misma visión.', 't-prod')}
     ${gridProductos()}
+  </div>
+</section>
+
+<section class="sec eco" id="ecosistema" aria-labelledby="t-eco">
+  <div class="wrap">
+    ${cabSeccion('Un vistazo real', 'Así se ve cada producto', 'Pantallas reales de las aplicaciones. Recorre la lista y mira cómo trabaja cada una.', 't-eco')}
+    <div class="eco-grid">
+      <ol class="eco-lista">${PRODUCTOS.map((p, i) => `<li data-i="${i}"${i === 0 ? ' class="activo"' : ''}>
+        <img class="eco-movil" src="/assets/shots/${PANTALLA[p.slug][0]}.webp" alt="${esc(PANTALLA[p.slug][1])}" width="${PANTALLA[p.slug][2]}" height="${PANTALLA[p.slug][3]}" loading="lazy" decoding="async">
+        <p class="mono">${esc(p.categoria)}</p><h3>${esc(p.nombre)}</h3><p>${esc(p.breve)}</p>
+        <a class="mas" href="/productos/${p.slug}/">Conocer ${esc(p.nombre)} <span aria-hidden="true">&rarr;</span></a></li>`).join('')}</ol>
+      <div class="eco-visor" aria-hidden="true"><div class="ventana"><div class="barra"><i></i><i></i><i></i><span>${esc(PRODUCTOS[0].nombre)}</span></div>
+        <div class="eco-pila">${PRODUCTOS.map((p, i) => `<img src="/assets/shots/${PANTALLA[p.slug][0]}.webp" alt="" width="${PANTALLA[p.slug][2]}" height="${PANTALLA[p.slug][3]}"${i === 0 ? ' class="on"' : ' loading="lazy"'} decoding="async">`).join('')}</div></div></div>
+    </div>
   </div>
 </section>
 
