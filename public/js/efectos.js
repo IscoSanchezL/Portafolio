@@ -36,7 +36,7 @@
     var sueltos = ['.sec-head', '.visor', '.frame', '.caja-form', '.faq', '.bloque-info', '.pipeline', '.modelo', '.estrecho > p'];
     var objetivos = [];
     var fuera = function (el) { return el.closest('.hero, .p-hero, .sec.primera, header, footer, .mini'); };
-    grupos.forEach(function (g) { $$(g).forEach(function (grp) { if (fuera(grp)) return; Array.prototype.forEach.call(grp.children, function (h, i) { h.style.setProperty('--d', Math.min(i, 5) * 80 + 'ms'); objetivos.push(h); }); }); });
+    grupos.forEach(function (g) { $$(g).forEach(function (grp) { if (fuera(grp) || grp.classList.contains('baraja')) return; Array.prototype.forEach.call(grp.children, function (h, i) { h.style.setProperty('--d', Math.min(i, 5) * 80 + 'ms'); objetivos.push(h); }); }); });
     sueltos.forEach(function (s) { $$(s).forEach(function (el) { if (!fuera(el) && objetivos.indexOf(el) < 0 && !objetivos.some(function (o) { return o.contains(el); })) objetivos.push(el); }); });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {

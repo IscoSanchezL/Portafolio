@@ -187,7 +187,7 @@ function tarjeta(p, nivel = 3) {
   <a class="mas" href="/productos/${p.slug}/">Conocer más <span aria-hidden="true">&rarr;</span></a>
 </article>`;
 }
-const gridProductos = (nivel = 3) => `<div class="grid-prod">${PRODUCTOS.map((p) => tarjeta(p, nivel)).join('')}</div>`;
+const gridProductos = (nivel = 3, clase = '') => `<div class="grid-prod${clase}">${PRODUCTOS.map((p) => tarjeta(p, nivel)).join('')}</div>`;
 
 /* ==================== PÁGINAS ==================== */
 const paginas = [];
@@ -232,7 +232,7 @@ paginas.push(pagina({
 <section class="sec" id="productos" aria-labelledby="t-prod">
   <div class="wrap">
     ${cabSeccion('Nuestros productos', 'Seis productos, seis identidades', 'Cada producto funciona por sí solo y tiene su propio público. Todos comparten la misma forma de entrar, la misma seguridad y la misma visión.', 't-prod')}
-    ${gridProductos()}
+    ${gridProductos(3, ' baraja')}
   </div>
 </section>
 
