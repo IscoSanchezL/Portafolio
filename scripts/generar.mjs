@@ -61,7 +61,7 @@ function cabecera(activo) {
   const enlaces = MENU.map((m) => `<a href="${m.url}"${m.id === activo ? ' aria-current="page"' : ''}>${esc(m.texto)}</a>`).join('');
   return `<header class="top">
   <div class="wrap">
-    <a class="marca" href="/" aria-label="ISKONEX, inicio">${logoMarca(64)}<span class="eslogan mono">${esc(SITIO.eslogan)}</span></a>
+    <a class="marca" href="/" aria-label="ISKONEX ${esc(SITIO.eslogan)}, inicio">${logoMarca(64)}<span class="eslogan mono">${esc(SITIO.eslogan)}</span></a>
     <div class="barra">
       <nav class="menu" id="menu" aria-label="Principal">${enlaces}<a class="btn primary sm solo-movil" href="/demostracion/">Solicitar demo</a></nav>
       <div class="acciones-top">
@@ -119,10 +119,10 @@ function pagina({ ruta, titulo, descripcion, activo, cuerpo, og = '/brand/og-isk
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITIO.url}${og}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/portal.css">${extraHead}
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/portal.css">
+<link rel="stylesheet" href="/css/efectos.css">${extraHead}
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -132,6 +132,7 @@ ${cuerpo}
 </main>
 ${pie()}
 <script src="/js/site.js"></script>
+<script src="/js/efectos.js" defer></script>
 </body>
 </html>
 `;
@@ -178,15 +179,15 @@ function formulario({ tipo = 'rapido' } = {}) {
 }
 
 /* ---------- tarjeta de producto ---------- */
-function tarjeta(p) {
+function tarjeta(p, nivel = 3) {
   return `<article class="card-prod">
   <a class="logo-prod" href="/productos/${p.slug}/" aria-label="${esc(p.nombre)} by ISKONEX: conocer más">${logoProducto(p, altoTarjeta(p))}</a>
-  <h3 class="cat">${esc(p.categoria)}</h3>
+  <h${nivel} class="cat">${esc(p.categoria)}</h${nivel}>
   <p class="desc">${esc(p.breve)}</p>
   <a class="mas" href="/productos/${p.slug}/">Conocer más <span aria-hidden="true">&rarr;</span></a>
 </article>`;
 }
-const gridProductos = () => `<div class="grid-prod">${PRODUCTOS.map(tarjeta).join('')}</div>`;
+const gridProductos = (nivel = 3) => `<div class="grid-prod">${PRODUCTOS.map((p) => tarjeta(p, nivel)).join('')}</div>`;
 
 /* ==================== PÁGINAS ==================== */
 const paginas = [];
@@ -198,9 +199,10 @@ paginas.push(pagina({
   descripcion: 'ISKONEX desarrolla y comercializa un ecosistema de software propio: Vértice, Hotelex, Teclex, CodeKid, Projex y RedNexo.',
   extraHead: `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'ISKONEX', url: SITIO.url, logo: SITIO.url + '/brand/iskonex-horizontal-color.png', slogan: SITIO.lema, email: SITIO.correo })}</script>`,
   cuerpo: `<section class="hero" id="inicio" aria-labelledby="t-hero">
+  <canvas class="red-hero" aria-hidden="true"></canvas>
   <div class="wrap centro">
     <p class="mono">Empresa de software · Productos propios</p>
-    <h1 id="t-hero">Un ecosistema de software para cada necesidad de tu organización.</h1>
+    <h1 id="t-hero">Un <span class="acento">ecosistema de software</span> para cada necesidad de tu organización.</h1>
     <p class="lead">ISKONEX desarrolla, comercializa y evoluciona soluciones de software especializadas para empresas, organizaciones y procesos educativos.</p>
   </div>
 </section>
@@ -264,7 +266,7 @@ paginas.push(pagina({
   <div class="wrap">
     ${migas([['Inicio', '/'], ['Nuestros productos']])}
     ${cabSeccion('Nuestros productos', 'El ecosistema ISKONEX', 'Cada producto tiene su propia identidad, su propio público y su propia propuesta de valor. Elige el que responde a tu necesidad.', 't-pr', 1)}
-    ${gridProductos()}
+    ${gridProductos(2)}
   </div>
 </section>`,
 }));

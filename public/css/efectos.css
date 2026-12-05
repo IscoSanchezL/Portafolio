@@ -1,0 +1,124 @@
+/* Efectos visuales ISKONEX.
+   Mejora progresiva: sin este archivo, o con «reducir movimiento» activado, el sitio es el mismo pero sin animaciones.
+   Para quitar todos los efectos: borrar este archivo y public/js/efectos.js y sus dos líneas en scripts/generar.mjs. */
+
+/* ---------- transición suave entre páginas (navegadores que la soportan) ---------- */
+@view-transition{navigation:auto}
+header.top{view-transition-name:cabecera}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+/* cambio de tema: círculo que se expande desde el botón (lo dirige tema.js) */
+html.tema-vt::view-transition-old(root),html.tema-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.tema-vt::view-transition-old(root){z-index:1}
+html.tema-vt::view-transition-new(root){z-index:2}
+html.tema-vt header.top{view-transition-name:none}
+
+/* ---------- aparición al hacer scroll ---------- */
+@media (prefers-reduced-motion:no-preference){
+  html.js .reveal{opacity:0;transform:translateY(22px)}
+  /* la transición solo existe al aparecer: así el ocultado inicial es instantáneo y no hay parpadeo */
+  html.js .reveal.visto{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+}
+
+/* ---------- portada: aurora, red de conexiones y frase destacada ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-bottom:clamp(28px,4vw,56px)}
+.hero>.wrap{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;inset:-25% -10% -10% -10%;z-index:-1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 52%,transparent 97%);mask-image:linear-gradient(to bottom,#000 0,#000 52%,transparent 97%);
+  background:radial-gradient(38% 46% at 18% 30%,rgba(10,124,251,.13),transparent 70%),
+             radial-gradient(34% 44% at 82% 22%,rgba(8,189,255,.15),transparent 70%),
+             radial-gradient(40% 50% at 56% 92%,rgba(11,63,208,.09),transparent 70%)}
+:root[data-theme="dark"] .hero::before{background:radial-gradient(38% 46% at 18% 30%,rgba(10,124,251,.28),transparent 70%),
+             radial-gradient(34% 44% at 82% 22%,rgba(8,189,255,.20),transparent 70%),
+             radial-gradient(40% 50% at 56% 92%,rgba(11,63,208,.30),transparent 70%)}
+@media (prefers-reduced-motion:no-preference){
+  .hero::before{animation:aurora 22s ease-in-out infinite alternate;will-change:transform}
+}
+@keyframes aurora{to{transform:translate3d(3%,4%,0) scale(1.07)}}
+
+.red-hero{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;color:var(--electrico);opacity:0;transition:opacity 1.4s ease;
+  -webkit-mask-image:radial-gradient(ellipse 58% 78% at 50% 50%,transparent 0,transparent 38%,#000 88%);mask-image:radial-gradient(ellipse 58% 78% at 50% 50%,transparent 0,transparent 38%,#000 88%)}
+:root[data-theme="dark"] .red-hero{color:var(--cielo)}
+.red-hero.lista{opacity:1}
+
+.acento{color:var(--azul-texto);background-image:linear-gradient(100deg,#0A6AEA 0%,#1583FF 30%,#0B3FD0 62%,#0A6AEA 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+:root[data-theme="dark"] .acento{background-image:linear-gradient(100deg,#08BDFF 0%,#8fdcff 30%,#3d8fff 62%,#08BDFF 100%)}
+@media (prefers-reduced-motion:no-preference){
+  .acento{animation:fluir 10s linear infinite}
+}
+@keyframes fluir{to{background-position:-260% 0}}
+
+/* ---------- tarjetas: foco de luz que sigue al puntero e inclinación suave ---------- */
+.card-prod,.pilar,.beneficio,.tarj,.compromisos li,.datos li{position:relative;isolation:isolate}
+.card-prod::before,.pilar::before,.beneficio::before,.tarj::before,.compromisos li::before,.datos li::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(10,124,251,.13),transparent 62%)}
+:root[data-theme="dark"] .card-prod::before,:root[data-theme="dark"] .pilar::before,:root[data-theme="dark"] .beneficio::before,:root[data-theme="dark"] .tarj::before,
+:root[data-theme="dark"] .compromisos li::before,:root[data-theme="dark"] .datos li::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(8,189,255,.16),transparent 62%)}
+@media (hover:hover) and (pointer:fine){
+  .card-prod:hover::before,.pilar:hover::before,.beneficio:hover::before,.tarj:hover::before,.compromisos li:hover::before,.datos li:hover::before{opacity:1}
+}
+.card-prod{transform:perspective(1000px) translateY(var(--ty,0)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+@media (hover:hover) and (pointer:fine){ .card-prod:hover{--ty:-5px} }
+.card-prod .logo-prod img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.card-prod:hover .logo-prod img{transform:scale(1.05)}
+.mas svg,.mas span{transition:transform .25s}
+.card-prod:hover .mas svg,.card-prod:hover .mas span{transform:translateX(4px)}
+.thumbs button{transition:transform .2s,border-color .2s}
+.thumbs button:hover{transform:translateY(-3px)}
+
+/* ---------- botones: destello al pasar el puntero ---------- */
+.btn.primary{position:relative;overflow:hidden;isolation:isolate}
+.btn.primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-160%) skewX(-20deg);transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover) and (pointer:fine){ .btn.primary:hover::after{transform:translateX(420%) skewX(-20deg)} }
+.btn:active{transform:scale(.98)}
+
+/* ---------- barra de progreso y barra compacta (las crea efectos.js) ---------- */
+.progreso{position:fixed;top:0;left:0;right:0;height:3px;z-index:130;pointer-events:none;background:var(--grad);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.mini{position:fixed;top:0;left:0;right:0;z-index:120;background:var(--hdr);border-bottom:1px solid var(--borde);box-shadow:none;
+  transform:translateY(-104%);transition:transform .38s cubic-bezier(.2,.7,.2,1)}
+@supports (backdrop-filter:blur(1px)) and (background:color-mix(in srgb,red,blue)){
+  .mini{background:color-mix(in srgb,var(--hdr) 86%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px)}
+}
+.mini.visible{transform:none;box-shadow:0 12px 30px -22px rgba(7,26,74,.55)}
+.mini-in{display:flex;align-items:center;gap:14px;width:min(var(--ancho),100% - 40px);margin-inline:auto;height:58px}
+.mini-in>a:first-child{display:flex;align-items:center}
+.mini-in img{height:26px;width:auto}
+.mini-nav{display:flex;gap:4px;margin-left:auto}
+.mini-nav a{text-decoration:none;font-size:.88rem;font-weight:600;color:var(--texto);padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
+.mini-nav a:hover,.mini-nav a[aria-current="page"]{background:var(--fondo-2);color:var(--azul-texto)}
+.mini-in .btn{width:auto;flex:none}
+@media (max-width:900px){.mini-nav{display:none}.mini-in .btn{margin-left:auto}}
+
+/* ---------- banda oscura de contacto: luces que flotan ---------- */
+.banda{position:relative;isolation:isolate;overflow:hidden}
+.banda::before,.banda::after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%}
+.banda::before{width:520px;height:520px;left:-160px;top:-200px;background:radial-gradient(circle,rgba(10,124,251,.55),transparent 66%)}
+.banda::after{width:460px;height:460px;right:-140px;bottom:-220px;background:radial-gradient(circle,rgba(8,189,255,.38),transparent 66%)}
+@media (prefers-reduced-motion:no-preference){
+  .banda::before{animation:flota 17s ease-in-out infinite alternate;will-change:transform}
+  .banda::after{animation:flota 21s ease-in-out infinite alternate-reverse;will-change:transform}
+}
+@keyframes flota{to{transform:translate3d(70px,46px,0) scale(1.16)}}
+
+/* ---------- páginas de producto ---------- */
+.p-hero-grid .frame{box-shadow:0 34px 60px -38px rgba(10,124,251,.5)}
+@media (prefers-reduced-motion:no-preference){
+  /* solo movimiento, sin opacidad: no retrasa la carga visible de la captura */
+  .p-hero-grid .frame{animation:entra-frame .95s cubic-bezier(.2,.7,.2,1) both}
+  .elige a[aria-current="true"]{animation:elegido .38s cubic-bezier(.2,.7,.2,1)}
+}
+@keyframes entra-frame{from{transform:translateY(28px) scale(.975)}}
+@keyframes elegido{0%{transform:scale(.95)}60%{transform:scale(1.035)}100%{transform:scale(1)}}
+
+/* ---------- accesibilidad ---------- */
+@media (prefers-reduced-motion:reduce){
+  .mini{transition:none}
+  .card-prod{transform:none}
+  .btn.primary::after{display:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+@media print{
+  .reveal{opacity:1!important;transform:none!important}
+  .mini,.progreso,.red-hero{display:none!important}
+}
