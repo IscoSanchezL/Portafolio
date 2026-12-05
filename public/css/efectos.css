@@ -334,3 +334,9 @@ html.js .reveal.visto{transform:none}
   .cab-pag + .sec .dos.tope{align-items:start}
   .cab-pag + .sec #formulario.caja-form{margin-top:clamp(-170px,-12vw,-110px);z-index:2;padding:34px}
 }
+
+/* ====================== Vértice por tipo de negocio ====================== */
+.otros-tipos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.otros-tipos a{display:inline-block;padding:12px 20px;border-radius:999px;border:1px solid var(--borde);background:var(--fondo-2);text-decoration:none;font-weight:600;color:var(--texto);transition:border-color .2s,color .2s,transform .2s}
+.otros-tipos a:hover{border-color:var(--electrico);color:var(--azul-texto);transform:translateY(-2px)}
+.tarj .mas{display:inline-flex;margin-top:12px}
