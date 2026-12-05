@@ -310,3 +310,27 @@ html.js .reveal.visto{transform:none}
 .cab-pag .acciones{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
 .etiqueta-prod{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--azul-texto);margin:0 0 6px}
 .grid-prod.uno{grid-template-columns:minmax(0,420px);justify-content:center}
+
+/* ====================== BOTÓN FLOTANTE DE WHATSAPP ====================== */
+.wa-flota{position:fixed;right:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,26px);z-index:110;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;
+  background:#0b7a4b;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;box-shadow:0 14px 34px -12px rgba(11,122,75,.7),0 0 0 1px rgba(255,255,255,.12) inset;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .25s}
+.wa-flota .ic{display:grid;place-items:center;width:auto;height:auto;min-width:0;border:0;border-radius:0;background:none;box-shadow:none;color:#fff;padding:0;margin:0}
+.wa-flota svg{width:26px;height:26px}
+.wa-flota:hover{background:#09683f;transform:translateY(-3px);box-shadow:0 20px 40px -14px rgba(11,122,75,.8)}
+.wa-flota:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #0b7a4b}
+@media (prefers-reduced-motion:no-preference){.wa-flota{animation:wa-entra .6s 1.2s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes wa-entra{from{transform:translateY(24px) scale(.9);opacity:0}}
+@media (max-width:640px){.wa-flota{padding:14px}.wa-flota span:not(.ic){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.pie{padding-bottom:96px}}
+@media print{.wa-flota{display:none!important}}
+
+/* ====================== FORMULARIOS: elevados y con sombra ====================== */
+.caja-form{position:relative;border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 70px -34px rgba(7,26,74,.55),0 12px 24px -18px rgba(10,124,251,.35);transition:box-shadow .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
+:root[data-theme="dark"] .caja-form{box-shadow:0 30px 70px -30px rgba(0,0,0,.85),0 0 0 1px rgba(140,180,255,.14),0 0 60px -24px rgba(8,189,255,.35)}
+.caja-form::before{content:"";position:absolute;left:24px;right:24px;top:-1px;height:3px;border-radius:0 0 3px 3px;background:var(--grad)}
+.caja-form:focus-within{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 36px 80px -32px rgba(7,26,74,.6),0 0 0 4px rgba(10,124,251,.14)}
+/* contacto y demostración: el formulario sube sobre la cabecera oscura */
+@media (min-width:901px){
+  .cab-pag:has(+ .sec #formulario){padding-bottom:clamp(96px,10vw,150px)}
+  .cab-pag + .sec .dos.tope{align-items:start}
+  .cab-pag + .sec #formulario.caja-form{margin-top:clamp(-170px,-12vw,-110px);z-index:2;padding:34px}
+}

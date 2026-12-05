@@ -4,6 +4,9 @@
 export const SITIO = {
   url: 'https://iskonex.com',
   correo: 'admin@iskonex.com',
+  // WhatsApp: se muestra solo el usuario. «enlace» queda vacío hasta tener un enlace corto de WhatsApp Business (wa.me/message/...)
+  // que no exponga el número; cuando exista, se activan el enlace y el botón flotante.
+  whatsapp: { usuario: '@iskonex', enlace: 'https://wa.me/message/G2TOZHCZ5F3PM1' },
   eslogan: 'AGILE WORK PLATFORM',
   lema: 'Conecta equipos. Impulsa resultados.',
 };

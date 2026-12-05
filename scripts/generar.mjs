@@ -52,6 +52,7 @@ const ICONOS = {
   balanza: '<path d="M12 4v16M6 20h12M5 7h14"/><path d="M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>',
   manos: '<path d="M7 11V8a2 2 0 014 0v3M11 11V6a2 2 0 014 0v5M15 11V8a2 2 0 014 0v6a7 7 0 01-7 7h-1a6 6 0 01-5-3l-3-5a2 2 0 013-2l2 2z"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  whatsapp: '<path d="M4 20l1.3-4.2A8 8 0 1112 20a8 8 0 01-3.9-1z"/><path d="M9 8.5c0 3 2.5 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-2-1.4-2.4-2.4l.9-1-1-2z"/>',
   flecha: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   candado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
   tienda: '<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0M10 20v-5h4v5"/>',
@@ -93,9 +94,10 @@ function pie() {
   <div class="wrap">
     <div class="pie-marca">${logoMarca(30)}<p>${esc(SITIO.lema)}</p></div>
     <nav class="mapa" aria-label="Mapa del sitio">${cols}</nav>
-    <div class="legal"><span>© ${new Date().getFullYear()} ISKONEX. Todos los derechos reservados.</span><a href="/privacidad.html">Política de privacidad</a><a href="mailto:${SITIO.correo}">${SITIO.correo}</a></div>
+    <div class="legal"><span>© ${new Date().getFullYear()} ISKONEX. Todos los derechos reservados.</span><a href="/privacidad.html">Política de privacidad</a><a href="mailto:${SITIO.correo}">${SITIO.correo}</a>${waTexto(`WhatsApp ${esc(WA.usuario)}`)}</div>
   </div>
-</footer>`;
+</footer>
+${botonWhatsApp()}`;
 }
 
 function pagina({ ruta, titulo, descripcion, activo, cuerpo, og = '/brand/og-iskonex.jpg', extraHead = '', robots = 'index,follow' }) {
@@ -202,6 +204,10 @@ const franjaConfianza = () => `<section class="confianza" aria-labelledby="t-con
   </div>
 </section>`;
 const porSlug = (s) => PRODUCTOS.find((p) => p.slug === s);
+
+const WA = SITIO.whatsapp;
+const waTexto = (t) => (WA.enlace ? `<a href="${esc(WA.enlace)}" target="_blank" rel="noopener">${t}</a>` : `<span>${t}</span>`);
+const botonWhatsApp = () => (WA.enlace ? `<a class="wa-flota" href="${esc(WA.enlace)}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp (se abre en una pestaña nueva)">${icono('whatsapp')}<span>WhatsApp</span></a>` : '');
 
 /* ==================== PÁGINAS ==================== */
 const paginas = [];
@@ -603,6 +609,11 @@ paginas.push(pagina({
           <h2>Por correo</h2>
           <p class="correo-linea">${icono('mail')}<a href="mailto:${SITIO.correo}">${SITIO.correo}</a></p>
           <p>También puedes usar el formulario: te respondemos por correo.</p>
+        </div>
+        <div class="bloque-info" id="por-whatsapp">
+          <h2>Por WhatsApp</h2>
+          <p class="correo-linea">${icono('whatsapp')}${waTexto(`<b>${esc(WA.usuario)}</b>`)}</p>
+          <p>Búscanos en WhatsApp como <b>${esc(WA.usuario)}</b> para preguntas rápidas sobre los productos.</p>
         </div>
         <div class="bloque-info" id="ayuda-producto">
           <h2>¿Ya usas un producto y necesitas ayuda?</h2>
