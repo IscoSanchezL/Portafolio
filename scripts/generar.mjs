@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITIO, PRODUCTOS, MENU, PILARES, BENEFICIOS, COMPROMISOS, EMPRESA, FAQ_GENERAL, PENDIENTES, SECTORES, CONFIANZA } from '../data/site.mjs';
+import { SITIO, PRODUCTOS, MENU, PILARES, BENEFICIOS, COMPROMISOS, EMPRESA, FAQ_GENERAL, PENDIENTES, SECTORES, CONFIANZA, SEO_PRODUCTO, VERTICE_TIPOS } from '../data/site.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(RAIZ, 'public');
@@ -146,7 +146,14 @@ ${pie()}
 `;
 }
 
-const migas = (items) => `<nav class="migas" aria-label="Ruta de navegación"><ol>${items.map(([t, u], i) => `<li>${u ? `<a href="${u}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>`;
+/* Datos estructurados para Google (JSON-LD). Se escapa «<» para que nunca pueda cerrar la etiqueta. */
+const ldjson = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+const migas = (items) => `<nav class="migas" aria-label="Ruta de navegación"><ol>${items.map(([t, u], i) => `<li>${u ? `<a href="${u}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`}</li>`).join('')}</ol></nav>
+${ldjson({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([t, u], i) => ({ '@type': 'ListItem', position: i + 1, name: t, ...(u ? { item: SITIO.url + u } : {}) })) })}`;
+const ORG = { '@type': 'Organization', name: 'ISKONEX', url: SITIO.url, logo: SITIO.url + '/brand/iskonex-horizontal-color.png', email: SITIO.correo };
+const CATEGORIA_APP = { vertice: 'BusinessApplication', hotelex: 'BusinessApplication', projex: 'BusinessApplication', teclex: 'EducationalApplication', codekid: 'EducationalApplication', rednexo: 'EducationalApplication' };
+const ldProducto = (p, url) => ldjson({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: `${p.nombre} by ISKONEX`, applicationCategory: CATEGORIA_APP[p.slug] || 'BusinessApplication', operatingSystem: 'Web', description: p.breve, url, image: SITIO.url + `/assets/shots/${p.capturas[0][0]}.webp`, publisher: ORG, inLanguage: 'es' });
+const ldFaq = (faq) => ldjson({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const cabSeccion = (kicker, titulo, texto = '', id = '', nivel = 2) => `<div class="sec-head"><p class="mono">${esc(kicker)}</p><h${nivel}${id ? ` id="${id}"` : ''}>${esc(titulo)}</h${nivel}>${texto ? `<p>${esc(texto)}</p>` : ''}</div>`;
 
 /* ---------- formularios (FormSubmit → admin@iskonex.com). Tres variantes: rápido (portada), contacto y demostración ---------- */
@@ -158,20 +165,20 @@ function formulario({ tipo = 'rapido' } = {}) {
     demo: { asunto: 'Solicitud de demostración · ISKONEX', tipo: 'demostracion', boton: 'Solicitar demostración', datos: ' data-asunto="Solicitud de demostración" data-campo-asunto="interes" data-ok="Solicitud enviada. Te contactaremos para coordinar la demostración."' },
   }[tipo];
   const campos = {
-    rapido: `<div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
-  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
+    rapido: `<div class="fila"><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required maxlength="160" autocomplete="email"></label></div>
   <label>Me interesa<select name="interes" id="interes">${['Quiero conocer los productos', ...PRODUCTOS.map((p) => `Solicitar una demostración · ${p.nombre}`), 'Otra necesidad'].map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
-  <label>Mensaje<textarea name="mensaje" rows="4" required placeholder="Cuéntanos qué necesitas"></textarea></label>`,
-    contacto: `<div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
-  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
+  <label>Mensaje<textarea name="mensaje" rows="4" required maxlength="4000" placeholder="Cuéntanos qué necesitas"></textarea></label>`,
+    contacto: `<div class="fila"><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required maxlength="160" autocomplete="email"></label></div>
   <label>Tema<select name="tema" id="tema-consulta" required>${TEMAS_CONTACTO.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
-  <label>Mensaje<textarea name="mensaje" rows="5" required placeholder="Cuéntanos tu pregunta o inquietud"></textarea></label>`,
-    demo: `<div class="fila"><label>Nombre<input name="nombre" required autocomplete="name"></label>
-  <label>Correo<input type="email" name="email" required autocomplete="email"></label></div>
-  <div class="fila"><label>Empresa u organización<input name="empresa" autocomplete="organization"></label>
-  <label>Teléfono o WhatsApp (opcional)<input name="telefono" autocomplete="tel"></label></div>
+  <label>Mensaje<textarea name="mensaje" rows="5" required maxlength="4000" placeholder="Cuéntanos tu pregunta o inquietud"></textarea></label>`,
+    demo: `<div class="fila"><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required maxlength="160" autocomplete="email"></label></div>
+  <div class="fila"><label>Empresa u organización<input name="empresa" maxlength="160" autocomplete="organization"></label>
+  <label>Teléfono o WhatsApp (opcional)<input type="tel" name="telefono" maxlength="40" autocomplete="tel"></label></div>
   <label>Producto<select name="interes" id="interes" required><option value="" disabled selected>Elige un producto</option>${PRODUCTOS.map((p) => `<option data-slug="${p.slug}">${esc(p.nombre)}</option>`).join('')}</select></label>
-  <label>¿Qué quieres resolver?<textarea name="mensaje" rows="5" required placeholder="Cuéntanos tu caso y qué te gustaría ver en la demostración"></textarea></label>`,
+  <label>¿Qué quieres resolver?<textarea name="mensaje" rows="5" required maxlength="4000" placeholder="Cuéntanos tu caso y qué te gustaría ver en la demostración"></textarea></label>`,
   }[tipo];
   return `<form class="f" id="form" action="https://formsubmit.co/${SITIO.correo}" method="POST" novalidate${cfg.datos}>
   <input type="hidden" name="_subject" value="${esc(cfg.asunto)}">
@@ -227,7 +234,7 @@ paginas.push(pagina({
   ruta: '/', activo: 'inicio',
   titulo: 'ISKONEX · Software propio para empresas y educación',
   descripcion: 'ISKONEX desarrolla y comercializa un ecosistema de software propio: Vértice, Hotelex, Teclex, CodeKid, Projex y RedNexo.',
-  extraHead: `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'ISKONEX', url: SITIO.url, logo: SITIO.url + '/brand/iskonex-horizontal-color.png', slogan: SITIO.lema, email: SITIO.correo })}</script>`,
+  extraHead: `\n${ldjson({ '@context': 'https://schema.org', ...ORG, slogan: SITIO.lema, description: 'Empresa de software con productos propios para comercio, hotelería, educación y gestión de equipos.' })}\n${ldjson({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'ISKONEX', url: SITIO.url, inLanguage: 'es' })}`,
   cuerpo: `<section class="hero escena" id="inicio" aria-labelledby="t-hero">
   <canvas class="red-hero" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
@@ -348,7 +355,8 @@ function paginaProducto(p) {
   const secNegocios = p.negocios ? `<section class="sec" aria-labelledby="t-neg">
   <div class="wrap">
     ${cabSeccion('Tipos de negocio', `¿Para quién es ${p.nombre}?`, p.negocios.intro, 't-neg')}
-    <div class="tres">${p.negocios.items.map(([t, d]) => `<div class="tarj"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+    <div class="tres">${p.negocios.items.map(([t, d]) => { const vt = p.slug === 'vertice' && VERTICE_TIPOS.find((x) => x.tipo === t);
+      return `<div class="tarj"><h3>${esc(t)}</h3><p>${esc(d)}</p>${vt ? `<a class="mas" href="/productos/vertice/${vt.slug}/">Vértice para ${esc(vt.para)} <span aria-hidden="true">&rarr;</span></a>` : ''}</div>`; }).join('')}</div>
   </div>
 </section>
 
@@ -374,7 +382,8 @@ function paginaProducto(p) {
 ` : '';
   return pagina({
     ruta: `/productos/${p.slug}/`, activo: 'productos',
-    titulo: `${p.nombre} by ISKONEX · ${p.categoria}`, descripcion: `${p.nombre} by ISKONEX. ${p.breve}`,
+    titulo: SEO_PRODUCTO[p.slug] ? SEO_PRODUCTO[p.slug][0] : `${p.nombre} by ISKONEX · ${p.categoria}`, descripcion: SEO_PRODUCTO[p.slug] ? SEO_PRODUCTO[p.slug][1] : `${p.nombre} by ISKONEX. ${p.breve}`,
+    extraHead: `\n${ldProducto(p, `${SITIO.url}/productos/${p.slug}/`)}\n${ldFaq(p.faq)}`,
     cuerpo: `<section class="hero escena p-escena" aria-labelledby="t-p">
   <canvas class="red-hero" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -684,6 +693,59 @@ paginas.push(pagina({
   ruta: '/404.html', activo: '', robots: 'noindex', titulo: 'Página no encontrada · ISKONEX', descripcion: 'La página que buscas no existe o cambió de dirección.',
   cuerpo: `<section class="sec primera"><div class="wrap estrecho centro"><p class="mono">Error 404</p><h1>No encontramos esa página</h1><p class="lead">Puede que haya cambiado de dirección. Vuelve al inicio o revisa nuestros productos.</p><p class="acciones"><a class="btn primary" href="/">Ir al inicio</a><a class="btn ghost" href="/productos/">Ver productos</a></p></div></section>`,
 }));
+
+/* ---------- Vértice por tipo de negocio (páginas para búsquedas específicas en Google) ---------- */
+{
+  const v = PRODUCTOS.find((p) => p.slug === 'vertice');
+  for (const t of VERTICE_TIPOS) {
+    const item = v.negocios.items.find(([n]) => n === t.tipo);
+    if (!item) throw new Error(`Tipo de negocio sin datos en Vértice: ${t.tipo}`);
+    const ruta = `/productos/vertice/${t.slug}/`, demo = '/demostracion/?producto=vertice';
+    const otros = VERTICE_TIPOS.filter((x) => x !== t);
+    paginas.push(pagina({
+      ruta, activo: 'productos', titulo: t.titulo,
+      descripcion: `Vértice, software para ${t.para}: inventario por sucursal, ventas en caja y cuadre de caja, con los campos que tu negocio necesita.`,
+      extraHead: `\n${ldProducto(v, SITIO.url + ruta)}`,
+      cuerpo: `<section class="hero escena cab-pag" aria-labelledby="t-vt">
+  <canvas class="red-hero" aria-hidden="true"></canvas>
+  <div class="wrap">
+    ${migas([['Inicio', '/'], ['Nuestros productos', '/productos/'], ['Vértice', '/productos/vertice/'], [t.tipo]])}
+    ${cabSeccion(`Vértice para ${t.tipo.toLowerCase()}`, `Software para ${t.para}: inventario, ventas y caja en un solo sistema.`, `Al crear el negocio eliges «${t.tipo}» y Vértice ajusta los campos del producto: ${item[1].charAt(0).toLowerCase() + item[1].slice(1)}`, 't-vt', 1)}
+    <p class="acciones"><a class="btn primary lg" href="${demo}">Solicitar demostración</a><a class="btn ghost claro lg" href="/productos/vertice/">Conocer Vértice completo</a></p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-vp">
+  <div class="wrap">
+    ${cabSeccion('Lo que resuelve', `Para qué sirve Vértice en ${t.para}`, '', 't-vp')}
+    <div class="tres">${v.problemas.map(([a, b]) => `<div class="tarj"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="t-vm">
+  <div class="wrap">
+    ${cabSeccion('Funciones', 'Todo lo que incluye', 'Las mismas funciones para cualquier tipo de negocio; los campos del producto se adaptan al tuyo.', 't-vm')}
+    <div class="tres modulos">${v.modulos.map(([m, fs]) => `<div class="tarj"><h3>${esc(m)}</h3><ul class="lista-mod">${fs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-vo">
+  <div class="wrap">
+    ${cabSeccion('Otros negocios', 'Vértice también se adapta a', '', 't-vo')}
+    <ul class="otros-tipos">${otros.map((x) => `<li><a href="/productos/vertice/${x.slug}/">${esc(x.tipo)}</a></li>`).join('')}</ul>
+  </div>
+</section>
+
+<section class="sec banda" aria-labelledby="t-cta">
+  <div class="wrap centro">
+    <h2 id="t-cta">Míralo funcionando en ${esc(t.para)}.</h2>
+    <p class="lead">Cuéntanos cómo es tu negocio y te mostramos Vértice con tus productos.</p>
+    <div class="acciones"><a class="btn primary" href="${demo}">Solicitar demostración</a><a class="btn ghost claro" href="/contacto/">Hablar con nosotros</a></div>
+  </div>
+</section>`,
+    }));
+  }
+}
 
 /* ---------- escribir todo ---------- */
 const salidas = new Map();

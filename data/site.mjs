@@ -416,3 +416,22 @@ export const CONFIANZA = [
   ['Conexión cifrada', 'Todo viaja por HTTPS entre tu navegador y el servicio.', 'candado'],
   ['Actualizaciones incluidas', 'Nosotros mantenemos y mejoramos el servicio.', 'espiral'],
 ];
+
+/* SEO: título y descripción de cada página de producto, pensados para lo que la gente busca en Google. */
+export const SEO_PRODUCTO = {
+  vertice: ['Software de inventario y caja para tiendas | Vértice', 'Controla el inventario por sucursal, vende en caja y cuadra el efectivo al cierre. Software para tiendas, almacenes, ferreterías y droguerías.'],
+  hotelex: ['Software para hoteles con reservas directas | Hotelex', 'Web de reservas con disponibilidad en tiempo real y panel para recepción, limpieza, mantenimiento e inventario del hotel.'],
+  teclex: ['Mecanografía para niños en español | Teclex', 'Plataforma para aprender a teclear en primaria: lecciones por mundos, juegos, medallas y seguimiento para el docente.'],
+  codekid: ['Programación para niños de 7 a 16 años | CodeKid', 'Del bloque visual al código real en JavaScript y Python, con un mapa de aventura de 10 niveles y seguimiento para el docente.'],
+  projex: ['Software Scrum para gestionar proyectos | Projex', 'Backlog, sprints y progreso medible para equipos que gestionan proyectos con Scrum.'],
+  rednexo: ['Sociograma y test sociométrico para colegios | RedNexo', 'Convierte encuestas entre estudiantes en un mapa del grupo: quién lidera, quién queda aislado y dónde conviene intervenir.'],
+};
+
+/* Páginas de Vértice por tipo de negocio. «tipo» debe coincidir con un título de PRODUCTOS[vertice].negocios.items. */
+export const VERTICE_TIPOS = [
+  { slug: 'ropa-y-calzado', tipo: 'Ropa y calzado', para: 'tiendas de ropa y calzado', titulo: 'Software para tiendas de ropa y calzado | Vértice' },
+  { slug: 'ferreteria', tipo: 'Ferretería y materiales', para: 'ferreterías y depósitos de materiales', titulo: 'Software para ferreterías | Vértice' },
+  { slug: 'tienda-y-supermercado', tipo: 'Tienda de barrio y supermercado', para: 'tiendas de barrio y supermercados', titulo: 'Software para tienda de barrio y supermercado | Vértice' },
+  { slug: 'drogueria', tipo: 'Droguería', para: 'droguerías', titulo: 'Software para droguerías | Vértice' },
+  { slug: 'tecnologia-y-repuestos', tipo: 'Tecnología y repuestos', para: 'tiendas de tecnología y repuestos', titulo: 'Software para tiendas de tecnología y repuestos | Vértice' },
+];

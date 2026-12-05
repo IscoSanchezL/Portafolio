@@ -13,11 +13,22 @@
   var cab = d.querySelector('header.top'), mini = null;
   if (cab) {
     mini = d.createElement('div'); mini.className = 'mini'; mini.setAttribute('aria-hidden', 'true');
-    var enlaces = $$('#menu a:not(.solo-movil)').map(function (a) {
-      return '<a href="' + a.getAttribute('href') + '" tabindex="-1"' + (a.getAttribute('aria-current') ? ' aria-current="page"' : '') + '>' + a.textContent + '</a>';
-    }).join('');
-    mini.innerHTML = '<div class="mini-in"><a href="/" tabindex="-1"><img class="on-light" src="/brand/ISKONEX_horizontal_color.svg" alt="" width="139" height="26" loading="lazy" decoding="async"><img class="on-dark" src="/brand/ISKONEX_horizontal_blanco-fondo-oscuro.svg" alt="" width="139" height="26" loading="lazy" decoding="async"></a>' +
-      '<nav class="mini-nav">' + enlaces + '</nav><a class="btn primary sm" href="/demostracion/" tabindex="-1">Solicitar demo</a></div>';
+    // se construye con nodos del DOM (sin innerHTML)
+    var el = function (tag, attrs, hijos) {
+      var n = d.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+      (hijos || []).forEach(function (h) { n.appendChild(typeof h === 'string' ? d.createTextNode(h) : h); }); return n;
+    };
+    var logoAttrs = { alt: '', width: '139', height: '26', loading: 'lazy', decoding: 'async' };
+    var nav = el('nav', { class: 'mini-nav' }, $$('#menu a:not(.solo-movil)').map(function (a) {
+      var at = { href: a.getAttribute('href'), tabindex: '-1' }; if (a.getAttribute('aria-current')) at['aria-current'] = 'page';
+      return el('a', at, [a.textContent]);
+    }));
+    mini.appendChild(el('div', { class: 'mini-in' }, [
+      el('a', { href: '/', tabindex: '-1' }, [
+        el('img', Object.assign({ class: 'on-light', src: '/brand/ISKONEX_horizontal_color.svg' }, logoAttrs)),
+        el('img', Object.assign({ class: 'on-dark', src: '/brand/ISKONEX_horizontal_blanco-fondo-oscuro.svg' }, logoAttrs))]),
+      nav,
+      el('a', { class: 'btn primary sm', href: '/demostracion/', tabindex: '-1' }, ['Solicitar demo'])]));
     d.body.appendChild(mini);
     if (hayIO) new IntersectionObserver(function (es) { mini.classList.toggle('visible', !es[0].isIntersecting); }).observe(cab);
   }
