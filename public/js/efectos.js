@@ -96,8 +96,8 @@
     var leerColor = function () { color = window.getComputedStyle(cv).color || color; };
     var rgba = function (a) { return color.replace('rgb(', 'rgba(').replace(')', ',' + a + ')'); };
     var crear = function () {
-      var n = Math.max(14, Math.min(48, Math.round(W / 34))); nodos = [];
-      for (var i = 0; i < n; i++) nodos.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28, r: 1.4 + Math.random() * 1.6 });
+      var n = Math.max(26, Math.min(80, Math.round(W / 22))); nodos = [];
+      for (var i = 0; i < n; i++) nodos.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4, r: 1.6 + Math.random() * 1.9 });
     };
     var medir = function () {
       var r = hero.getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height); if (!W || !H) return;
@@ -105,18 +105,18 @@
       leerColor(); crear(); pintar();
     };
     var pintar = function () {
-      ctx.clearRect(0, 0, W, H); var A = 150;
+      ctx.clearRect(0, 0, W, H); var A = 165;
       for (var i = 0; i < nodos.length; i++) {
         var a = nodos[i];
         for (var j = i + 1; j < nodos.length; j++) {
           var b = nodos[j], dx = a.x - b.x, dy = a.y - b.y, dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < A) { ctx.strokeStyle = rgba(((1 - dist / A) * 0.32).toFixed(3)); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+          if (dist < A) { ctx.strokeStyle = rgba(((1 - dist / A) * 0.55).toFixed(3)); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
         }
         if (puntero) {
           var px = a.x - puntero.x, py = a.y - puntero.y, pd = Math.sqrt(px * px + py * py);
-          if (pd < 170) { ctx.strokeStyle = rgba(((1 - pd / 170) * 0.55).toFixed(3)); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(puntero.x, puntero.y); ctx.stroke(); }
+          if (pd < 190) { ctx.strokeStyle = rgba(((1 - pd / 190) * 0.9).toFixed(3)); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(puntero.x, puntero.y); ctx.stroke(); }
         }
-        ctx.fillStyle = rgba('0.65'); ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = rgba('0.9'); ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.2832); ctx.fill();
       }
     };
     var cuadro = function (t) {
@@ -138,9 +138,15 @@
       if (window.ResizeObserver) new ResizeObserver(function () { medir(); }).observe(hero); else window.addEventListener('resize', medir);
       if (hayIO) new IntersectionObserver(function (es) { enPantalla = es[0].isIntersecting; gobernar(); }).observe(hero);
       d.addEventListener('visibilitychange', gobernar);
-      if (fino && !reducir) {
-        hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); puntero = { x: e.clientX - r.left, y: e.clientY - r.top }; }, { passive: true });
-        hero.addEventListener('pointerleave', function () { puntero = null; }, { passive: true });
+      if (!reducir) {
+        // ratón o dedo: la red se conecta al punto de contacto; la ventana principal se inclina un poco
+        var esc = hero.querySelector('.escaparate');
+        hero.addEventListener('pointermove', function (e) {
+          var r = hero.getBoundingClientRect(); puntero = { x: e.clientX - r.left, y: e.clientY - r.top };
+          if (esc && fino) { esc.style.setProperty('--ey', ((puntero.x / r.width - 0.5) * 7).toFixed(2) + 'deg'); esc.style.setProperty('--ex', (-(puntero.y / r.height - 0.5) * 5).toFixed(2) + 'deg'); }
+        }, { passive: true });
+        hero.addEventListener('pointerleave', function () { puntero = null; if (esc) { esc.style.setProperty('--ey', '0deg'); esc.style.setProperty('--ex', '0deg'); } }, { passive: true });
+        hero.addEventListener('pointerup', function () { window.setTimeout(function () { puntero = null; }, 900); }, { passive: true });
       }
       // el color sigue al tema claro/oscuro
       new MutationObserver(function () { leerColor(); pintar(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });

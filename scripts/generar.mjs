@@ -198,12 +198,24 @@ paginas.push(pagina({
   titulo: 'ISKONEX · Software propio para empresas y educación',
   descripcion: 'ISKONEX desarrolla y comercializa un ecosistema de software propio: Vértice, Hotelex, Teclex, CodeKid, Projex y RedNexo.',
   extraHead: `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'ISKONEX', url: SITIO.url, logo: SITIO.url + '/brand/iskonex-horizontal-color.png', slogan: SITIO.lema, email: SITIO.correo })}</script>`,
-  cuerpo: `<section class="hero" id="inicio" aria-labelledby="t-hero">
+  cuerpo: `<section class="hero escena" id="inicio" aria-labelledby="t-hero">
   <canvas class="red-hero" aria-hidden="true"></canvas>
-  <div class="wrap centro">
-    <p class="mono">Empresa de software · Productos propios</p>
-    <h1 id="t-hero">Un <span class="acento">ecosistema de software</span> para cada necesidad de tu organización.</h1>
-    <p class="lead">ISKONEX desarrolla, comercializa y evoluciona soluciones de software especializadas para empresas, organizaciones y procesos educativos.</p>
+  <div class="wrap hero-grid">
+    <div class="hero-texto">
+      <p class="mono">Empresa de software · Productos propios</p>
+      <h1 id="t-hero">Un <span class="acento">ecosistema de software</span> para cada necesidad de tu organización.</h1>
+      <p class="lead">ISKONEX desarrolla, comercializa y evoluciona soluciones de software especializadas para empresas, organizaciones y procesos educativos.</p>
+      <p class="acciones"><a class="btn primary lg" href="/demostracion/">Solicitar demostración</a><a class="btn ghost claro lg" href="#productos">Ver los productos</a></p>
+      <ul class="hero-cifras" aria-label="ISKONEX en cifras"><li><b>6</b> productos propios</li><li><b>4</b> sectores</li><li><b>100&nbsp;%</b> en la nube</li></ul>
+    </div>
+    <div class="escaparate">
+      <div class="ventana principal"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Vértice</span></div><img src="/assets/shots/vertice-reportes.webp" alt="Reportes de ventas de Vértice" width="1280" height="800" decoding="async" fetchpriority="high"></div>
+      <div class="ventana flota a"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Hotelex</span></div><img src="/assets/shots/booking-panel.webp" alt="Panel de Hotelex" width="1300" height="860" loading="lazy" decoding="async"></div>
+      <div class="ventana flota b"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Projex</span></div><img src="/assets/shots/scrum-tablero.webp" alt="Tablero de Projex" width="1300" height="860" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+  <div class="cinta" aria-label="Productos ISKONEX">
+    <div class="cinta-pista">${PRODUCTOS.map((p) => `<a href="/productos/${p.slug}/">${img(p.logo.blanco, 30, 'cinta-logo', `${p.nombre} by ISKONEX`)}</a>`).join('')}${PRODUCTOS.map((p) => `<a href="/productos/${p.slug}/" tabindex="-1" aria-hidden="true">${img(p.logo.blanco, 30, 'cinta-logo')}</a>`).join('')}</div>
   </div>
 </section>
 
