@@ -44,18 +44,23 @@
   </div>
 </header>
 <main id="contenido">
-<section class="sec primera p-hero" aria-labelledby="t-p">
+<section class="hero escena p-escena" aria-labelledby="t-p">
+  <canvas class="red-hero" aria-hidden="true"></canvas>
   <div class="wrap">
     <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li><a href="/productos/">Nuestros productos</a></li><li><span aria-current="page">Hotelex</span></li></ol></nav>
-    <div class="p-hero-grid">
-      <div>
-        <div class="p-logo"><img class="on-light" src="/brand/productos/hotelex-logo-color.webp" alt="Hotelex by ISKONEX" width="400" height="72" decoding="async"><img class="on-dark" src="/brand/productos/hotelex-logo-blanco.webp" alt="" width="400" height="72" loading="lazy" decoding="async"></div>
+    <div class="hero-grid">
+      <div class="hero-texto">
+        <div class="p-logo"><img class="p-logo-img" src="/brand/productos/hotelex-logo-blanco.webp" alt="Hotelex by ISKONEX" width="400" height="72" decoding="async"></div>
         <p class="mono cat-linea">Gestión hotelera</p>
         <h1 id="t-p">Reserva directa y operación del hotel en un solo sistema.</h1>
         <p class="lead">Hotelex by ISKONEX reúne dos caras de un mismo sistema: una web pública donde el huésped consulta la disponibilidad en tiempo real y solicita su reserva, y un panel interno con todo lo que el hotel necesita para operar cada día.</p>
-        <div class="acciones"><a class="btn primary" href="/demostracion/?producto=hotelex">Solicitar demostración</a><a class="btn ghost" href="https://booking.iskonex.com/admin/" rel="noopener">Acceso del personal</a></div>
+        <div class="acciones"><a class="btn primary lg" href="/demostracion/?producto=hotelex">Solicitar demostración</a><a class="btn ghost claro lg" href="https://booking.iskonex.com/admin/" rel="noopener">Acceso del personal</a></div>
       </div>
-      <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">hotelex · panel</span></div><img src="/assets/shots/booking-panel.webp" alt="Panel del hotel con ocupación, llegadas y estado de habitaciones" width="1300" height="860"></figure>
+      <div class="escaparate">
+        <div class="ventana principal"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Hotelex</span></div><img src="/assets/shots/booking-panel.webp" alt="Panel del hotel con ocupación, llegadas y estado de habitaciones" width="1300" height="860" decoding="async" fetchpriority="high"></div>
+        <div class="ventana flota a"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Hotelex</span></div><img src="/assets/shots/booking-calendario.webp" alt="Calendario de ocupación por habitación" width="1300" height="860" loading="lazy" decoding="async"></div>
+        <div class="ventana flota b"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Hotelex</span></div><img src="/assets/shots/booking-habitaciones.webp" alt="Mapa de habitaciones con su estado" width="1300" height="860" loading="lazy" decoding="async"></div>
+      </div>
     </div>
   </div>
 </section>

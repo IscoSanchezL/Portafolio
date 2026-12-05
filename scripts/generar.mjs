@@ -266,6 +266,16 @@ paginas.push(pagina({
   </div>
 </section>
 
+<section class="hero escena cierre" aria-labelledby="t-cie">
+  <canvas class="red-hero" aria-hidden="true"></canvas>
+  <div class="wrap centro">
+    <p class="mono">El siguiente paso</p>
+    <h2 id="t-cie">Lleva tu organización <span class="acento">al siguiente nivel.</span></h2>
+    <p class="lead">Pide una demostración y mira, con tus propias necesidades, el producto que mejor encaja.</p>
+    <p class="acciones"><a class="btn primary lg" href="/demostracion/">Solicitar demostración</a><a class="btn ghost claro lg" href="/contacto/">Hablar con nosotros</a></p>
+  </div>
+</section>
+
 <section class="sec" id="filosofia" aria-labelledby="t-fil">
   <div class="wrap">
     ${cabSeccion('Nuestra filosofía tecnológica', 'Cuatro pilares guían cada producto', '', 't-fil')}
@@ -343,18 +353,23 @@ function paginaProducto(p) {
   return pagina({
     ruta: `/productos/${p.slug}/`, activo: 'productos',
     titulo: `${p.nombre} by ISKONEX · ${p.categoria}`, descripcion: `${p.nombre} by ISKONEX. ${p.breve}`,
-    cuerpo: `<section class="sec primera p-hero" aria-labelledby="t-p">
+    cuerpo: `<section class="hero escena p-escena" aria-labelledby="t-p">
+  <canvas class="red-hero" aria-hidden="true"></canvas>
   <div class="wrap">
     ${migas([['Inicio', '/'], ['Nuestros productos', '/productos/'], [p.nombre]])}
-    <div class="p-hero-grid">
-      <div>
-        <div class="p-logo">${logoProducto(p, altoHero(p), { lazy: false })}</div>
+    <div class="hero-grid">
+      <div class="hero-texto">
+        <div class="p-logo">${img(p.logo.blanco, altoHero(p), 'p-logo-img', `${p.nombre} by ISKONEX`, 'decoding="async"')}</div>
         <p class="mono cat-linea">${esc(p.categoria)}</p>
         <h1 id="t-p">${esc(p.titular)}</h1>
         <p class="lead">${esc(p.propuesta)}</p>
-        <div class="acciones"><a class="btn primary" href="${demo}">Solicitar demostración</a><a class="btn ghost" href="${esc(p.entrar.url)}" rel="noopener">${esc(p.entrar.texto)}</a></div>
+        <div class="acciones"><a class="btn primary lg" href="${demo}">Solicitar demostración</a><a class="btn ghost claro lg" href="${esc(p.entrar.url)}" rel="noopener">${esc(p.entrar.texto)}</a></div>
       </div>
-      <figure class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">${esc(primera.etiqueta)}</span></div><img src="${primera.src}" alt="${esc(primera.alt)}" width="${primera.w}" height="${primera.h}"></figure>
+      <div class="escaparate">
+        <div class="ventana principal"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.nombre)}</span></div><img src="${primera.src}" alt="${esc(primera.alt)}" width="${primera.w}" height="${primera.h}" decoding="async" fetchpriority="high"></div>
+        ${cap[1] ? `<div class="ventana flota a"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.nombre)}</span></div><img src="${cap[1].src}" alt="${esc(cap[1].alt)}" width="${cap[1].w}" height="${cap[1].h}" loading="lazy" decoding="async"></div>` : ''}
+        ${cap[2] ? `<div class="ventana flota b"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.nombre)}</span></div><img src="${cap[2].src}" alt="${esc(cap[2].alt)}" width="${cap[2].w}" height="${cap[2].h}" loading="lazy" decoding="async"></div>` : ''}
+      </div>
     </div>
   </div>
 </section>
@@ -407,7 +422,8 @@ ${secPasos}<section class="sec" aria-labelledby="t-cap">
 paginas.push(pagina({
   ruta: '/empresa/', activo: 'empresa',
   titulo: 'Nuestra empresa · ISKONEX', descripcion: 'Quiénes somos, misión y visión, política de calidad y compromisos de ISKONEX, empresa de software con productos propios.',
-  cuerpo: `<section class="sec primera" id="quienes-somos" aria-labelledby="t-q">
+  cuerpo: `<section class="hero escena cab-pag" id="quienes-somos" aria-labelledby="t-q">
+  <canvas class="red-hero" aria-hidden="true"></canvas>
   <div class="wrap estrecho">
     ${migas([['Inicio', '/'], ['Nuestra empresa']])}
     ${cabSeccion('Quiénes somos', 'Una empresa tecnológica con productos propios', '', 't-q', 1)}
@@ -451,7 +467,8 @@ ${PENDIENTES.equipo ? `
 paginas.push(pagina({
   ruta: '/soporte/', activo: 'soporte',
   titulo: 'Soporte · ISKONEX', descripcion: 'Preguntas frecuentes y cómo pedir soporte técnico para los productos ISKONEX: Vértice, Hotelex, Teclex, CodeKid, Projex y RedNexo.',
-  cuerpo: `<section class="sec primera" aria-labelledby="t-so">
+  cuerpo: `<section class="hero escena cab-pag" aria-labelledby="t-so">
+  <canvas class="red-hero" aria-hidden="true"></canvas>
   <div class="wrap estrecho">
     ${migas([['Inicio', '/'], ['Soporte']])}
     ${cabSeccion('Soporte', 'Estamos para acompañarte', 'Aquí encuentras cómo resolver dudas y cómo pedir ayuda con cualquiera de los seis productos.', 't-so', 1)}
@@ -493,12 +510,18 @@ ${PENDIENTES.centroAyuda ? `<section class="sec alt" id="centro-de-ayuda" aria-l
 paginas.push(pagina({
   ruta: '/contacto/', activo: 'contacto',
   titulo: 'Contacto · ISKONEX', descripcion: 'Escríbenos si tienes una pregunta o una duda sobre ISKONEX y sus productos: Vértice, Hotelex, Teclex, CodeKid, Projex y RedNexo.',
-  cuerpo: `<section class="sec primera" aria-labelledby="t-ct">
+  cuerpo: `<section class="hero escena cab-pag" aria-labelledby="t-ct">
+  <canvas class="red-hero" aria-hidden="true"></canvas>
   <div class="wrap">
     ${migas([['Inicio', '/'], ['Contacto']])}
+    ${cabSeccion('Contacto', '¿En qué podemos ayudarte?', 'Escríbenos si tienes una pregunta, una duda o algo que comentarnos sobre ISKONEX y sus productos.', 't-ct', 1)}
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
     <div class="dos tope">
       <div>
-        ${cabSeccion('Contacto', '¿En qué podemos ayudarte?', 'Escríbenos si tienes una pregunta, una duda o algo que comentarnos sobre ISKONEX y sus productos.', 't-ct', 1)}
         <div class="bloque-info" id="por-correo">
           <h2>Por correo</h2>
           <p class="correo-linea">${icono('mail')}<a href="mailto:${SITIO.correo}">${SITIO.correo}</a></p>
@@ -528,12 +551,18 @@ paginas.push(pagina({
 paginas.push(pagina({
   ruta: '/demostracion/', activo: '',
   titulo: 'Solicitar una demostración · ISKONEX', descripcion: 'Solicita una demostración de Vértice, Hotelex, Teclex, CodeKid, Projex o RedNexo. Cuéntanos qué quieres resolver y te contactamos para coordinarla.',
-  cuerpo: `<section class="sec primera" aria-labelledby="t-dm">
+  cuerpo: `<section class="hero escena cab-pag" aria-labelledby="t-dm">
+  <canvas class="red-hero" aria-hidden="true"></canvas>
   <div class="wrap">
     ${migas([['Inicio', '/'], ['Solicitar demostración']])}
+    ${cabSeccion('Demostración', 'Mira ISKONEX funcionando', 'Cuéntanos qué producto te interesa y qué quieres resolver. Te contactamos para coordinar la demostración.', 't-dm', 1)}
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
     <div class="dos tope">
       <div>
-        ${cabSeccion('Demostración', 'Mira ISKONEX funcionando', 'Cuéntanos qué producto te interesa y qué quieres resolver. Te contactamos para coordinar la demostración.', 't-dm', 1)}
         <div class="bloque-info" id="elige-producto">
           <h2>Elige el producto</h2>
           <div class="elige" role="group" aria-label="Producto de interés">${PRODUCTOS.map((p) => `<a href="/demostracion/?producto=${p.slug}" data-producto="${p.slug}">${logoProducto(p, 34)}</a>`).join('')}</div>

@@ -89,14 +89,14 @@
   }
 
   /* ---------- 5. red de conexiones de la portada ---------- */
-  var cv = d.querySelector('.red-hero');
-  if (cv && cv.getContext) {
+  $$('.red-hero').forEach(function (cv) {
+    if (!cv.getContext) return;
     var ctx = cv.getContext('2d'), hero = cv.parentNode;
     var W = 0, H = 0, dpr = 1, nodos = [], color = 'rgb(10,124,251)', puntero = null, activo = false, ultimo = 0, enPantalla = true;
     var leerColor = function () { color = window.getComputedStyle(cv).color || color; };
     var rgba = function (a) { return color.replace('rgb(', 'rgba(').replace(')', ',' + a + ')'); };
     var crear = function () {
-      var n = Math.max(26, Math.min(80, Math.round(W / 22))); nodos = [];
+      var n = Math.max(22, Math.min(80, Math.round(W * H / 15000))); nodos = [];
       for (var i = 0; i < n; i++) nodos.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4, r: 1.6 + Math.random() * 1.9 });
     };
     var medir = function () {
@@ -143,6 +143,7 @@
         var esc = hero.querySelector('.escaparate');
         hero.addEventListener('pointermove', function (e) {
           var r = hero.getBoundingClientRect(); puntero = { x: e.clientX - r.left, y: e.clientY - r.top };
+          hero.style.setProperty('--gx', puntero.x + 'px'); hero.style.setProperty('--gy', puntero.y + 'px');
           if (esc && fino) { esc.style.setProperty('--ey', ((puntero.x / r.width - 0.5) * 7).toFixed(2) + 'deg'); esc.style.setProperty('--ex', (-(puntero.y / r.height - 0.5) * 5).toFixed(2) + 'deg'); }
         }, { passive: true });
         hero.addEventListener('pointerleave', function () { puntero = null; if (esc) { esc.style.setProperty('--ey', '0deg'); esc.style.setProperty('--ex', '0deg'); } }, { passive: true });
@@ -155,7 +156,7 @@
     // se arranca cuando la página ya cargó y el navegador está libre, para no competir con lo importante
     var cuandoLibre = function () { if (window.requestIdleCallback) window.requestIdleCallback(iniciar, { timeout: 1200 }); else window.setTimeout(iniciar, 300); };
     if (d.readyState === 'complete') cuandoLibre(); else window.addEventListener('load', cuandoLibre);
-  }
+  });
 
   /* ---------- 6. escenario de productos: la pantalla cambia al recorrer la lista ---------- */
   (function () {
