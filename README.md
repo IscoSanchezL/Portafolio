@@ -26,3 +26,9 @@ Colores `#08BDFF` `#0A7CFB` `#0B3FD0`, tinta `#050B14`, noche `#071226`. Tipogra
 
 ## Capturas (`public/assets/shots`)
 Capturas reales de cada plataforma en demostración. **Se les reemplazó el logo y el nombre viejos por los nuevos** (edición de imagen) mientras cada aplicación completa su actualización; conviene volver a capturarlas cuando las apps muestren su logo nuevo.
+
+## Efectos visuales y tipografías propias
+- Efectos (mejora progresiva): `public/css/efectos.css` y `public/js/efectos.js`, más el cambio de tema con círculo en `public/js/tema.js`. Incluyen aparición al hacer scroll, red de conexiones en la portada, foco de luz e inclinación suave en tarjetas, barra de progreso, barra compacta al bajar, cifras que cuentan y transición suave entre páginas.
+- Respetan «reducir movimiento», no dependen de JavaScript para mostrar contenido, se pausan fuera de pantalla y se ocultan al imprimir. Cumplen la política de contenido (solo archivos externos).
+- Para quitarlos todos: borrar esos dos archivos y sus dos líneas en `scripts/generar.mjs`, y regenerar con `node scripts/generar.mjs`.
+- Tipografías Archivo y JetBrains Mono ahora se sirven desde `public/fonts/` (licencia OFL). Ya no se piden a Google, y la política de contenido quedó más estricta.
