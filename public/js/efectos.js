@@ -32,7 +32,7 @@
 
   /* ---------- 2. aparición al hacer scroll ---------- */
   if (!reducir && hayIO) {
-    var grupos = ['.grid-prod', '.pilares', '.beneficios', '.compromisos', '.tres', '.cuatro', '.pasos-lista', '.datos', '.dos-col', '.lista-fun'];
+    var grupos = ['.grid-prod', '.sectores', '.confianza ul', '.pilares', '.beneficios', '.compromisos', '.tres', '.cuatro', '.pasos-lista', '.datos', '.dos-col', '.lista-fun'];
     var sueltos = ['.sec-head', '.visor', '.frame', '.caja-form', '.faq', '.bloque-info', '.pipeline', '.modelo', '.estrecho > p'];
     var objetivos = [];
     var fuera = function (el) { return el.closest('.hero, .p-hero, .sec.primera, header, footer, .mini'); };

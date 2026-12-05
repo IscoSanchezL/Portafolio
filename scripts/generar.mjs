@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITIO, PRODUCTOS, MENU, PILARES, BENEFICIOS, COMPROMISOS, EMPRESA, FAQ_GENERAL, PENDIENTES } from '../data/site.mjs';
+import { SITIO, PRODUCTOS, MENU, PILARES, BENEFICIOS, COMPROMISOS, EMPRESA, FAQ_GENERAL, PENDIENTES, SECTORES, CONFIANZA } from '../data/site.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(RAIZ, 'public');
@@ -53,6 +53,11 @@ const ICONOS = {
   manos: '<path d="M7 11V8a2 2 0 014 0v3M11 11V6a2 2 0 014 0v5M15 11V8a2 2 0 014 0v6a7 7 0 01-7 7h-1a6 6 0 01-5-3l-3-5a2 2 0 013-2l2 2z"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
   flecha: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  candado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  tienda: '<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0M10 20v-5h4v5"/>',
+  cama: '<path d="M3 18V7M3 13h18v5M21 13a3 3 0 00-3-3h-7v3M7 12a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>',
+  birrete: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
+  equipo: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0112 0M15 15a5 5 0 016 5"/>',
 };
 const icono = (n, clase = 'ic') => `<span class="${clase}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONOS[n]}</svg></span>`;
 
@@ -76,6 +81,7 @@ function cabecera(activo) {
 
 const COLUMNAS_PIE = [
   ['Inicio', [['Presentación principal', '/#inicio'], ['Ecosistema de productos', '/#productos'], ['Beneficios ISKONEX', '/#beneficios'], ['Nuestra filosofía', '/#filosofia'], ['Contacto rápido', '/#contacto-rapido']]],
+  ['Soluciones', SECTORES.map((x) => [x.nombre, `/soluciones/${x.slug}/`])],
   ['Nuestros productos', PRODUCTOS.map((p) => [p.nombre, `/productos/${p.slug}/`])],
   ['Nuestra empresa', [['Quiénes somos', '/empresa/#quienes-somos'], ['Misión y visión', '/empresa/#mision-vision'], ['Política de calidad', '/empresa/#politica-de-calidad'], ['Nuestro compromiso', '/empresa/#compromisos'], ['Nuestro equipo', '/empresa/#equipo', 'equipo']]],
   ['Soporte', [['Centro de ayuda', '/soporte/#centro-de-ayuda', 'centroAyuda'], ['Documentación', '/soporte/#documentacion', 'documentacion'], ['Preguntas frecuentes', '/soporte/#preguntas-frecuentes'], ['Soporte técnico', '/soporte/#soporte-tecnico']]],
@@ -189,6 +195,14 @@ function tarjeta(p, nivel = 3) {
 }
 const gridProductos = (nivel = 3, clase = '') => `<div class="grid-prod${clase}">${PRODUCTOS.map((p) => tarjeta(p, nivel)).join('')}</div>`;
 
+const franjaConfianza = () => `<section class="confianza" aria-labelledby="t-conf">
+  <div class="wrap">
+    <h2 id="t-conf" class="mono">Seguridad y confianza</h2>
+    <ul>${CONFIANZA.map(([t, d, ic]) => `<li>${icono(ic)}<div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ul>
+  </div>
+</section>`;
+const porSlug = (s) => PRODUCTOS.find((p) => p.slug === s);
+
 /* ==================== PÁGINAS ==================== */
 const paginas = [];
 
@@ -228,6 +242,8 @@ paginas.push(pagina({
     <div class="cinta-pista">${PRODUCTOS.map((p) => `<a href="/productos/${p.slug}/">${img(p.logo.blanco, 30, 'cinta-logo', `${p.nombre} by ISKONEX`)}</a>`).join('')}${PRODUCTOS.map((p) => `<a href="/productos/${p.slug}/" tabindex="-1" aria-hidden="true">${img(p.logo.blanco, 30, 'cinta-logo')}</a>`).join('')}</div>
   </div>
 </section>
+
+${franjaConfianza()}
 
 <section class="sec" id="productos" aria-labelledby="t-prod">
   <div class="wrap">
@@ -416,6 +432,67 @@ ${secPasos}<section class="sec" aria-labelledby="t-cap">
   </div>
 </section>`,
   });
+}
+
+/* ---------- soluciones por sector ---------- */
+paginas.push(pagina({
+  ruta: '/soluciones/', activo: 'soluciones',
+  titulo: 'Soluciones por sector · ISKONEX', descripcion: 'Software ISKONEX para comercio y tiendas, hotelería, educación y equipos de trabajo.',
+  cuerpo: `<section class="hero escena cab-pag" aria-labelledby="t-sol">
+  <canvas class="red-hero" aria-hidden="true"></canvas>
+  <div class="wrap">
+    ${migas([['Inicio', '/'], ['Soluciones']])}
+    ${cabSeccion('Soluciones por sector', 'Encuentra lo que tu organización necesita', 'Cada sector tiene sus propios retos. Elige el tuyo y mira qué producto lo resuelve.', 't-sol', 1)}
+  </div>
+</section>
+
+<section class="sec" aria-label="Sectores">
+  <div class="wrap">
+    <div class="sectores">${SECTORES.map((x) => `<a class="sector" href="/soluciones/${x.slug}/">${icono(x.icono)}<h2>${esc(x.nombre)}</h2><p>${esc(x.intro)}</p><span class="prods mono">${x.productos.map((s) => esc(porSlug(s).nombre)).join(' · ')}</span><span class="mas">Ver la solución <span aria-hidden="true">&rarr;</span></span></a>`).join('')}</div>
+  </div>
+</section>
+
+${franjaConfianza()}`,
+}));
+for (const x of SECTORES) {
+  const ps = x.productos.map(porSlug);
+  const demo = ps.length === 1 ? `/demostracion/?producto=${ps[0].slug}` : '/demostracion/';
+  paginas.push(pagina({
+    ruta: `/soluciones/${x.slug}/`, activo: 'soluciones',
+    titulo: `${x.nombre} · Soluciones ISKONEX`, descripcion: `${x.intro}`,
+    cuerpo: `<section class="hero escena cab-pag" aria-labelledby="t-sx">
+  <canvas class="red-hero" aria-hidden="true"></canvas>
+  <div class="wrap">
+    ${migas([['Inicio', '/'], ['Soluciones', '/soluciones/'], [x.nombre]])}
+    ${cabSeccion(x.nombre, x.titular, x.intro, 't-sx', 1)}
+    <p class="acciones"><a class="btn primary lg" href="${demo}">Solicitar demostración</a><a class="btn ghost claro lg" href="#productos-sector">Ver ${ps.length === 1 ? 'el producto' : 'los productos'}</a></p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-ret">
+  <div class="wrap">
+    ${cabSeccion('Retos del sector', 'Lo que resolvemos', '', 't-ret')}
+    <div class="tres">${ps.flatMap((p) => p.problemas.map(([t, d]) => `<div class="tarj">${ps.length > 1 ? `<p class="mono etiqueta-prod">${esc(p.nombre)}</p>` : ''}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`)).join('')}</div>
+  </div>
+</section>
+
+<section class="sec alt" id="productos-sector" aria-labelledby="t-ps">
+  <div class="wrap">
+    ${cabSeccion('La solución', ps.length === 1 ? `${ps[0].nombre} by ISKONEX` : 'Productos para este sector', '', 't-ps')}
+    <div class="grid-prod${ps.length === 1 ? ' uno' : ''}">${ps.map((p) => tarjeta(p, 3)).join('')}</div>
+  </div>
+</section>
+
+${franjaConfianza()}
+
+<section class="sec banda" aria-labelledby="t-cta">
+  <div class="wrap centro">
+    <h2 id="t-cta">Veámoslo con tu caso.</h2>
+    <p class="lead">Cuéntanos qué necesitas resolver y te mostramos la solución funcionando.</p>
+    <div class="acciones"><a class="btn primary" href="${demo}">Solicitar demostración</a><a class="btn ghost claro" href="/contacto/">Hablar con nosotros</a></div>
+  </div>
+</section>`,
+  }));
 }
 
 /* ---------- empresa ---------- */

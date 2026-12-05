@@ -32,3 +32,7 @@ Capturas reales de cada plataforma en demostración. **Se les reemplazó el logo
 - Respetan «reducir movimiento», no dependen de JavaScript para mostrar contenido, se pausan fuera de pantalla y se ocultan al imprimir. Cumplen la política de contenido (solo archivos externos).
 - Para quitarlos todos: borrar esos dos archivos y sus dos líneas en `scripts/generar.mjs`, y regenerar con `node scripts/generar.mjs`.
 - Tipografías Archivo y JetBrains Mono ahora se sirven desde `public/fonts/` (licencia OFL). Ya no se piden a Google, y la política de contenido quedó más estricta.
+
+## Soluciones por sector y franja de confianza
+- Sectores en `data/site.mjs` (`SECTORES`): cada uno agrupa productos existentes y genera `/soluciones/{sector}/`. Para agregar un sector, añadir una entrada.
+- Franja «Seguridad y confianza» (`CONFIANZA`): solo afirmaciones verdaderas para todos los productos. No agregar sellos o certificaciones que no se tengan.
