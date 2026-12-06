@@ -350,3 +350,8 @@ html.js .reveal.visto{transform:none}
 #inicio .hero-texto .acciones{margin-top:34px}
 #inicio .hero-texto .mono{opacity:.9}
 @media (max-width:960px){#inicio .hero-texto h1{max-width:none}}
+
+/* ---------- servicio de páginas web: capturas reales ---------- */
+.figura-web{margin:0}
+.figura-web .ventana{box-shadow:0 24px 60px -28px rgba(4,24,80,.55)}
+.figura-web figcaption{margin-top:12px;font-size:.92rem;color:var(--suave)}
