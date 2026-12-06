@@ -226,7 +226,7 @@ const PANTALLA = {
   teclex: ['teclex-cursos', 'Cursos de Teclex', 1280, 800],
   codekid: ['codekid-mapa', 'Mapa de mundos de CodeKid', 1300, 820],
   projex: ['scrum-tablero', 'Tablero de Projex', 1300, 860],
-  rednexo: ['rednexo-matriz', 'Matriz sociométrica de RedNexo', 1300, 817],
+  rednexo: ['rednexo-red', 'Sociograma interactivo de RedNexo', 742, 489],
 };
 
 /* ---------- inicio ---------- */
@@ -347,7 +347,7 @@ paginas.push(pagina({
 
 /* ---------- una página por producto ---------- */
 function paginaProducto(p) {
-  const cap = p.capturas.map(([f, etiqueta, alt, w, h]) => ({ src: `/assets/shots/${f}.webp`, etiqueta, alt, w: w || 1300, h: h || 860 }));
+  const cap = p.capturas.map(([f, etiqueta, alt, w, h, clip]) => ({ src: `/assets/shots/${f}.webp`, etiqueta, alt, w: w || 1300, h: h || 860, clip: clip ? `/assets/clips/${clip}` : '' }));
   const primera = cap[0];
   const demo = `/demostracion/?producto=${p.slug}`;
   const ext = Boolean(p.modulos);
@@ -395,10 +395,10 @@ function paginaProducto(p) {
         <p class="lead">${esc(p.propuesta)}</p>
         <div class="acciones"><a class="btn primary lg" href="${demo}">Solicitar demostración</a><a class="btn ghost claro lg" href="${esc(p.entrar.url)}" rel="noopener">${esc(p.entrar.texto)}</a></div>
       </div>
-      <div class="escaparate">
-        <div class="ventana principal"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.nombre)}</span></div><img src="${primera.src}" alt="${esc(primera.alt)}" width="${primera.w}" height="${primera.h}" decoding="async" fetchpriority="high"></div>
-        ${cap[1] ? `<div class="ventana flota a"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.nombre)}</span></div><img src="${cap[1].src}" alt="${esc(cap[1].alt)}" width="${cap[1].w}" height="${cap[1].h}" loading="lazy" decoding="async"></div>` : ''}
-        ${cap[2] ? `<div class="ventana flota b"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.nombre)}</span></div><img src="${cap[2].src}" alt="${esc(cap[2].alt)}" width="${cap[2].w}" height="${cap[2].h}" loading="lazy" decoding="async"></div>` : ''}
+      <div class="escaparate${primera.clip ? ' con-clip' : ''}">
+        <div class="ventana principal"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.nombre)}</span></div>${primera.clip ? `<video class="clip" autoplay muted loop playsinline preload="auto" poster="${primera.src}" width="${primera.w}" height="${primera.h}" aria-label="${esc(primera.alt)}"><source src="${primera.clip}.webm" type="video/webm"><source src="${primera.clip}.mp4" type="video/mp4"></video>` : `<img src="${primera.src}" alt="${esc(primera.alt)}" width="${primera.w}" height="${primera.h}" decoding="async" fetchpriority="high">`}</div>
+        ${cap[1] && !primera.clip ? `<div class="ventana flota a"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.nombre)}</span></div><img src="${cap[1].src}" alt="${esc(cap[1].alt)}" width="${cap[1].w}" height="${cap[1].h}" loading="lazy" decoding="async"></div>` : ''}
+        ${cap[2] && !primera.clip ? `<div class="ventana flota b"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.nombre)}</span></div><img src="${cap[2].src}" alt="${esc(cap[2].alt)}" width="${cap[2].w}" height="${cap[2].h}" loading="lazy" decoding="async"></div>` : ''}
       </div>
     </div>
   </div>
