@@ -570,6 +570,13 @@ paginas.push(pagina({
   </div>
 </section>
 
+<section class="sec banda galeria" id="galeria" aria-labelledby="t-gal">
+  <div class="wrap">
+    ${cabSeccion('Galería', W.galeria.titulo, W.galeria.texto, 't-gal')}
+    <div class="mosaico">${W.galeria.fotos.map(([f, alt, w, h]) => `<figure><img src="/assets/fotos/${f}-1920.webp" srcset="/assets/fotos/${f}-960.webp 960w, /assets/fotos/${f}-1920.webp 1920w" sizes="(max-width:760px) 100vw, 60vw" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></figure>`).join('')}</div>
+  </div>
+</section>
+
 <section class="sec alt" id="administrador" aria-labelledby="t-adm">
   <div class="wrap dos">
     <div>

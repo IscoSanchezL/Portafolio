@@ -46,6 +46,8 @@ Capturas reales de cada plataforma en demostración. **Se les reemplazó el logo
 ## Servicio de páginas web (`/paginas-web/`)
 Además de los productos, ISKONEX ofrece el diseño y la construcción de páginas web con módulo de administración de imágenes y textos. El contenido está en `PAGINAS_WEB` (`data/site.mjs`): sin precios, plazos ni clientes inventados; el precio se da en una propuesta. La página tiene su propio formulario (`formulario({ tipo: 'web' })`, asunto «Propuesta de página web · …»), una franja en el inicio, un enlace en el menú y en el pie, y la opción «Diseño de una página web» en el formulario de contacto. Las imágenes son capturas reales de nuestros productos (`escaparateWeb()`); no hay maquetas ni animaciones. Fotos de paisajismo u otras imágenes del servicio: pendientes de que el usuario las entregue (no se pudieron descargar bancos de imágenes desde el entorno de trabajo).
 
+**Fotografías (`public/assets/fotos`):** paisajes entregados por el usuario para la galería de `/paginas-web/`, en WebP de 960 y 1920 px de ancho (Full HD) con `srcset`. Antes de venderlos como parte del servicio, el usuario debe confirmar que tiene derecho de uso comercial de cada foto. La foto del lago con cisnes medía solo 740 px de ancho y no se usó (no llega a Full HD).
+
 ## Seguridad
 - Encabezados en `public/_headers`: política de contenido estricta (solo archivos propios y FormSubmit), HSTS, aislamiento de ventana, sin marcos, permisos del navegador desactivados.
 - Sin `innerHTML` con datos del usuario; los campos del formulario tienen longitud máxima y trampa para robots (`_honey`).
