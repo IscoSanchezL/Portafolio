@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITIO, PRODUCTOS, MENU, PILARES, BENEFICIOS, COMPROMISOS, EMPRESA, FAQ_GENERAL, PENDIENTES, SECTORES, CONFIANZA, SEO_PRODUCTO, VERTICE_TIPOS } from '../data/site.mjs';
+import { SITIO, PRODUCTOS, MENU, PILARES, BENEFICIOS, COMPROMISOS, EMPRESA, FAQ_GENERAL, PENDIENTES, SECTORES, CONFIANZA, SEO_PRODUCTO, VERTICE_TIPOS, PAGINAS_WEB } from '../data/site.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(RAIZ, 'public');
@@ -58,6 +58,8 @@ const ICONOS = {
   tienda: '<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0M10 20v-5h4v5"/>',
   cama: '<path d="M3 18V7M3 13h18v5M21 13a3 3 0 00-3-3h-7v3M7 12a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>',
   birrete: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
+  lapiz: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  buscar: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
   equipo: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0112 0M15 15a5 5 0 016 5"/>',
 };
 const icono = (n, clase = 'ic') => `<span class="${clase}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONOS[n]}</svg></span>`;
@@ -82,7 +84,7 @@ function cabecera(activo) {
 
 const COLUMNAS_PIE = [
   ['Inicio', [['Presentación principal', '/#inicio'], ['Ecosistema de productos', '/#productos'], ['Beneficios ISKONEX', '/#beneficios'], ['Nuestra filosofía', '/#filosofia'], ['Contacto rápido', '/#contacto-rapido']]],
-  ['Soluciones', SECTORES.map((x) => [x.nombre, `/soluciones/${x.slug}/`])],
+  ['Soluciones', [...SECTORES.map((x) => [x.nombre, `/soluciones/${x.slug}/`]), ['Diseño de páginas web', '/paginas-web/']]],
   ['Nuestros productos', PRODUCTOS.map((p) => [p.nombre, `/productos/${p.slug}/`])],
   ['Nuestra empresa', [['Quiénes somos', '/empresa/#quienes-somos'], ['Misión y visión', '/empresa/#mision-vision'], ['Política de calidad', '/empresa/#politica-de-calidad'], ['Nuestro compromiso', '/empresa/#compromisos'], ['Nuestro equipo', '/empresa/#equipo', 'equipo']]],
   ['Soporte', [['Centro de ayuda', '/soporte/#centro-de-ayuda', 'centroAyuda'], ['Documentación', '/soporte/#documentacion', 'documentacion'], ['Preguntas frecuentes', '/soporte/#preguntas-frecuentes'], ['Soporte técnico', '/soporte/#soporte-tecnico']]],
@@ -157,22 +159,29 @@ const ldFaq = (faq) => ldjson({ '@context': 'https://schema.org', '@type': 'FAQP
 const cabSeccion = (kicker, titulo, texto = '', id = '', nivel = 2) => `<div class="sec-head"><p class="mono">${esc(kicker)}</p><h${nivel}${id ? ` id="${id}"` : ''}>${esc(titulo)}</h${nivel}>${texto ? `<p>${esc(texto)}</p>` : ''}</div>`;
 
 /* ---------- formularios (FormSubmit → admin@iskonex.com). Tres variantes: rápido (portada), contacto y demostración ---------- */
-const TEMAS_CONTACTO = ['Pregunta sobre un producto', 'Ayuda con un producto que ya uso', 'Mis datos personales', 'Otro tema'];
+const TEMAS_CONTACTO = ['Pregunta sobre un producto', 'Diseño de una página web', 'Ayuda con un producto que ya uso', 'Mis datos personales', 'Otro tema'];
 function formulario({ tipo = 'rapido' } = {}) {
   const cfg = {
     rapido: { asunto: 'Nuevo contacto desde iskonex.com', tipo: 'contacto-rapido', boton: 'Enviar mensaje', datos: '' },
     contacto: { asunto: 'Contacto · ISKONEX', tipo: 'contacto', boton: 'Enviar mensaje', datos: ' data-asunto="Contacto" data-campo-asunto="tema" data-ok="Mensaje enviado. Te responderemos pronto."' },
+    web: { asunto: 'Propuesta de página web · ISKONEX', tipo: 'pagina-web', boton: 'Solicitar propuesta', datos: ' data-asunto="Propuesta de página web" data-campo-asunto="proyecto" data-ok="Solicitud enviada. Te contactaremos para conversar sobre tu sitio."' },
     demo: { asunto: 'Solicitud de demostración · ISKONEX', tipo: 'demostracion', boton: 'Solicitar demostración', datos: ' data-asunto="Solicitud de demostración" data-campo-asunto="interes" data-ok="Solicitud enviada. Te contactaremos para coordinar la demostración."' },
   }[tipo];
   const campos = {
     rapido: `<div class="fila"><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
   <label>Correo<input type="email" name="email" required maxlength="160" autocomplete="email"></label></div>
-  <label>Me interesa<select name="interes" id="interes">${['Quiero conocer los productos', ...PRODUCTOS.map((p) => `Solicitar una demostración · ${p.nombre}`), 'Otra necesidad'].map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
+  <label>Me interesa<select name="interes" id="interes">${['Quiero conocer los productos', ...PRODUCTOS.map((p) => `Solicitar una demostración · ${p.nombre}`), 'Diseño de una página web', 'Otra necesidad'].map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
   <label>Mensaje<textarea name="mensaje" rows="4" required maxlength="4000" placeholder="Cuéntanos qué necesitas"></textarea></label>`,
     contacto: `<div class="fila"><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
   <label>Correo<input type="email" name="email" required maxlength="160" autocomplete="email"></label></div>
   <label>Tema<select name="tema" id="tema-consulta" required>${TEMAS_CONTACTO.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
   <label>Mensaje<textarea name="mensaje" rows="5" required maxlength="4000" placeholder="Cuéntanos tu pregunta o inquietud"></textarea></label>`,
+    web: `<div class="fila"><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
+  <label>Correo<input type="email" name="email" required maxlength="160" autocomplete="email"></label></div>
+  <div class="fila"><label>Empresa u organización<input name="empresa" maxlength="160" autocomplete="organization"></label>
+  <label>Teléfono o WhatsApp (opcional)<input type="tel" name="telefono" maxlength="40" autocomplete="tel"></label></div>
+  <label>Tu proyecto<select name="proyecto" required><option value="" disabled selected>Elige una opción</option><option>Página web nueva</option><option>Renovar mi página actual</option></select></label>
+  <label>¿Qué necesitas?<textarea name="mensaje" rows="5" required maxlength="4000" placeholder="Cuéntanos de tu empresa, qué secciones imaginas y si ya tienes dominio"></textarea></label>`,
     demo: `<div class="fila"><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label>
   <label>Correo<input type="email" name="email" required maxlength="160" autocomplete="email"></label></div>
   <div class="fila"><label>Empresa u organización<input name="empresa" maxlength="160" autocomplete="organization"></label>
@@ -218,6 +227,17 @@ const botonWhatsApp = () => (WA.enlace ? `<a class="wa-flota" href="${esc(WA.enl
 
 /* ==================== PÁGINAS ==================== */
 const paginas = [];
+
+/* Capturas reales de los productos de ISKONEX (sin maquetas ni animaciones). */
+const CAPTURAS_WEB = [
+  ['vertice-reportes', 'Reportes de ventas de Vértice', 1280, 800, 'Vértice'],
+  ['booking-panel', 'Panel de Hotelex', 1300, 860, 'Hotelex'],
+  ['scrum-tablero', 'Tablero de Projex', 1300, 860, 'Projex'],
+];
+function escaparateWeb(n = 3) {
+  const ven = ([f, alt, w, h, nom], cls, extra = '') => `<div class="ventana ${cls}"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>${esc(nom)}</span></div><img src="/assets/shots/${f}.webp" alt="${esc(alt)}" width="${w}" height="${h}"${extra} decoding="async"></div>`;
+  return `<div class="escaparate">${ven(CAPTURAS_WEB[0], 'principal', ' fetchpriority="high"')}${n > 1 ? ven(CAPTURAS_WEB[1], 'flota a', ' loading="lazy"') : ''}${n > 2 ? ven(CAPTURAS_WEB[2], 'flota b', ' loading="lazy"') : ''}</div>`;
+}
 
 /* pantalla real que representa a cada producto en la portada */
 const PANTALLA = {
@@ -275,6 +295,16 @@ ${franjaConfianza()}
       <div class="eco-visor" aria-hidden="true"><div class="ventana"><div class="barra"><i></i><i></i><i></i><span>${esc(PRODUCTOS[0].nombre)}</span></div>
         <div class="eco-pila">${PRODUCTOS.map((p, i) => `<img src="/assets/shots/${PANTALLA[p.slug][0]}.webp" alt="" width="${PANTALLA[p.slug][2]}" height="${PANTALLA[p.slug][3]}"${i === 0 ? ' class="on"' : ' loading="lazy"'} decoding="async">`).join('')}</div></div></div>
     </div>
+  </div>
+</section>
+
+<section class="sec web-inicio" id="paginas-web" aria-labelledby="t-wi">
+  <div class="wrap dos">
+    <div>
+      ${cabSeccion('Páginas web', 'También diseñamos tu página web', `${PAGINAS_WEB.lead}`, 't-wi')}
+      <div class="acciones"><a class="btn primary" href="/paginas-web/">Conocer el servicio</a><a class="btn ghost" href="/paginas-web/#propuesta">Solicitar propuesta</a></div>
+    </div>
+    ${escaparateWeb(2)}
   </div>
 </section>
 
@@ -462,7 +492,7 @@ paginas.push(pagina({
 
 <section class="sec" aria-label="Sectores">
   <div class="wrap">
-    <div class="sectores">${SECTORES.map((x) => `<a class="sector" href="/soluciones/${x.slug}/">${icono(x.icono)}<h2>${esc(x.nombre)}</h2><p>${esc(x.intro)}</p><span class="prods mono">${x.productos.map((s) => esc(porSlug(s).nombre)).join(' · ')}</span><span class="mas">Ver la solución <span aria-hidden="true">&rarr;</span></span></a>`).join('')}</div>
+    <div class="sectores">${SECTORES.map((x) => `<a class="sector" href="/soluciones/${x.slug}/">${icono(x.icono)}<h2>${esc(x.nombre)}</h2><p>${esc(x.intro)}</p><span class="prods mono">${x.productos.map((s) => esc(porSlug(s).nombre)).join(' · ')}</span><span class="mas">Ver la solución <span aria-hidden="true">&rarr;</span></span></a>`).join('')}<a class="sector" href="/paginas-web/">${icono('pantalla')}<h2>Diseño de páginas web</h2><p>${esc(PAGINAS_WEB.lead)}</p><span class="prods mono">Servicio</span><span class="mas">Ver el servicio <span aria-hidden="true">&rarr;</span></span></a></div>
   </div>
 </section>
 
@@ -508,6 +538,77 @@ ${franjaConfianza()}
 </section>`,
   }));
 }
+
+/* ---------- servicio: páginas web con módulo de administración ---------- */
+
+const W = PAGINAS_WEB;
+paginas.push(pagina({
+  ruta: '/paginas-web/', activo: 'paginas-web',
+  titulo: 'Diseño de páginas web con administrador de contenido · ISKONEX',
+  descripcion: 'Diseñamos páginas web modernas para empresas, adaptadas a celular y listas para Google, con un módulo de administración para cambiar imágenes y textos sin programar.',
+  extraHead: `\n${ldjson({ '@context': 'https://schema.org', '@type': 'Service', name: 'Diseño de páginas web con módulo de administración', serviceType: 'Diseño y desarrollo de páginas web', description: W.lead, url: `${SITIO.url}/paginas-web/`, provider: ORG, inLanguage: 'es' })}\n${ldFaq(W.faq)}`,
+  cuerpo: `<section class="hero escena web-escena" aria-labelledby="t-web">
+  <canvas class="red-hero" aria-hidden="true"></canvas>
+  <div class="wrap">
+    ${migas([['Inicio', '/'], ['Páginas web']])}
+    <div class="hero-grid">
+      <div class="hero-texto">
+        <p class="mono cat-linea">Diseño de páginas web</p>
+        <h1 id="t-web">${esc(W.titular)}</h1>
+        <p class="lead">${esc(W.lead)}</p>
+        <div class="acciones"><a class="btn primary lg" href="#propuesta">Solicitar propuesta</a><a class="btn ghost claro lg" href="#incluye">Ver qué incluye</a></div>
+      </div>
+      ${escaparateWeb(3)}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="incluye" aria-labelledby="t-inc">
+  <div class="wrap">
+    ${cabSeccion('Qué incluye', 'Un sitio que trabaja para tu empresa', 'Todo lo necesario para que tu página se vea profesional, la encuentren y la puedas mantener al día.', 't-inc')}
+    <div class="tres">${W.incluye.map(([t, d, ic]) => `<div class="tarj">${icono(ic)}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec alt" id="administrador" aria-labelledby="t-adm">
+  <div class="wrap dos">
+    <div>
+      ${cabSeccion('Módulo de administración', 'Tu sitio, siempre al día', 'Cambiar una foto o un texto no debería costarte una llamada al programador.', 't-adm')}
+      <ul class="ticks">${W.admin.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    </div>
+    <figure class="figura-web"><div class="ventana"><div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>RedNexo</span></div><img src="/assets/shots/rednexo-panel.webp" alt="Panel de administración de RedNexo, uno de nuestros productos" width="1889" height="1250" loading="lazy" decoding="async"></div><figcaption>Así de claros son los paneles de nuestros productos. El administrador de tu sitio buscará lo mismo: textos e imágenes en un solo lugar.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t-pasos">
+  <div class="wrap">
+    ${cabSeccion('Cómo trabajamos', 'De la idea a tu sitio en línea', '', 't-pasos')}
+    <ol class="pasos-lista">${W.pasos.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="t-faq">
+  <div class="wrap estrecho">
+    ${cabSeccion('Preguntas frecuentes', 'Sobre las páginas web', '', 't-faq')}
+    <div class="faq">${W.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec" id="propuesta" aria-labelledby="t-form">
+  <div class="wrap">
+    <div class="dos tope">
+      <div>
+        ${cabSeccion('Propuesta', 'Cuéntanos de tu proyecto', 'Te respondemos para conversar sobre tu sitio y enviarte una propuesta según lo que necesitas.', 't-prop')}
+        <div class="bloque-info"><h2>¿Prefieres escribirnos?</h2>
+          <p class="correo-linea">${icono('mail')}<a href="mailto:${SITIO.correo}">${SITIO.correo}</a></p>
+          <p class="correo-linea">${icono('whatsapp')}${waTexto(`<b>${esc(WA.usuario)}</b>`)}</p>
+        </div>
+      </div>
+      <div class="caja-form"><h2 class="h-form" id="t-form">Solicita tu propuesta</h2>${formulario({ tipo: 'web' })}</div>
+    </div>
+  </div>
+</section>`,
+}));
 
 /* ---------- empresa ---------- */
 paginas.push(pagina({

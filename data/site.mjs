@@ -337,6 +337,7 @@ export const MENU = [
   { texto: 'Inicio', url: '/', id: 'inicio' },
   { texto: 'Soluciones', url: '/soluciones/', id: 'soluciones' },
   { texto: 'Nuestros productos', url: '/productos/', id: 'productos' },
+  { texto: 'Páginas web', url: '/paginas-web/', id: 'paginas-web' },
   { texto: 'Nuestra empresa', url: '/empresa/', id: 'empresa' },
   { texto: 'Soporte', url: '/soporte/', id: 'soporte' },
   { texto: 'Contacto', url: '/contacto/', id: 'contacto' },
@@ -436,3 +437,40 @@ export const VERTICE_TIPOS = [
   { slug: 'drogueria', tipo: 'Droguería', para: 'droguerías', titulo: 'Software para droguerías | Vértice' },
   { slug: 'tecnologia-y-repuestos', tipo: 'Tecnología y repuestos', para: 'tiendas de tecnología y repuestos', titulo: 'Software para tiendas de tecnología y repuestos | Vértice' },
 ];
+
+/* Servicio: diseño y construcción de páginas web con módulo de administración.
+   Sin precios, plazos ni clientes inventados: el precio se da en una propuesta según el alcance. */
+export const PAGINAS_WEB = {
+  titular: 'Páginas web novedosas que tú mismo actualizas.',
+  lead: 'Diseñamos y construimos el sitio web de tu empresa con un estilo propio y efectos modernos, e incluimos un módulo de administración para que cambies imágenes y textos sin depender de un programador.',
+  breve: 'Diseño y construcción de sitios web modernos, con módulo de administración de imágenes y textos.',
+  incluye: [
+    ['Diseño propio para tu marca', 'Nada de plantillas repetidas: tu sitio sigue tus colores, tu logo y la forma de hablar de tu empresa.', 'bombilla'],
+    ['Se ve bien en todas partes', 'Pensado para celular, tableta y computador, que es donde te buscan tus clientes.', 'pantalla'],
+    ['Módulo de administración', 'Un panel privado para cambiar textos e imágenes de tu sitio cuando lo necesites, sin programar.', 'lapiz'],
+    ['Efectos que atrapan', 'Animaciones suaves y transiciones modernas que respetan a quien prefiere menos movimiento.', 'cursor'],
+    ['Listo para Google', 'Títulos, descripciones, mapa del sitio y datos estructurados según las buenas prácticas de Google.', 'buscar'],
+    ['Seguro y rápido', 'Conexión cifrada, cabeceras de seguridad e imágenes livianas para que cargue rápido.', 'escudo'],
+  ],
+  admin: [
+    'Cambia los textos de cada sección de tu sitio.',
+    'Sube o reemplaza imágenes de tus productos, servicios y equipo.',
+    'Entra con tu propio usuario a un panel privado.',
+    'Los cambios se ven en tu sitio sin depender de un programador.',
+  ],
+  pasos: [
+    ['Conversamos', 'Nos cuentas qué hace tu empresa, a quién le hablas y qué quieres lograr con tu sitio.'],
+    ['Diseñamos', 'Te presentamos la propuesta visual y la ajustamos contigo.'],
+    ['Construimos', 'Hacemos el sitio y su módulo de administración, y lo probamos en celular y computador.'],
+    ['Publicamos', 'Lo ponemos en línea con tu dominio y te enseñamos a usar el administrador.'],
+    ['Te acompañamos', 'Resolvemos tus dudas mientras empiezas a actualizar tu sitio.'],
+  ],
+  faq: [
+    ['¿Puedo cambiar los textos y las imágenes yo mismo?', 'Sí. Tu sitio incluye un módulo de administración privado desde el que cambias textos e imágenes sin programar.'],
+    ['¿Cuánto cuesta una página web?', 'Depende de las secciones y funciones que necesites. Cuéntanos tu caso y te enviamos una propuesta.'],
+    ['¿Se ve bien en el celular?', 'Sí. Diseñamos cada sitio para celular, tableta y computador.'],
+    ['Ya tengo una página web. ¿Pueden renovarla?', 'Sí. Podemos rediseñarla, agregarle el módulo de administración y mejorar su velocidad y seguridad.'],
+    ['¿Necesito tener un dominio?', 'Si ya tienes uno, lo conectamos. Si no, te orientamos para registrarlo a nombre de tu empresa.'],
+    ['¿Me garantizan el primer lugar en Google?', 'Nadie puede garantizarlo. Construimos tu sitio con las buenas prácticas que Google recomienda para que tenga bases sólidas.'],
+  ],
+};
