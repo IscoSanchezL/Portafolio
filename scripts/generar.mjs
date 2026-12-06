@@ -226,7 +226,7 @@ const PANTALLA = {
   teclex: ['teclex-cursos', 'Cursos de Teclex', 1280, 800],
   codekid: ['codekid-mapa', 'Mapa de mundos de CodeKid', 1300, 820],
   projex: ['scrum-tablero', 'Tablero de Projex', 1300, 860],
-  rednexo: ['rednexo-red', 'Sociograma interactivo de RedNexo', 742, 489],
+  rednexo: ['rednexo-inicio', 'Panel de RedNexo con el sociograma interactivo de un grupo', 1889, 1250, ['rednexo-panel', 1889, 911]],
 };
 
 /* ---------- inicio ---------- */
@@ -269,7 +269,7 @@ ${franjaConfianza()}
     ${cabSeccion('Un vistazo real', 'Así se ve cada producto', 'Pantallas reales de las aplicaciones. Recorre la lista y mira cómo trabaja cada una.', 't-eco')}
     <div class="eco-grid">
       <ol class="eco-lista">${PRODUCTOS.map((p, i) => `<li data-i="${i}"${i === 0 ? ' class="activo"' : ''}>
-        <img class="eco-movil" src="/assets/shots/${PANTALLA[p.slug][0]}.webp" alt="${esc(PANTALLA[p.slug][1])}" width="${PANTALLA[p.slug][2]}" height="${PANTALLA[p.slug][3]}" loading="lazy" decoding="async">
+        <img class="eco-movil" src="/assets/shots/${(PANTALLA[p.slug][4] || PANTALLA[p.slug])[0]}.webp" alt="${esc(PANTALLA[p.slug][1])}" width="${(PANTALLA[p.slug][4] || PANTALLA[p.slug].slice(1))[1]}" height="${(PANTALLA[p.slug][4] || PANTALLA[p.slug].slice(1))[2]}" loading="lazy" decoding="async">
         <p class="mono">${esc(p.categoria)}</p><h3>${esc(p.nombre)}</h3><p>${esc(p.breve)}</p>
         <a class="mas" href="/productos/${p.slug}/">Conocer ${esc(p.nombre)} <span aria-hidden="true">&rarr;</span></a></li>`).join('')}</ol>
       <div class="eco-visor" aria-hidden="true"><div class="ventana"><div class="barra"><i></i><i></i><i></i><span>${esc(PRODUCTOS[0].nombre)}</span></div>
