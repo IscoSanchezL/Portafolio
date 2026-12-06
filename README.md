@@ -27,7 +27,9 @@ Colores `#08BDFF` `#0A7CFB` `#0B3FD0`, tinta `#050B14`, noche `#071226`. Tipogra
 ## Capturas (`public/assets/shots`)
 Capturas reales de cada plataforma en demostración. **Se les reemplazó el logo y el nombre viejos por los nuevos** (edición de imagen) mientras cada aplicación completa su actualización; conviene volver a capturarlas cuando las apps muestren su logo nuevo.
 
-**Privacidad en capturas:** ninguna captura publicada puede mostrar nombres de estudiantes, comentarios ni logos de colegios o clientes. La «medusa» de RedNexo (`rednexo-medusa.webp`, `rednexo-red.webp`) se anonimizó: nombres y comentario reemplazados por barras grises, etiqueta del nodo borrada y logo del colegio retirado.
+**Privacidad en capturas:** ninguna captura publicada puede mostrar nombres reales de estudiantes, sus comentarios ni logos de colegios o clientes. En la captura de RedNexo (`rednexo-panel.webp`, `rednexo-inicio.webp`) los nombres y el comentario de la derecha se reemplazaron por datos inventados, se borró la etiqueta bajo el nodo y se retiró el logo del colegio; las iniciales de los círculos se dejaron porque no identifican a nadie.
+
+**Caché:** `/assets/*` se guarda un año (`immutable`). Si se cambia una imagen o un clip ya publicado, hay que darle **otro nombre de archivo**; con el mismo nombre, quien ya lo vio seguiría viendo el anterior.
 
 **Clips (`public/assets/clips`):** un producto puede tener un clip corto en su portada (sexto valor de su primera captura en `data/site.mjs`). Se genera a partir de la captura (sin servicios externos), en WebM y MP4, sin sonido y en bucle; la captura sirve de imagen previa. Con «reducir movimiento» el clip queda quieto y fuera de pantalla se pausa. Hoy solo RedNexo tiene clip.
 

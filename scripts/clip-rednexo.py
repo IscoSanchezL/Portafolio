@@ -2,7 +2,7 @@
 # Uso: python3 scripts/clip-rednexo.py && ver comandos ffmpeg al final.
 import cv2, numpy as np, math
 import os; os.makedirs("/tmp/clip-fr", exist_ok=True)
-im=cv2.imread('public/assets/shots/rednexo-medusa.webp').astype(np.float32)
+im=cv2.imread('public/assets/shots/rednexo-panel.webp').astype(np.float32)
 H,W=im.shape[:2]; OW,OH=1280,618; FPS=30; T=9.0; N=int(FPS*T)
 hsv=cv2.cvtColor(im.astype(np.uint8),cv2.COLOR_BGR2HSV)
 reg=np.zeros((H,W),np.float32); reg[292:705,555:1300]=1
@@ -42,5 +42,5 @@ for i in range(N):
     out=cv2.warpAffine(f.astype(np.uint8),M,(OW,OH),flags=cv2.INTER_AREA if s<1.2 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
     cv2.imwrite(f'/tmp/clip-fr/{i:04d}.png',out)
 print(N)
-# ffmpeg -framerate 30 -i /tmp/clip-fr/%04d.png -c:v libvpx-vp9 -b:v 0 -crf 38 -row-mt 1 -pix_fmt yuv420p -an public/assets/clips/rednexo-medusa.webm
-# ffmpeg -framerate 30 -i /tmp/clip-fr/%04d.png -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart -an public/assets/clips/rednexo-medusa.mp4
+# ffmpeg -framerate 30 -i /tmp/clip-fr/%04d.png -c:v libvpx-vp9 -b:v 0 -crf 38 -row-mt 1 -pix_fmt yuv420p -an public/assets/clips/rednexo-panel.webm
+# ffmpeg -framerate 30 -i /tmp/clip-fr/%04d.png -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart -an public/assets/clips/rednexo-panel.mp4
