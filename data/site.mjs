@@ -319,6 +319,7 @@ export const PRODUCTOS = [
       ['Acceso por roles', 'Administrador, psicólogo o solo lectura.'],
     ],
     capturas: [
+      ['rednexo-medusa', 'rednexo · red del grupo', 'Sociograma interactivo de RedNexo: la red de relaciones de un grupo escolar', 1889, 911, 'rednexo-medusa'],
       ['rednexo-sociograma', 'rednexo · sociograma', 'Sociograma de un grupo escolar'],
       ['rednexo-matriz', 'rednexo · matriz', 'Matriz sociométrica del grupo'],
       ['rednexo-reportes', 'rednexo · reportes', 'Reportes para el psicólogo escolar'],

@@ -27,6 +27,10 @@ Colores `#08BDFF` `#0A7CFB` `#0B3FD0`, tinta `#050B14`, noche `#071226`. Tipogra
 ## Capturas (`public/assets/shots`)
 Capturas reales de cada plataforma en demostración. **Se les reemplazó el logo y el nombre viejos por los nuevos** (edición de imagen) mientras cada aplicación completa su actualización; conviene volver a capturarlas cuando las apps muestren su logo nuevo.
 
+**Privacidad en capturas:** ninguna captura publicada puede mostrar nombres de estudiantes, comentarios ni logos de colegios o clientes. La «medusa» de RedNexo (`rednexo-medusa.webp`, `rednexo-red.webp`) se anonimizó: nombres y comentario reemplazados por barras grises, etiqueta del nodo borrada y logo del colegio retirado.
+
+**Clips (`public/assets/clips`):** un producto puede tener un clip corto en su portada (sexto valor de su primera captura en `data/site.mjs`). Se genera a partir de la captura (sin servicios externos), en WebM y MP4, sin sonido y en bucle; la captura sirve de imagen previa. Con «reducir movimiento» el clip queda quieto y fuera de pantalla se pausa. Hoy solo RedNexo tiene clip.
+
 ## Efectos visuales y tipografías propias
 - Efectos (mejora progresiva): `public/css/efectos.css` y `public/js/efectos.js`, más el cambio de tema con círculo en `public/js/tema.js`. Incluyen aparición al hacer scroll, red de conexiones en la portada, foco de luz e inclinación suave en tarjetas, barra de progreso, barra compacta al bajar, cifras que cuentan y transición suave entre páginas.
 - Respetan «reducir movimiento», no dependen de JavaScript para mostrar contenido, se pausan fuera de pantalla y se ocultan al imprimir. Cumplen la política de contenido (solo archivos externos).

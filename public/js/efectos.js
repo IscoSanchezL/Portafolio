@@ -8,6 +8,17 @@
   var hayIO = 'IntersectionObserver' in window;
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
 
+  /* ---------- 0. clips de producto: quietos con «reducir movimiento»; en pausa fuera de pantalla ---------- */
+  $$('video.clip').forEach(function (v) {
+    if (reducir) { v.autoplay = false; v.pause(); return; }
+    if (!hayIO) return;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      });
+    }).observe(v);
+  });
+
   /* ---------- 1. barra de progreso de lectura y barra compacta ---------- */
   var progreso = d.createElement('div'); progreso.className = 'progreso'; progreso.setAttribute('aria-hidden', 'true'); d.body.appendChild(progreso);
   var cab = d.querySelector('header.top'), mini = null;
