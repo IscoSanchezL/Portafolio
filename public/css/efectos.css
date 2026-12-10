@@ -356,18 +356,40 @@ html.js .reveal.visto{transform:none}
 .figura-web .ventana{box-shadow:0 24px 60px -28px rgba(4,24,80,.55)}
 .figura-web figcaption{margin-top:12px;font-size:.92rem;color:var(--suave)}
 
-/* ---------- Soluciones: tarjetas en baraja, igual que «Nuestros productos» del inicio ---------- */
-.hero.escena.cab-pag{padding:clamp(48px,6vw,88px) 0 clamp(44px,5vw,72px)}
-.baraja .card-prod.sector-card{grid-template-areas:"logo cat" "logo tit" "logo desc" "logo mas"}
-.sector-card .logos-sector{flex-wrap:wrap;gap:16px 26px}
-.sector-card .logos-sector img{max-width:100%}
-.sector-card .logos-sector .ic-grande{width:84px;height:84px;display:grid;place-items:center;border-radius:22px;background:var(--grad);color:#fff;box-shadow:0 18px 40px -20px rgba(10,124,251,.7)}
-.sector-card .logos-sector .ic-grande svg{width:44px;height:44px}
-.baraja .sector-card .cat{align-self:end;margin:0 0 6px}
-.baraja .sector-card .tit{grid-area:tit;margin:0 0 10px;font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.1;letter-spacing:-.02em;text-align:left}
-.baraja .sector-card .desc{color:var(--suave)}
-@media (max-width:760px){
-  .baraja .card-prod.sector-card{grid-template-areas:"logo" "cat" "tit" "desc" "mas"}
-  .baraja .sector-card .tit{text-align:center}
-  .baraja .sector-card .logo-prod{margin-bottom:10px}
+/* ---------- Soluciones: portada con selector de sector y mosaico de tarjetas ---------- */
+.hero.escena.cab-pag{padding:clamp(48px,6vw,88px) 0 clamp(48px,5vw,76px)}
+.sol-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:clamp(28px,5vw,72px);align-items:center}
+.sol-elige{display:flex;flex-direction:column;gap:2px;padding:18px 16px;border-radius:20px;border:1px solid rgba(160,200,255,.28);background:rgba(8,24,70,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 60px -34px rgba(0,0,0,.7)}
+.sol-elige .mono{margin:0 0 8px 10px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cielo)}
+.sol-elige a{display:flex;align-items:center;gap:12px;padding:7px 10px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s}
+.sol-elige a .ic{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.12);color:#fff}
+.sol-elige a .ic svg{width:19px;height:19px}
+.sol-elige a span:not(.ic){flex:1}
+.sol-elige a i{font-style:normal;opacity:.6;transition:transform .2s,opacity .2s}
+.sol-elige a:hover,.sol-elige a:focus-visible{background:rgba(255,255,255,.1);border-color:rgba(160,200,255,.4)}
+.sol-elige a:hover i{opacity:1;transform:translateY(3px)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.bt{position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;border:1px solid var(--borde);background:var(--fondo);color:var(--texto);text-decoration:none;scroll-margin-top:96px;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.bt-comercio,.bt-hoteleria{grid-column:span 3}.bt-educacion{grid-column:span 4}.bt-empresas{grid-column:span 2}.bt-web{grid-column:1/-1}
+.bt-vis{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 28px;min-height:170px;padding:28px;background:radial-gradient(120% 140% at 50% 0%,rgba(10,124,251,.16),transparent 62%),linear-gradient(135deg,var(--fondo-2),var(--fondo));border-bottom:1px solid var(--borde)}
+.bt-vis img{max-width:100%;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.bt-txt{display:flex;flex-direction:column;gap:8px;flex:1;padding:clamp(22px,2.6vw,32px)}
+.bt-txt .mono{margin:0;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--azul-texto)}
+.bt-txt h2{margin:0;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.12;letter-spacing:-.02em}
+.bt-txt p{margin:0;color:var(--suave)}
+.bt .mas{align-self:flex-start;margin-top:auto;padding:0;border:0;background:none;box-shadow:none;font-weight:700;color:var(--azul-texto)}.bt-txt h2{margin-bottom:4px}.bt-txt h2+p{margin-bottom:16px}
+.bt .mas span{display:inline-block;transition:transform .25s}
+@media (hover:hover) and (pointer:fine){a.bt:hover{transform:translateY(-6px);border-color:var(--electrico);box-shadow:0 34px 60px -32px rgba(10,124,251,.55)}a.bt:hover .bt-vis img{transform:scale(1.06)}a.bt:hover .mas span{transform:translateX(5px)}}
+a.bt:focus-visible{outline:3px solid var(--electrico);outline-offset:3px}
+.bt-web{flex-direction:row;align-items:stretch;border-color:transparent;background:linear-gradient(120deg,#071a4a,#0b3fd0 70%,#0a7cfb);color:#fff}
+.bt-web .bt-vis{flex:0 0 clamp(200px,26%,300px);min-height:0;background:radial-gradient(90% 90% at 30% 20%,rgba(8,189,255,.3),transparent 70%);border-bottom:0;border-right:1px solid rgba(255,255,255,.16)}
+.bt-web .bt-vis .ic-grande{width:92px;height:92px;display:grid;place-items:center;border-radius:26px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff}
+.bt-web .bt-vis .ic-grande svg{width:48px;height:48px}
+.bt-web .bt-txt .mono{color:var(--cielo)}.bt-web .bt-txt h2{color:#fff}.bt-web .bt-txt p{color:#d3e1fb}
+.bt-web .bt-txt .acciones{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 0}
+@media (max-width:960px){
+  .sol-hero-grid{grid-template-columns:1fr}
+  .bt-comercio,.bt-hoteleria,.bt-educacion,.bt-empresas{grid-column:span 6}
 }
+@media (min-width:640px) and (max-width:960px){.bt-comercio,.bt-hoteleria{grid-column:span 3}.bt-educacion,.bt-empresas{grid-column:span 3}}
+@media (max-width:640px){.bento{grid-template-columns:1fr}.bt-comercio,.bt-hoteleria,.bt-educacion,.bt-empresas,.bt-web{grid-column:auto}.bt-web{flex-direction:column}.bt-web .bt-vis{flex:none;min-height:130px;border-right:0;border-bottom:1px solid rgba(255,255,255,.16)}}

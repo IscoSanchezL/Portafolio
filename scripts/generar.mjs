@@ -482,31 +482,31 @@ ${secPasos}<section class="sec" aria-labelledby="t-cap">
 paginas.push(pagina({
   ruta: '/soluciones/', activo: 'soluciones',
   titulo: 'Soluciones por sector · ISKONEX', descripcion: 'Software ISKONEX para comercio y tiendas, hotelería, educación y equipos de trabajo.',
-  cuerpo: `<section class="hero escena cab-pag" aria-labelledby="t-sol">
+  cuerpo: `<section class="hero escena cab-pag sol-hero" aria-labelledby="t-sol">
   <canvas class="red-hero" aria-hidden="true"></canvas>
-  <div class="wrap">
-    ${migas([['Inicio', '/'], ['Soluciones']])}
-    ${cabSeccion('Soluciones por sector', 'Encuentra lo que tu organización necesita', 'Cada sector tiene sus propios retos. Elige el tuyo y mira qué producto lo resuelve.', 't-sol', 1)}
+  <div class="wrap sol-hero-grid">
+    <div>
+      ${migas([['Inicio', '/'], ['Soluciones']])}
+      ${cabSeccion('Soluciones por sector', 'Encuentra lo que tu organización necesita', 'Cada sector tiene sus propios retos. Elige el tuyo y mira qué producto lo resuelve.', 't-sol', 1)}
+    </div>
+    <nav class="sol-elige" aria-label="Ir a un sector">
+      <p class="mono">Elige tu sector</p>
+      ${[...SECTORES.map((x) => [x.slug, x.icono, x.nombre]), ['paginas-web', 'pantalla', 'Diseño de páginas web']].map(([id, ic, n]) => `<a href="#${id}">${icono(ic)}<span>${esc(n)}</span><i aria-hidden="true">&darr;</i></a>`).join('')}
+    </nav>
   </div>
 </section>
 
 <section class="sec" aria-label="Sectores">
   <div class="wrap">
-    <div class="grid-prod baraja">${SECTORES.map((x) => {
+    <div class="bento">${SECTORES.map((x) => {
       const ps = x.productos.map(porSlug), varios = ps.length > 1;
-      return `<article class="card-prod sector-card">
-  <a class="logo-prod logos-sector" href="/soluciones/${x.slug}/" aria-label="${esc(x.nombre)}: ver la solución">${ps.map((q) => logoProducto(q, varios ? 38 : altoTarjeta(q))).join('')}</a>
-  <p class="cat">${ps.map((q) => esc(q.nombre)).join(' · ')}</p>
-  <h2 class="tit">${esc(x.nombre)}</h2>
-  <p class="desc">${esc(x.intro)}</p>
-  <a class="mas" href="/soluciones/${x.slug}/">Ver la solución <span aria-hidden="true">&rarr;</span></a>
-</article>`;
-    }).join('')}<article class="card-prod sector-card">
-  <a class="logo-prod logos-sector" href="/paginas-web/" aria-label="Diseño de páginas web: ver el servicio">${icono('pantalla', 'ic ic-grande')}</a>
-  <p class="cat">Servicio</p>
-  <h2 class="tit">Diseño de páginas web</h2>
-  <p class="desc">${esc(PAGINAS_WEB.lead)}</p>
-  <a class="mas" href="/paginas-web/">Ver el servicio <span aria-hidden="true">&rarr;</span></a>
+      return `<a class="bt bt-${x.slug}" id="${x.slug}" href="/soluciones/${x.slug}/">
+  <span class="bt-vis" aria-hidden="true">${ps.map((q) => logoProducto(q, varios ? 34 : altoTarjeta(q))).join('')}</span>
+  <span class="bt-txt"><h2>${esc(x.nombre)}</h2><p>${esc(x.intro)}</p><span class="mas">Ver la solución <span aria-hidden="true">&rarr;</span></span></span>
+</a>`;
+    }).join('')}<article class="bt bt-web" id="paginas-web">
+  <span class="bt-vis" aria-hidden="true">${icono('pantalla', 'ic ic-grande')}</span>
+  <div class="bt-txt"><span class="mono">Servicio</span><h2>Diseño de páginas web</h2><p>${esc(PAGINAS_WEB.lead)}</p><p class="acciones"><a class="btn primary" href="/paginas-web/">Ver el servicio</a><a class="btn ghost claro" href="/paginas-web/#propuesta">Solicitar propuesta</a></p></div>
 </article></div>
   </div>
 </section>
