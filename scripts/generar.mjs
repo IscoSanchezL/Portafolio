@@ -243,7 +243,7 @@ function escaparateWeb(n = 3) {
 const PANTALLA = {
   vertice: ['vertice-reportes', 'Reportes de ventas de Vértice', 1280, 800],
   hotelex: ['booking-panel', 'Panel de Hotelex', 1300, 860],
-  teclex: ['teclex-cursos', 'Cursos de Teclex', 1280, 800],
+  teclex: ['teclex-inicio', 'Inicio de Teclex con la siguiente lección y el mapa de aventura', 1600, 802],
   codekid: ['codekid-mapa', 'Mapa de mundos de CodeKid', 1300, 820],
   projex: ['scrum-tablero', 'Tablero de Projex', 1300, 860],
   rednexo: ['rednexo-inicio', 'Panel de RedNexo con el sociograma interactivo de un grupo', 1889, 1250, ['rednexo-panel', 1889, 911]],

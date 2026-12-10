@@ -195,9 +195,7 @@ export const PRODUCTOS = [
       ['Sin anuncios ni rastreadores', 'La plataforma no usa analítica ni publicidad.'],
     ],
     capturas: [
-      ['teclex-cursos', 'teclex · cursos', 'Curso de mecanografía con mundos y lecciones'],
-      ['teclex-leccion', 'teclex · lección', 'Lección con teclado virtual y guía de dedos'],
-      ['teclex-juegos', 'teclex · juegos', 'Juegos de práctica'],
+      ['teclex-inicio', 'teclex · inicio', 'Inicio de Teclex con la siguiente lección, la racha y el mapa de aventura', 1600, 802],
     ],
     faq: [
       ['¿Para qué edades es?', 'Está pensada para primaria, de segundo a sexto grado.'],
