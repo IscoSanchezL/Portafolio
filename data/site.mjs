@@ -196,6 +196,9 @@ export const PRODUCTOS = [
     ],
     capturas: [
       ['teclex-inicio', 'teclex · inicio', 'Inicio de Teclex con la siguiente lección, la racha y el mapa de aventura', 1600, 802],
+      ['teclex-aprende', 'teclex · aprende', 'Curso de Teclex con los mundos y las lecciones', 1340, 893],
+      ['teclex-tienda', 'teclex · tienda', 'Tienda de Teclex para elegir y vestir la mascota', 1087, 807],
+      ['teclex-perfil', 'teclex · perfil', 'Perfil del estudiante con su avatar, su cuarto y la apariencia', 1436, 894],
     ],
     faq: [
       ['¿Para qué edades es?', 'Está pensada para primaria, de segundo a sexto grado.'],
