@@ -337,7 +337,6 @@ export const MENU = [
   { texto: 'Inicio', url: '/', id: 'inicio' },
   { texto: 'Soluciones', url: '/soluciones/', id: 'soluciones' },
   { texto: 'Nuestros productos', url: '/productos/', id: 'productos' },
-  { texto: 'Páginas web', url: '/paginas-web/', id: 'paginas-web' },
   { texto: 'Nuestra empresa', url: '/empresa/', id: 'empresa' },
   { texto: 'Soporte', url: '/soporte/', id: 'soporte' },
   { texto: 'Contacto', url: '/contacto/', id: 'contacto' },

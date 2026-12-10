@@ -543,7 +543,7 @@ ${franjaConfianza()}
 
 const W = PAGINAS_WEB;
 paginas.push(pagina({
-  ruta: '/paginas-web/', activo: 'paginas-web',
+  ruta: '/paginas-web/', activo: 'soluciones',
   titulo: 'Diseño de páginas web con administrador de contenido · ISKONEX',
   descripcion: 'Diseñamos páginas web modernas para empresas, adaptadas a celular y listas para Google, con un módulo de administración para cambiar imágenes y textos sin programar.',
   extraHead: `\n${ldjson({ '@context': 'https://schema.org', '@type': 'Service', name: 'Diseño de páginas web con módulo de administración', serviceType: 'Diseño y desarrollo de páginas web', description: W.lead, url: `${SITIO.url}/paginas-web/`, provider: ORG, inLanguage: 'es' })}\n${ldFaq(W.faq)}`,
