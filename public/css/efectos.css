@@ -355,3 +355,19 @@ html.js .reveal.visto{transform:none}
 .figura-web{margin:0}
 .figura-web .ventana{box-shadow:0 24px 60px -28px rgba(4,24,80,.55)}
 .figura-web figcaption{margin-top:12px;font-size:.92rem;color:var(--suave)}
+
+/* ---------- Soluciones: tarjetas en baraja, igual que «Nuestros productos» del inicio ---------- */
+.hero.escena.cab-pag{padding:clamp(48px,6vw,88px) 0 clamp(44px,5vw,72px)}
+.baraja .card-prod.sector-card{grid-template-areas:"logo cat" "logo tit" "logo desc" "logo mas"}
+.sector-card .logos-sector{flex-wrap:wrap;gap:16px 26px}
+.sector-card .logos-sector img{max-width:100%}
+.sector-card .logos-sector .ic-grande{width:84px;height:84px;display:grid;place-items:center;border-radius:22px;background:var(--grad);color:#fff;box-shadow:0 18px 40px -20px rgba(10,124,251,.7)}
+.sector-card .logos-sector .ic-grande svg{width:44px;height:44px}
+.baraja .sector-card .cat{align-self:end;margin:0 0 6px}
+.baraja .sector-card .tit{grid-area:tit;margin:0 0 10px;font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.1;letter-spacing:-.02em;text-align:left}
+.baraja .sector-card .desc{color:var(--suave)}
+@media (max-width:760px){
+  .baraja .card-prod.sector-card{grid-template-areas:"logo" "cat" "tit" "desc" "mas"}
+  .baraja .sector-card .tit{text-align:center}
+  .baraja .sector-card .logo-prod{margin-bottom:10px}
+}

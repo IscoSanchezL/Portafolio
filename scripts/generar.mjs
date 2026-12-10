@@ -492,7 +492,22 @@ paginas.push(pagina({
 
 <section class="sec" aria-label="Sectores">
   <div class="wrap">
-    <div class="sectores">${SECTORES.map((x) => `<a class="sector" href="/soluciones/${x.slug}/">${icono(x.icono)}<h2>${esc(x.nombre)}</h2><p>${esc(x.intro)}</p><span class="prods mono">${x.productos.map((s) => esc(porSlug(s).nombre)).join(' · ')}</span><span class="mas">Ver la solución <span aria-hidden="true">&rarr;</span></span></a>`).join('')}<a class="sector" href="/paginas-web/">${icono('pantalla')}<h2>Diseño de páginas web</h2><p>${esc(PAGINAS_WEB.lead)}</p><span class="prods mono">Servicio</span><span class="mas">Ver el servicio <span aria-hidden="true">&rarr;</span></span></a></div>
+    <div class="grid-prod baraja">${SECTORES.map((x) => {
+      const ps = x.productos.map(porSlug), varios = ps.length > 1;
+      return `<article class="card-prod sector-card">
+  <a class="logo-prod logos-sector" href="/soluciones/${x.slug}/" aria-label="${esc(x.nombre)}: ver la solución">${ps.map((q) => logoProducto(q, varios ? 38 : altoTarjeta(q))).join('')}</a>
+  <p class="cat">${ps.map((q) => esc(q.nombre)).join(' · ')}</p>
+  <h2 class="tit">${esc(x.nombre)}</h2>
+  <p class="desc">${esc(x.intro)}</p>
+  <a class="mas" href="/soluciones/${x.slug}/">Ver la solución <span aria-hidden="true">&rarr;</span></a>
+</article>`;
+    }).join('')}<article class="card-prod sector-card">
+  <a class="logo-prod logos-sector" href="/paginas-web/" aria-label="Diseño de páginas web: ver el servicio">${icono('pantalla', 'ic ic-grande')}</a>
+  <p class="cat">Servicio</p>
+  <h2 class="tit">Diseño de páginas web</h2>
+  <p class="desc">${esc(PAGINAS_WEB.lead)}</p>
+  <a class="mas" href="/paginas-web/">Ver el servicio <span aria-hidden="true">&rarr;</span></a>
+</article></div>
   </div>
 </section>
 
