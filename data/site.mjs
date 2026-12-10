@@ -292,9 +292,9 @@ export const PRODUCTOS = [
   {
     slug: 'rednexo', nombre: 'RedNexo', categoria: 'Redes de relaciones escolares',
     logo: { color: '/brand/productos/rednexo-logo-color.webp', blanco: '/brand/productos/rednexo-logo-blanco.webp' },
-    breve: 'Inteligencia sociométrica para psicólogos escolares: entiende las relaciones y las redes dentro de cada grupo.',
+    breve: 'Test sociométrico y sociograma en línea para colegios: de la encuesta al mapa del grupo y al reporte, sin hojas de cálculo.',
     titular: 'Entiende las conexiones dentro de cada grupo.',
-    propuesta: 'RedNexo by ISKONEX convierte encuestas de relaciones entre estudiantes en un mapa visual de cada grupo. Ayuda al equipo psicosocial del colegio a ver quién lidera, quién queda aislado y dónde conviene intervenir.',
+    propuesta: 'RedNexo by ISKONEX convierte las encuestas entre estudiantes en un sociograma interactivo de cada grupo. Ayuda al equipo psicosocial del colegio a ver quién lidera, quién queda aislado y dónde conviene intervenir, sin digitar respuestas ni dibujar el sociograma a mano.',
     entrar: { texto: 'Abrir RedNexo', url: 'https://rednexo.iskonex.com' },
     demo: null,
     problemas: [
@@ -305,6 +305,7 @@ export const PRODUCTOS = [
     funciones: [
       'Sociograma interactivo con conexiones positivas, neutras y negativas',
       'Matriz sociométrica y ranking de conexiones',
+      'Ficha por estudiante: elecciones, recibidas, recíprocas y los índices de aceptación y rechazo',
       'Constructor de encuestas con enlace público por colegio',
       'Grupos y estudiantes, con importación masiva',
       'Reportes por grupo y por estudiante, exportables',
@@ -325,6 +326,8 @@ export const PRODUCTOS = [
       ['rednexo-reportes', 'rednexo · reportes', 'Reportes para el psicólogo escolar'],
     ],
     faq: [
+      ['¿Qué es un sociograma?', 'Es un mapa de las relaciones dentro de un grupo, construido con un test sociométrico: preguntas como con quién preferirías trabajar. Muestra quién es elegido, quién elige y quién queda al margen.'],
+      ['¿RedNexo reemplaza la valoración de un psicólogo?', 'No. Es una herramienta de apoyo: muestra cómo se relacionan los estudiantes para que el equipo psicosocial decida cómo intervenir.'],
       ['¿Los estudiantes necesitan cuenta?', 'No. Responden la encuesta desde un enlace público de su colegio.'],
       ['¿Quién ve los resultados?', 'Solo el personal que el colegio autoriza, según su rol.'],
       ['¿Se mezclan los datos de varios colegios?', 'No. Los datos de cada colegio se guardan aislados de los demás.'],
@@ -425,7 +428,7 @@ export const SEO_PRODUCTO = {
   teclex: ['Mecanografía para niños en español | Teclex', 'Plataforma para aprender a teclear en primaria: lecciones por mundos, juegos, medallas y seguimiento para el docente.'],
   codekid: ['Programación para niños de 7 a 16 años | CodeKid', 'Del bloque visual al código real en JavaScript y Python, con un mapa de aventura de 10 niveles y seguimiento para el docente.'],
   projex: ['Software Scrum para gestionar proyectos | Projex', 'Backlog, sprints y progreso medible para equipos que gestionan proyectos con Scrum.'],
-  rednexo: ['Sociograma y test sociométrico para colegios | RedNexo', 'Convierte encuestas entre estudiantes en un mapa del grupo: quién lidera, quién queda aislado y dónde conviene intervenir.'],
+  rednexo: ['Sociograma y test sociométrico para colegios | RedNexo', 'Test sociométrico y sociograma en línea para colegios: los estudiantes responden desde un enlace y ves el mapa del grupo, quién lidera y quién queda aislado.'],
 };
 
 /* Páginas de Vértice por tipo de negocio. «tipo» debe coincidir con un título de PRODUCTOS[vertice].negocios.items. */
@@ -443,6 +446,15 @@ export const PAGINAS_WEB = {
   titular: 'Páginas web novedosas que tú mismo actualizas.',
   lead: 'Diseñamos y construimos el sitio web de tu empresa con un estilo propio y efectos modernos, e incluimos un módulo de administración para que cambies imágenes y textos sin depender de un programador.',
   breve: 'Diseño y construcción de sitios web modernos, con módulo de administración de imágenes y textos.',
+  galeria: {
+    titulo: 'Imágenes que impactan',
+    texto: 'Una buena fotografía hace que quien llega a tu sitio se quede. Tus imágenes se ven grandes y nítidas, y las optimizamos para que el sitio cargue rápido.',
+    fotos: [
+      ['paisaje-lago', 'Lago de montaña al atardecer con botes rojos y un cielo de colores', 1920, 1080],
+      ['paisaje-niebla', 'Colinas verdes con niebla al amanecer', 1920, 1080],
+      ['paisaje-noche', 'Montañas nevadas de noche bajo un cielo estrellado', 1920, 1214],
+    ],
+  },
   incluye: [
     ['Diseño propio para tu marca', 'Nada de plantillas repetidas: tu sitio sigue tus colores, tu logo y la forma de hablar de tu empresa.', 'bombilla'],
     ['Se ve bien en todas partes', 'Pensado para celular, tableta y computador, que es donde te buscan tus clientes.', 'pantalla'],
